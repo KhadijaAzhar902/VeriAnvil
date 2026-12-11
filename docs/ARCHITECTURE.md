@@ -24,9 +24,18 @@ Planned modules: `qc/` (rule-based checks emitting `Finding`s), `sandbox/` (runn
 | benchmarks | package metadata, source (`synthetic`/`open_source`/`upload`), config, verdict |
 | tasks | instructions, reference solution + test suite paths, environment limits |
 | rubrics | per-task weighted criteria (JSON) |
-| evaluation_runs | kind (qc/oracle/model_eval/regression), status, model, timings, summary |
-| findings | category, severity, code, message, evidence; the basis of the QC verdict |
+| evaluation_runs | kind, status (queued/running/completed/failed), verdict, ruleset version, attempts, error, progress, summary; partial unique index = one active/completed QC run per (version, ruleset) |
+| findings | rule_id, category, severity, confidence, message, file, task, evidence, remediation, fingerprint; unique per (run, fingerprint) |
 | execution_results | per-task exit code, pass/fail, timeout, duration, memory, output tails |
+
+## QC run lifecycle
+POST /packages (or POST /runs) -> create_qc_run (idempotent, DB-enforced) -> Celery evalforge.qc.run.
+- **States:** queued -> running -> completed | failed. Progress (progress_done/total) is persisted per rule batch.
+- **Idempotency:** the worker claims a run with an atomic UPDATE ... WHERE status='queued' (or a *stale* unning run older than QC_STALE_RUN_SECONDS, which recovers from a crashed worker). Duplicate deliveries return skipped. Findings are replaced transactionally, so re-execution never duplicates.
+- **Retries:** only transient infrastructure errors (DB/storage) retry, with exponential backoff, at most QC_MAX_RETRIES times; the run is released back to queued between attempts and marked ailed (with the error) when exhausted. Permanent errors (missing archive, bugs) fail immediately and are visible in the UI, where **Retry** re-queues the same run row.
+- **Broker down:** the API still records the run as queued; POST /runs/{id}/requeue re-dispatches.
+- **Rule isolation:** a crashing rule is contained, reported as EF-ENG-001, and caps the verdict at REVIEW.
+- Celery uses cks_late, eject_on_worker_lost, prefetch 1 and hard/soft time limits.
 
 ## Sandbox design (not yet implemented)
 Benchmark packages and every line of their code are untrusted. The Phase 3 runner must:

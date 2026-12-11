@@ -8,3 +8,4 @@ prometheus-client
 celery==5.5.3
 kombu==5.5.4
 redis==5.2.1
+python-multipart==0.0.20

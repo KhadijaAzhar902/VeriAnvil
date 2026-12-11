@@ -12,3 +12,4 @@ out/
 .DS_Store
 # uploaded benchmark packages & execution artifacts (untrusted)
 /data/
+backend/data/

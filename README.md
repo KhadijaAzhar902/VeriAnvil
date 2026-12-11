@@ -1,6 +1,13 @@
 # EvalForge
 
-Distributed AI benchmarking and quality-control platform. **Status: Phase 1 (foundation).** No QC engine, sandbox executor or LLM evaluation exists yet; the UI shows real (currently mostly empty) backend data.
+Distributed AI benchmarking and quality-control platform. **Status: Phase 2 — benchmark ingestion and automated QC.**
+Sandboxed execution, oracle validation and LLM evaluation are not implemented yet (Phases 3–4); nothing uploaded is ever executed.
+
+## What works today
+- Secure ZIP ingestion with a versioned manifest schema, checksums and immutable benchmark versions ([docs/INGESTION.md](docs/INGESTION.md), [docs/MANIFEST.md](docs/MANIFEST.md)).
+- A 53-rule static QC engine producing structured, evidence-carrying findings (confirmed defects vs heuristic warnings) and a deterministic GO / REVIEW / NO-GO verdict ([docs/QC_RULES.md](docs/QC_RULES.md)).
+- Asynchronous QC through Celery with idempotent runs, bounded retries and persistent history.
+- Web UI: drag-and-drop upload with validation feedback, version history, live run progress, findings explorer, downloadable JSON report, rule catalogue.
 
 ## Stack
 FastAPI · SQLAlchemy 2 + Alembic · PostgreSQL 16 · Celery + Redis 7 · Next.js 15 (TypeScript, Tailwind 4) · Prometheus · Docker Compose · pytest · GitHub Actions.
@@ -9,7 +16,7 @@ FastAPI · SQLAlchemy 2 + Alembic · PostgreSQL 16 · Celery + Redis 7 · Next.js 15
 ```powershell
 copy .env.example .env        # then edit the password
 docker compose up -d --build  # migrations run automatically in the backend container
-docker compose exec backend python -m app.seed   # optional: one synthetic example benchmark
+docker compose exec backend python -m app.seed   # loads samples/*.zip through the real upload + worker path
 ```
 | Service | URL |
 |---|---|
@@ -19,6 +26,8 @@ docker compose exec backend python -m app.seed   # optional: one synthetic examp
 | Metrics | http://localhost:8000/metrics |
 | Prometheus | http://localhost:9090 |
 
+`samples/` holds original synthetic packages (one valid, several deliberately defective, and `samples/malicious/*` which the API must reject). Regenerate them with `python -m tests.fixtures.build_samples ../samples`.
+
 Postgres and Redis are published on host ports 5433 / 6380 (127.0.0.1 only). Use `127.0.0.1`, not `localhost`, in host-side URLs: on Windows `localhost` can resolve to IPv6 and hang.
 
 ## Backend development (outside Docker)
@@ -27,11 +36,19 @@ cd backend
 py -3.12 -m venv .venv; .\.venv\Scripts\pip install -r requirements.txt -r requirements-dev.txt
 .\.venv\Scripts\python -m alembic upgrade head
 .\.venv\Scripts\python -m uvicorn app.main:app --reload
-.\.venv\Scripts\python -m pytest
 ```
-Tests run on in-memory SQLite (models use portable types; JSONB on PostgreSQL). Python 3.12 is used because 3.15 is a pre-release.
+
+## Tests
+```powershell
+cd backend
+.\.venv\Scripts\python -m pytest                       # unit + SQLite workflow + PostgreSQL integration (needs the compose postgres)
+$env:EVALFORGE_REQUIRE_PG=1; pytest tests/integration  # fail instead of skip when PostgreSQL is unreachable
+$env:EVALFORGE_E2E_URL="http://127.0.0.1:8000"; pytest tests/e2e   # true end-to-end against the running stack + Celery worker
+```
+PostgreSQL integration tests create a throwaway database, build it with the real Alembic migrations and drop it afterwards.
+Python 3.12 is used because 3.15 is a pre-release.
 
 ## Frontend development
-`cd frontend; npm ci; npm run dev` (set `NEXT_PUBLIC_API_URL` if the API is not on :8000).
+`cd frontend; npm ci; npm run dev` (set `NEXT_PUBLIC_API_URL` if the API is not on :8000). Checks: `npx tsc --noEmit`, `npm run lint`, `npm run build`.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

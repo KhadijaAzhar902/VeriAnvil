@@ -3,6 +3,16 @@ on: [push, pull_request]
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: evalforge, POSTGRES_PASSWORD: ci-only-password, POSTGRES_DB: evalforge }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U evalforge" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      EVALFORGE_REQUIRE_PG: "1"   # integration tests must run, never silently skip
+      EVALFORGE_TEST_PG_URL: postgresql+psycopg://evalforge:ci-only-password@127.0.0.1:5432/evalforge
     defaults: { run: { working-directory: backend } }
     steps:
       - uses: actions/checkout@v4

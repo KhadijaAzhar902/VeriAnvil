@@ -29,6 +29,10 @@ services:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-evalforge}:${POSTGRES_PASSWORD:-evalforge}@postgres:5432/${POSTGRES_DB:-evalforge}
       REDIS_URL: redis://redis:6379/0
       CORS_ORIGINS: http://localhost:3000
+      PACKAGE_STORAGE_DIR: /data/packages
+    volumes:
+      - packages:/data/packages
+      - ./samples:/app/samples:ro
     ports: ["127.0.0.1:8000:8000"]
     depends_on:
       postgres: { condition: service_healthy }
@@ -38,6 +42,8 @@ services:
     build: ./backend
     command: celery -A app.worker.celery_app worker --loglevel=info --concurrency=2
     environment: *appenv
+    volumes:
+      - packages:/data/packages
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
@@ -58,3 +64,4 @@ services:
 
 volumes:
   pgdata:
+  packages:

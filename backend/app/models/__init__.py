@@ -2,7 +2,9 @@ import enum
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, DateTime, Float, ForeignKey, Integer, String, Text, Uuid
+from sqlalchemy import (
+    JSON, BigInteger, DateTime, Float, ForeignKey, Index, Integer, String, Text, UniqueConstraint, Uuid, text,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -18,7 +20,7 @@ def utcnow() -> datetime:
 class RunStatus(str, enum.Enum):
     queued = "queued"
     running = "running"
-    succeeded = "succeeded"
+    completed = "completed"
     failed = "failed"
     cancelled = "cancelled"
 
@@ -38,16 +40,27 @@ class Severity(str, enum.Enum):
     critical = "critical"
 
 
+SEVERITY_ORDER = {s.value: i for i, s in enumerate(Severity)}
+
+
+class Confidence(str, enum.Enum):
+    confirmed = "confirmed"  # deterministic defect: the stated condition is objectively present
+    heuristic = "heuristic"  # pattern-based warning: needs human judgement
+
+
 class FindingCategory(str, enum.Enum):
-    structural = "structural"
-    dependency = "dependency"
+    structure = "structure"
+    manifest = "manifest"
+    reference = "reference"
+    completeness = "completeness"
     rubric = "rubric"
-    requirement_inconsistency = "requirement_inconsistency"
+    dependency = "dependency"
+    configuration = "configuration"
+    consistency = "consistency"
+    coverage = "coverage"
     verifier = "verifier"
-    packaging = "packaging"
-    infrastructure = "infrastructure"
-    model_failure = "model_failure"
-    reward_hacking = "reward_hacking"
+    security = "security"
+    engine = "engine"
 
 
 class Verdict(str, enum.Enum):
@@ -62,32 +75,69 @@ class _Mixin:
 
 
 class Benchmark(_Mixin, Base):
+    """Logical benchmark (stable identity = manifest `benchmark.id`). Immutable content lives in versions."""
+
     __tablename__ = "benchmarks"
 
+    slug: Mapped[str | None] = mapped_column(String(100), unique=True, nullable=True)
     name: Mapped[str] = mapped_column(String(200), index=True)
-    version: Mapped[str] = mapped_column(String(50), default="0.1.0")
+    version: Mapped[str] = mapped_column(String(50), default="0.1.0")  # latest uploaded version
     description: Mapped[str] = mapped_column(Text, default="")
     source: Mapped[str] = mapped_column(String(50), default="synthetic")  # synthetic | open_source | upload
-    package_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    package_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)  # latest version checksum
     config: Mapped[dict] = mapped_column(JsonType, default=dict)
-    verdict: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    verdict: Mapped[str | None] = mapped_column(String(10), nullable=True)  # verdict of latest QC'd version
 
+    versions: Mapped[list["BenchmarkVersion"]] = relationship(
+        back_populates="benchmark", cascade="all, delete-orphan", order_by="BenchmarkVersion.created_at.desc()"
+    )
     tasks: Mapped[list["Task"]] = relationship(back_populates="benchmark", cascade="all, delete-orphan")
     runs: Mapped[list["EvaluationRun"]] = relationship(back_populates="benchmark", cascade="all, delete-orphan")
+
+
+class BenchmarkVersion(_Mixin, Base):
+    """One immutable uploaded package."""
+
+    __tablename__ = "benchmark_versions"
+    __table_args__ = (
+        UniqueConstraint("benchmark_id", "version", name="uq_version_per_benchmark"),
+        UniqueConstraint("benchmark_id", "sha256", name="uq_sha_per_benchmark"),
+    )
+
+    benchmark_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("benchmarks.id", ondelete="CASCADE"), index=True)
+    version: Mapped[str] = mapped_column(String(50))
+    sha256: Mapped[str] = mapped_column(String(64), index=True)
+    size_bytes: Mapped[int] = mapped_column(BigInteger)
+    uncompressed_bytes: Mapped[int] = mapped_column(BigInteger)
+    file_count: Mapped[int] = mapped_column(Integer)
+    task_count: Mapped[int] = mapped_column(Integer, default=0)
+    original_filename: Mapped[str] = mapped_column(String(255), default="")
+    storage_key: Mapped[str] = mapped_column(String(100))
+    schema_version: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    manifest: Mapped[dict] = mapped_column(JsonType, default=dict)
+    verdict: Mapped[str | None] = mapped_column(String(10), nullable=True)
+
+    benchmark: Mapped[Benchmark] = relationship(back_populates="versions")
+    tasks: Mapped[list["Task"]] = relationship(back_populates="version", cascade="all, delete-orphan")
 
 
 class Task(_Mixin, Base):
     __tablename__ = "tasks"
 
     benchmark_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("benchmarks.id", ondelete="CASCADE"), index=True)
+    version_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("benchmark_versions.id", ondelete="CASCADE"), nullable=True, index=True
+    )
     slug: Mapped[str] = mapped_column(String(120))
     title: Mapped[str] = mapped_column(String(300))
     instructions: Mapped[str] = mapped_column(Text, default="")
     reference_solution_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     test_suite_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     environment: Mapped[dict] = mapped_column(JsonType, default=dict)  # image, timeouts, limits
+    spec: Mapped[dict] = mapped_column(JsonType, default=dict)  # raw manifest entry
 
     benchmark: Mapped[Benchmark] = relationship(back_populates="tasks")
+    version: Mapped[BenchmarkVersion | None] = relationship(back_populates="tasks")
     rubrics: Mapped[list["Rubric"]] = relationship(back_populates="task", cascade="all, delete-orphan")
 
 
@@ -98,16 +148,34 @@ class Rubric(_Mixin, Base):
     name: Mapped[str] = mapped_column(String(200))
     criteria: Mapped[list] = mapped_column(JsonType, default=list)
     max_score: Mapped[float] = mapped_column(Float, default=1.0)
+    source_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
     task: Mapped[Task] = relationship(back_populates="rubrics")
 
 
 class EvaluationRun(_Mixin, Base):
     __tablename__ = "evaluation_runs"
+    __table_args__ = (
+        # Idempotency: at most one queued/running/completed QC run per (version, ruleset). Failed runs may be retried.
+        Index(
+            "uq_active_qc_run", "version_id", "ruleset_version", unique=True,
+            postgresql_where=text("kind = 'qc' AND status IN ('queued','running','completed')"),
+            sqlite_where=text("kind = 'qc' AND status IN ('queued','running','completed')"),
+        ),
+    )
 
     benchmark_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("benchmarks.id", ondelete="CASCADE"), index=True)
+    version_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("benchmark_versions.id", ondelete="CASCADE"), nullable=True, index=True
+    )
     kind: Mapped[str] = mapped_column(String(20), default=RunKind.qc.value)
     status: Mapped[str] = mapped_column(String(20), default=RunStatus.queued.value, index=True)
+    verdict: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    ruleset_version: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    progress_total: Mapped[int] = mapped_column(Integer, default=0)
+    progress_done: Mapped[int] = mapped_column(Integer, default=0)
     model_provider: Mapped[str | None] = mapped_column(String(100), nullable=True)
     model_name: Mapped[str | None] = mapped_column(String(100), nullable=True)
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
@@ -115,20 +183,28 @@ class EvaluationRun(_Mixin, Base):
     summary: Mapped[dict] = mapped_column(JsonType, default=dict)
 
     benchmark: Mapped[Benchmark] = relationship(back_populates="runs")
+    version: Mapped[BenchmarkVersion | None] = relationship()
     findings: Mapped[list["Finding"]] = relationship(back_populates="run", cascade="all, delete-orphan")
     results: Mapped[list["ExecutionResult"]] = relationship(back_populates="run", cascade="all, delete-orphan")
 
 
 class Finding(_Mixin, Base):
     __tablename__ = "findings"
+    __table_args__ = (UniqueConstraint("run_id", "fingerprint", name="uq_finding_fingerprint_per_run"),)
 
     run_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("evaluation_runs.id", ondelete="CASCADE"), index=True)
     task_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("tasks.id", ondelete="SET NULL"), nullable=True)
+    task_slug: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    rule_id: Mapped[str] = mapped_column(String(40), index=True)
     category: Mapped[str] = mapped_column(String(40), index=True)
     severity: Mapped[str] = mapped_column(String(10), index=True)
-    code: Mapped[str] = mapped_column(String(60))
+    confidence: Mapped[str] = mapped_column(String(12), default=Confidence.confirmed.value, index=True)
+    title: Mapped[str] = mapped_column(String(200), default="")
     message: Mapped[str] = mapped_column(Text)
+    file_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     evidence: Mapped[dict] = mapped_column(JsonType, default=dict)
+    remediation: Mapped[str] = mapped_column(Text, default="")
+    fingerprint: Mapped[str] = mapped_column(String(64))  # stable across runs/versions: rule+task+file+key evidence
 
     run: Mapped[EvaluationRun] = relationship(back_populates="findings")
 
@@ -151,6 +227,6 @@ class ExecutionResult(_Mixin, Base):
 
 
 __all__ = [
-    "Base", "Benchmark", "Task", "Rubric", "EvaluationRun", "Finding", "ExecutionResult",
-    "RunStatus", "RunKind", "Severity", "FindingCategory", "Verdict",
+    "Base", "Benchmark", "BenchmarkVersion", "Task", "Rubric", "EvaluationRun", "Finding", "ExecutionResult",
+    "RunStatus", "RunKind", "Severity", "SEVERITY_ORDER", "Confidence", "FindingCategory", "Verdict", "utcnow",
 ]
