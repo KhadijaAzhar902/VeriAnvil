@@ -42,6 +42,29 @@ evidence, recommended remediation and a stable fingerprint (same condition => sa
 """
 
 
+RUNTIME_HEADER = """
+## Runtime validation rules ({n} rules, Phase 3)
+
+Produced by sandboxed oracle validation, separate from the static ruleset above (the static ruleset version is unaffected).
+The runtime verdict is **PASS / FAIL / INCONCLUSIVE** and is stored beside, never merged into, the static GO / REVIEW / NO-GO verdict.
+
+```
+per task   FAIL          oracle fails / times out / is OOM-killed / verifier errors / no tests; flaky oracle or control;
+                         a negative control passes (weak verifier)
+           INCONCLUSIVE  preflight or environment failure, unsupported config, or no valid rejected negative control
+           PASS          oracle passes consistently across repeats AND at least one valid negative control is rejected
+                         (for the expected reason), with no flakiness, environment failures or accepted controls
+run        FAIL if any task FAIL; else INCONCLUSIVE if any task INCONCLUSIVE (or no tasks); else PASS
+```
+
+PASS shows that the reference solution and its verifier agree and that known-incorrect solutions are rejected. It is not a proof of correctness.
+An environment failure is never counted as a successful negative control.
+
+| Rule | Title | Category | Severity |
+|---|---|---|---|
+"""
+
+
 def render() -> str:
     rv = ruleset_version()  # imports the rule modules, populating REGISTRY
     rules = sorted(REGISTRY.values(), key=lambda r: r.id)
@@ -51,6 +74,13 @@ def render() -> str:
     out += "\n## Details\n"
     for r in rules:
         out += f"\n### `{r.id}` — {r.title}\n\n{r.description}\n\n**Remediation:** {r.remediation}\n"
+    from app.execution.rules import RUNTIME_RULES
+    out += RUNTIME_HEADER.format(n=len(RUNTIME_RULES))
+    for r in sorted(RUNTIME_RULES.values(), key=lambda r: r.id):
+        out += f"| `{r.id}` | {r.title} | {r.category} | {r.severity} |\n"
+    out += "\n### Runtime rule details\n"
+    for r in sorted(RUNTIME_RULES.values(), key=lambda r: r.id):
+        out += f"\n#### `{r.id}` — {r.title}\n\n{r.description}\n\n**Remediation:** {r.remediation}\n"
     return out
 
 

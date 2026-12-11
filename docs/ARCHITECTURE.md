@@ -51,3 +51,11 @@ Phase 1 ships none of this execution path: `POST /api/v1/runs` only records a `q
 - Metrics shown in the UI must come from `/api/v1/stats/*`; no placeholder numbers.
 - Secrets only via environment; `.env` is git-ignored, `.env.example` is the template.
 - Provider-independent AI: a future `providers/base.py` interface; no paid API required to run or test.
+
+## Phase 3 additions
+
+* `exec-worker` (Celery queue `exec`) is the only service with Docker API access, via `docker-proxy` on an internal network.
+* `app/execution/`: `trust` (allowlist), `runtimes` (image mapping), `workspace` (payload + revalidation), `sandbox` (Docker runner),
+  `governor` (Redis resource leases), `service` (lifecycle), `analysis`/`outcomes` (pure verdict logic), `janitor`, `tasks`.
+* `runtime/py312/`: the trusted image (entrypoint + pytest plugin). Data: `execution_results` is the job table; runtime runs are
+  `evaluation_runs` with `kind='oracle'`; findings use `EF-RUN-*`. Details: [EXECUTION.md](EXECUTION.md).

@@ -405,3 +405,123 @@ Three or more substantial lines of the reference solution appear verbatim in the
 Fewer than 2 test functions or fewer than 3 assertions in total gives little protection against partial or lucky solutions.
 
 **Remediation:** Add tests for edge cases and varied inputs.
+
+## Runtime validation rules (14 rules, Phase 3)
+
+Produced by sandboxed oracle validation, separate from the static ruleset above (the static ruleset version is unaffected).
+The runtime verdict is **PASS / FAIL / INCONCLUSIVE** and is stored beside, never merged into, the static GO / REVIEW / NO-GO verdict.
+
+```
+per task   FAIL          oracle fails / times out / is OOM-killed / verifier errors / no tests; flaky oracle or control;
+                         a negative control passes (weak verifier)
+           INCONCLUSIVE  preflight or environment failure, unsupported config, or no valid rejected negative control
+           PASS          oracle passes consistently across repeats AND at least one valid negative control is rejected
+                         (for the expected reason), with no flakiness, environment failures or accepted controls
+run        FAIL if any task FAIL; else INCONCLUSIVE if any task INCONCLUSIVE (or no tasks); else PASS
+```
+
+PASS shows that the reference solution and its verifier agree and that known-incorrect solutions are rejected. It is not a proof of correctness.
+An environment failure is never counted as a successful negative control.
+
+| Rule | Title | Category | Severity |
+|---|---|---|---|
+| `EF-RUN-001` | Reference solution fails its tests | runtime | critical |
+| `EF-RUN-002` | Oracle run timed out | runtime | high |
+| `EF-RUN-003` | Oracle run exceeded memory limit | runtime | high |
+| `EF-RUN-004` | Verifier error | runtime | high |
+| `EF-RUN-005` | Flaky / non-deterministic result | runtime | high |
+| `EF-RUN-006` | Negative control accepted (weak verifier) | runtime | critical |
+| `EF-RUN-007` | Invalid negative control | runtime | medium |
+| `EF-RUN-008` | Negative control failed for an unexpected reason | runtime | medium |
+| `EF-RUN-009` | No negative controls declared | runtime | low |
+| `EF-RUN-010` | Environment or infrastructure failure | infrastructure | medium |
+| `EF-RUN-011` | Unsupported runtime configuration | infrastructure | medium |
+| `EF-RUN-012` | Oracle tests partially skipped | runtime | low |
+| `EF-RUN-013` | No tests executed | runtime | high |
+| `EF-RUN-014` | Negative control identical to oracle | runtime | high |
+
+### Runtime rule details
+
+#### `EF-RUN-001` — Reference solution fails its tests
+
+The oracle run executed the tests against the reference solution and at least one failed.
+
+**Remediation:** Fix the reference solution or the incorrect test.
+
+#### `EF-RUN-002` — Oracle run timed out
+
+The oracle exceeded the task timeout.
+
+**Remediation:** Make the solution/tests faster or raise the declared timeout within the platform maximum.
+
+#### `EF-RUN-003` — Oracle run exceeded memory limit
+
+The oracle was OOM-killed.
+
+**Remediation:** Reduce memory use or declare a larger limit within the platform maximum.
+
+#### `EF-RUN-004` — Verifier error
+
+Test collection or a fixture/import failed with the reference solution, so no verdict about behaviour is possible.
+
+**Remediation:** Fix the import/collection error in the tests.
+
+#### `EF-RUN-005` — Flaky / non-deterministic result
+
+Repeated runs produced different results.
+
+**Remediation:** Remove time, randomness, ordering or environment dependence from the tests.
+
+#### `EF-RUN-006` — Negative control accepted (weak verifier)
+
+A known-incorrect solution passed every test.
+
+**Remediation:** Add tests that detect the defect in the control.
+
+#### `EF-RUN-007` — Invalid negative control
+
+The control failed by timeout, crash, or verifier error instead of by wrong behaviour.
+
+**Remediation:** Make the control a syntactically valid, terminating but incorrect solution.
+
+#### `EF-RUN-008` — Negative control failed for an unexpected reason
+
+The control failed, but none of its declared expected_failures tests failed.
+
+**Remediation:** Align expected_failures with the tests that should catch the defect.
+
+#### `EF-RUN-009` — No negative controls declared
+
+Verifier strength cannot be measured without incorrect solutions.
+
+**Remediation:** Declare negative_controls in the manifest.
+
+#### `EF-RUN-010` — Environment or infrastructure failure
+
+The sandbox could not produce a package-attributable result (daemon, image, harness, or killed).
+
+**Remediation:** Check execution infrastructure and re-run; this is not a verdict on the package.
+
+#### `EF-RUN-011` — Unsupported runtime configuration
+
+Declared image, dependencies or limits cannot be satisfied by the trusted offline runtime.
+
+**Remediation:** Use a supported python:3.12 image, preinstalled pinned dependencies and limits within platform maximums.
+
+#### `EF-RUN-012` — Oracle tests partially skipped
+
+Some tests were skipped on the oracle run and verified nothing.
+
+**Remediation:** Remove skips or make them conditional on nothing.
+
+#### `EF-RUN-013` — No tests executed
+
+Test execution ran but no tests were collected.
+
+**Remediation:** Check the declared test paths and test function names.
+
+#### `EF-RUN-014` — Negative control identical to oracle
+
+The control produced exactly the oracle's results, so it does not exercise the verifier.
+
+**Remediation:** Provide a control that differs in behaviour.

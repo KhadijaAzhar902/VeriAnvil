@@ -133,6 +133,7 @@ class QCContext:
         if s.rubric:
             out.append(("rubric", s.rubric))
         out += [("dependency_file", p) for p in s.dependencies.files]
+        out += [("negative_control", c.path) for c in s.negative_controls]
         return out
 
     def py_ast(self, path: str) -> ast.AST | None:

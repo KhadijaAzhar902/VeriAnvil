@@ -76,3 +76,72 @@ def test_idempotent_reupload_and_version_conflict(http):
     again = upload(http, data).json()
     assert again["deduplicated"] and again["run"]["id"] == first["run"]["id"]
     wait_for(http, first["run"]["id"])
+
+
+# ---- Phase 3: API -> Celery exec worker -> docker proxy -> real sandbox containers --------------------------------
+def _operator_token():
+    if os.environ.get("EVALFORGE_E2E_OPERATOR_TOKEN"):
+        return os.environ["EVALFORGE_E2E_OPERATOR_TOKEN"]
+    import re
+    from pathlib import Path
+    env = Path(__file__).resolve().parents[3] / ".env"
+    m = re.search(r"^OPERATOR_TOKEN=(.+)$", env.read_text(), re.M) if env.exists() else None
+    return m.group(1).strip() if m else None
+
+
+def _wait_exec(http, rid, timeout=240):
+    t0, last = time.time(), None
+    while time.time() - t0 < timeout:
+        last = http.get(f"/api/v1/execution/runs/{rid}").json()
+        if last["status"] in ("completed", "failed", "cancelled"):
+            return last
+        time.sleep(1)
+    raise AssertionError(f"execution run stuck: {last}")
+
+
+def _start(http, tok, slug, repeats=2):
+    from tests.fixtures import exec_builders as eb
+    up = http.post("/api/v1/packages", files={"file": (f"{slug}.zip", eb.EXEC_FIXTURES[slug][0](), "application/zip")}, params={"auto_qc": "false"})
+    assert up.status_code in (200, 201), up.text
+    vid = up.json()["version"]["id"]
+    r = http.post("/api/v1/execution/runs", json={"version_id": vid, "repeats": repeats}, headers={"Authorization": f"Bearer {tok}"})
+    return vid, r
+
+
+def test_live_execution_authorization_and_trust(http):
+    tok = _operator_token()
+    if not tok:
+        pytest.skip("no operator token")
+    from tests.fixtures import exec_builders as eb
+    vid = http.post("/api/v1/packages", files={"file": ("g.zip", eb.good(), "application/zip")}, params={"auto_qc": "false"}).json()["version"]["id"]
+    assert http.post("/api/v1/execution/runs", json={"version_id": vid}).status_code == 401
+    assert http.post("/api/v1/execution/runs", json={"version_id": vid}, headers={"Authorization": "Bearer wrong"}).status_code == 401
+    # an ordinary (non-allow-listed) package can never be executed, even with a valid token
+    unique = b.variant(f"e2e-untrusted-{uuid.uuid4().hex[:8]}", "1.0.0", lambda f, m: None)
+    uv = http.post("/api/v1/packages", files={"file": ("u.zip", unique, "application/zip")}, params={"auto_qc": "false"}).json()["version"]
+    assert uv["executable"] is False
+    r = http.post("/api/v1/execution/runs", json={"version_id": uv["id"]}, headers={"Authorization": f"Bearer {tok}"})
+    assert r.status_code == 403 and r.json()["detail"]["code"] == "EXECUTION_NOT_PERMITTED"
+    st = http.get("/api/v1/execution/status").json()
+    assert st["untrusted_execution"] == "disabled" and st["workers"] and st["capacity"]["slots"] >= 1
+
+
+@pytest.mark.parametrize("slug,verdict,rule", [("synthetic-exec-good", "PASS", None), ("synthetic-exec-weak-verifier", "FAIL", "EF-RUN-006"),
+                                                ("synthetic-exec-malformed-config", "INCONCLUSIVE", "EF-RUN-011"), ("synthetic-exec-isolation", "PASS", None)])
+def test_live_execution_runs_in_real_sandboxes(http, slug, verdict, rule):
+    tok = _operator_token()
+    if not tok:
+        pytest.skip("no operator token")
+    vid, r = _start(http, tok, slug, repeats=2 if slug == "synthetic-exec-good" else 1)
+    assert r.status_code == 202, r.text
+    run = _wait_exec(http, r.json()["id"])
+    assert run["status"] == "completed" and run["verdict"] == verdict, run["summary"]
+    if rule:
+        assert rule in {f["rule_id"] for f in http.get(f"/api/v1/execution/runs/{run['id']}/findings").json()}
+    rep = http.get(f"/api/v1/execution/runs/{run['id']}/report", params={"download": True})
+    assert rep.json()["schema"] == "evalforge.execution-report/1"
+    assert http.get(f"/api/v1/versions/{vid}").json()["runtime_verdict"] == verdict
+    if slug == "synthetic-exec-isolation":
+        jobs = http.get(f"/api/v1/execution/runs/{run['id']}/jobs").json()
+        det = http.get(f"/api/v1/execution/jobs/{jobs[0]['id']}").json()
+        assert det["sandbox"]["hardening"]["network_mode"] == "none" and det["container_id"]

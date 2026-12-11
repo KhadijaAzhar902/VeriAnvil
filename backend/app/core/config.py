@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=(".env", "../.env"), extra="ignore")
 
     app_name: str = "EvalForge"
-    app_version: str = "0.2.0"
+    app_version: str = "0.3.0"
     environment: str = "development"
     database_url: str = "postgresql+psycopg://evalforge:evalforge@127.0.0.1:5432/evalforge"
     redis_url: str = "redis://127.0.0.1:6379/0"
@@ -28,6 +28,34 @@ class Settings(BaseSettings):
     # QC execution
     qc_max_retries: int = 3
     qc_stale_run_seconds: int = 600
+
+    # --- Sandboxed execution (Phase 3) ---------------------------------------------------------------------------
+    # Operator token guarding execution endpoints. Empty => execution endpoints are disabled (503).
+    operator_token: str = ""
+    exec_enabled: bool = True
+    # Docker endpoint used ONLY by the exec worker (never the API). Typically a restricted socket proxy.
+    exec_docker_host: str = ""
+    exec_runtime_image: str = "evalforge/runtime-py312:1"
+    exec_trusted_sha256: str = ""  # extra comma-separated package checksums trusted for execution (bundled fixtures are built in)
+    # Scheduling / capacity (shared across all exec workers through Redis)
+    exec_max_concurrent: int = 6
+    exec_total_cpus: float = 6.0
+    exec_total_memory_mb: int = 4096
+    exec_worker_concurrency: int = 6
+    # Per-job defaults and hard ceilings (requests above a ceiling are rejected, never silently clamped)
+    exec_default_timeout_s: int = 60
+    exec_default_memory_mb: int = 256
+    exec_default_cpus: float = 1.0
+    exec_max_timeout_s: int = 300
+    exec_max_memory_mb: int = 2048
+    exec_max_cpus: float = 4.0
+    exec_pids_limit: int = 256
+    exec_disk_mb: int = 64
+    exec_max_log_bytes: int = 65536
+    exec_default_repeats: int = 3
+    exec_max_repeats: int = 20
+    exec_job_max_retries: int = 3
+    exec_stale_job_seconds: int = 900
 
     @property
     def cors_origin_list(self) -> list[str]:

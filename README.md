@@ -1,7 +1,7 @@
 # EvalForge
 
-Distributed AI benchmarking and quality-control platform. **Status: Phase 2 — benchmark ingestion and automated QC.**
-Sandboxed execution, oracle validation and LLM evaluation are not implemented yet (Phases 3–4); nothing uploaded is ever executed.
+Distributed AI benchmarking and quality-control platform. **Status: Phase 3 - sandboxed execution and oracle validation.**
+Static QC (Phase 2) never executes uploaded code. Phase 3 adds Docker-sandboxed oracle / negative-control validation for allow-listed synthetic fixtures only (see docs/EXECUTION.md); LLM evaluation is Phase 4.
 
 ## What works today
 - Secure ZIP ingestion with a versioned manifest schema, checksums and immutable benchmark versions ([docs/INGESTION.md](docs/INGESTION.md), [docs/MANIFEST.md](docs/MANIFEST.md)).
@@ -52,3 +52,10 @@ Python 3.12 is used because 3.15 is a pre-release.
 `cd frontend; npm ci; npm run dev` (set `NEXT_PUBLIC_API_URL` if the API is not on :8000). Checks: `npx tsc --noEmit`, `npm run lint`, `npm run build`.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Phase 3: sandboxed execution
+
+Oracle + negative-control validation runs in hardened, network-less Docker containers via a dedicated `exec` Celery queue.
+Only original synthetic fixtures on an allowlist can execute; uploads are never run. Start the runtime image with
+`docker compose --profile build build runtime-py312`, set `OPERATOR_TOKEN` in `.env`, open http://localhost:3000/executions.
+Architecture, security limits and the "Docker is not a sufficient boundary for hostile code" caveat: [docs/EXECUTION.md](docs/EXECUTION.md).

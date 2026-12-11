@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - run: docker build -t evalforge/runtime-py312:1 ../runtime/py312   # trusted runtime image for the docker-marked tests
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - run: pytest -q
   frontend:

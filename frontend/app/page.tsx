@@ -31,6 +31,14 @@ export default function Dashboard() {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-3">
+          <Panel title="Runtime validation (sandboxed)" action={<Link className="text-xs text-accent hover:underline" href="/executions">Executions →</Link>}>
+            {data.runtime_verdicts.length === 0 ? <Empty>No runtime validation yet.</Empty> : (
+              <ul className="space-y-2 p-4">
+                {data.runtime_verdicts.map((v) => <li key={v.key} className="flex items-center justify-between"><VerdictBadge value={v.key} /><span className="font-mono text-xs text-muted">{v.count} version{v.count > 1 ? "s" : ""}</span></li>)}
+                <li className="border-t border-line pt-2 text-xs text-muted">Jobs by outcome: {data.job_outcomes.map((o) => `${o.key} ${o.count}`).join(" · ") || "—"}</li>
+              </ul>
+            )}
+          </Panel>
           <Panel title="Package verdicts">
             {verdictTotal === 0 ? <Empty>No QC verdicts yet. <Link className="text-accent hover:underline" href="/benchmarks">Upload a package</Link>.</Empty> : (
               <div className="p-4">

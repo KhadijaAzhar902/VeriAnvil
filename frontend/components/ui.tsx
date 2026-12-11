@@ -42,6 +42,8 @@ const TONE: Record<string, string> = {
   ok: "bg-emerald-400", queued: "bg-zinc-400", running: "bg-sky-400 animate-pulse", completed: "bg-emerald-400",
   failed: "bg-red-400", cancelled: "bg-zinc-600", degraded: "bg-amber-400",
   critical: "bg-red-500", high: "bg-orange-400", medium: "bg-amber-400", low: "bg-sky-400", info: "bg-zinc-500",
+  passed: "bg-emerald-400", tests_failed: "bg-red-400", timeout: "bg-orange-400", oom: "bg-orange-400", verifier_error: "bg-amber-400",
+  no_tests: "bg-amber-400", infra_error: "bg-violet-400", harness_error: "bg-violet-400", config_error: "bg-violet-400", killed: "bg-violet-400",
 };
 
 export function Status({ value }: { value: string }) {
@@ -57,6 +59,9 @@ export function Status({ value }: { value: string }) {
 const VERDICT: Record<string, string> = {
   GO: "border-emerald-700/60 bg-emerald-950/40 text-emerald-300",
   "NO-GO": "border-red-700/60 bg-red-950/40 text-red-300",
+  PASS: "border-emerald-700/60 bg-emerald-950/40 text-emerald-300",
+  FAIL: "border-red-700/60 bg-red-950/40 text-red-300",
+  INCONCLUSIVE: "border-violet-700/60 bg-violet-950/40 text-violet-300",
   REVIEW: "border-amber-700/60 bg-amber-950/40 text-amber-300",
 };
 export function VerdictBadge({ value, size = "sm" }: { value: string | null | undefined; size?: "sm" | "lg" }) {

@@ -2,7 +2,7 @@ from celery import Celery
 
 from app.core.config import get_settings
 
-celery_app = Celery("evalforge", broker=get_settings().redis_url, backend=get_settings().redis_url, include=["app.qc.tasks"])
+celery_app = Celery("evalforge", broker=get_settings().redis_url, backend=get_settings().redis_url, include=["app.qc.tasks", "app.execution.tasks"])
 celery_app.conf.update(
     task_acks_late=True,
     task_reject_on_worker_lost=True,
@@ -11,6 +11,7 @@ celery_app.conf.update(
     task_soft_time_limit=240,
     task_time_limit=300,
     result_expires=3600,
+    task_routes={"evalforge.exec.*": {"queue": "exec"}},
     broker_transport_options={"visibility_timeout": 900},
 )
 

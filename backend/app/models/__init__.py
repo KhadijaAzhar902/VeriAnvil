@@ -49,6 +49,8 @@ class Confidence(str, enum.Enum):
 
 
 class FindingCategory(str, enum.Enum):
+    runtime = "runtime"
+    infrastructure = "infrastructure"
     structure = "structure"
     manifest = "manifest"
     reference = "reference"
@@ -87,6 +89,7 @@ class Benchmark(_Mixin, Base):
     package_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)  # latest version checksum
     config: Mapped[dict] = mapped_column(JsonType, default=dict)
     verdict: Mapped[str | None] = mapped_column(String(10), nullable=True)  # verdict of latest QC'd version
+    runtime_verdict: Mapped[str | None] = mapped_column(String(16), nullable=True)  # PASS | FAIL | INCONCLUSIVE (latest version)
 
     versions: Mapped[list["BenchmarkVersion"]] = relationship(
         back_populates="benchmark", cascade="all, delete-orphan", order_by="BenchmarkVersion.created_at.desc()"
@@ -115,7 +118,8 @@ class BenchmarkVersion(_Mixin, Base):
     storage_key: Mapped[str] = mapped_column(String(100))
     schema_version: Mapped[str | None] = mapped_column(String(20), nullable=True)
     manifest: Mapped[dict] = mapped_column(JsonType, default=dict)
-    verdict: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    verdict: Mapped[str | None] = mapped_column(String(10), nullable=True)  # static QC verdict
+    runtime_verdict: Mapped[str | None] = mapped_column(String(16), nullable=True)  # runtime validation result
 
     benchmark: Mapped[Benchmark] = relationship(back_populates="versions")
     tasks: Mapped[list["Task"]] = relationship(back_populates="version", cascade="all, delete-orphan")
@@ -158,6 +162,11 @@ class EvaluationRun(_Mixin, Base):
     __table_args__ = (
         # Idempotency: at most one queued/running/completed QC run per (version, ruleset). Failed runs may be retried.
         Index(
+            "uq_active_runtime_run", "version_id", unique=True,
+            postgresql_where=text("kind = 'oracle' AND status IN ('queued','running')"),
+            sqlite_where=text("kind = 'oracle' AND status IN ('queued','running')"),
+        ),
+        Index(
             "uq_active_qc_run", "version_id", "ruleset_version", unique=True,
             postgresql_where=text("kind = 'qc' AND status IN ('queued','running','completed')"),
             sqlite_where=text("kind = 'qc' AND status IN ('queued','running','completed')"),
@@ -170,7 +179,8 @@ class EvaluationRun(_Mixin, Base):
     )
     kind: Mapped[str] = mapped_column(String(20), default=RunKind.qc.value)
     status: Mapped[str] = mapped_column(String(20), default=RunStatus.queued.value, index=True)
-    verdict: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    verdict: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    config: Mapped[dict] = mapped_column(JsonType, default=dict)
     ruleset_version: Mapped[str | None] = mapped_column(String(40), nullable=True)
     attempts: Mapped[int] = mapped_column(Integer, default=0)
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
@@ -210,7 +220,12 @@ class Finding(_Mixin, Base):
 
 
 class ExecutionResult(_Mixin, Base):
+    """One sandbox job (task x subject x repeat) and its structured result. Phase 1 table, extended in Phase 3."""
+
     __tablename__ = "execution_results"
+    __table_args__ = (
+        UniqueConstraint("run_id", "task_id", "phase", "control_id", "repeat_index", name="uq_job_identity"),
+    )
 
     run_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("evaluation_runs.id", ondelete="CASCADE"), index=True)
     task_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tasks.id", ondelete="CASCADE"), index=True)
@@ -222,6 +237,24 @@ class ExecutionResult(_Mixin, Base):
     peak_memory_mb: Mapped[float | None] = mapped_column(Float, nullable=True)
     stdout_tail: Mapped[str] = mapped_column(Text, default="")
     stderr_tail: Mapped[str] = mapped_column(Text, default="")
+    task_slug: Mapped[str] = mapped_column(String(120), default="")
+    control_id: Mapped[str] = mapped_column(String(80), default="")  # "" for the oracle
+    repeat_index: Mapped[int] = mapped_column(Integer, default=0)
+    status: Mapped[str] = mapped_column(String(20), default="queued", index=True)  # queued|running|completed|failed|cancelled
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    outcome: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    oom_killed: Mapped[bool] = mapped_column(default=False)
+    tests: Mapped[list] = mapped_column(JsonType, default=list)
+    summary: Mapped[dict] = mapped_column(JsonType, default=dict)
+    result_digest: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    image: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    image_id: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    container_id: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    worker: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    sandbox: Mapped[dict] = mapped_column(JsonType, default=dict)  # effective isolation settings (from the daemon) + limits + measurements
 
     run: Mapped[EvaluationRun] = relationship(back_populates="results")
 

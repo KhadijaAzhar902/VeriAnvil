@@ -123,3 +123,99 @@ def test_concurrent_identical_uploads_dedupe(pg_env):
     assert all(r.status_code == 201 for r in results), [r.text for r in results]
     assert len({r.json()["version"]["id"] for r in results}) == 1
     assert len(pg_env.client.get("/api/v1/benchmarks").json()) == 1
+
+
+# ---- Phase 3 ---------------------------------------------------------------------------------------------------
+import inspect as pyinspect  # noqa: E402
+
+from sqlalchemy import select  # noqa: E402
+
+from app.models import ExecutionResult, Finding  # noqa: E402
+from tests import exec_cases as ec  # noqa: E402
+from tests.exec_support import attach  # noqa: E402
+from tests.fixtures import exec_builders as eb  # noqa: E402
+
+
+@pytest.mark.parametrize("case", [getattr(ec, n) for n in dir(ec) if n.startswith("case_")], ids=lambda c: c.__name__)
+def test_execution_workflow_on_postgres(pg_env, monkeypatch, case):
+    attach(pg_env, monkeypatch)
+    case(pg_env, monkeypatch) if "monkeypatch" in pyinspect.signature(case).parameters else case(pg_env)
+
+
+def test_phase2_data_survives_0003(pg_database):
+    url, upgrade = pg_database
+    upgrade("0002")
+    eng = create_engine(url)
+    bid, vid, rid = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+    now = datetime.now(timezone.utc)
+    with eng.begin() as c:
+        cols = [r[0] for r in c.execute(text("select column_name from information_schema.columns where table_name='benchmark_versions'"))]
+        assert "runtime_verdict" not in cols
+        c.execute(text("INSERT INTO benchmarks (id, created_at, name, version, description, source, config, verdict) VALUES (:i,:n,'keep','1.0.0','','upload','{}','GO')"), {"i": bid, "n": now})
+        c.execute(text("INSERT INTO benchmark_versions (id, created_at, benchmark_id, version, sha256, size_bytes, uncompressed_bytes, file_count, task_count, original_filename, manifest, verdict, storage_key) "
+                       "VALUES (:i,:n,:b,'1.0.0',:h,1,1,1,1,'k.zip','{}','GO','k')"), {"i": vid, "n": now, "b": bid, "h": "a" * 64})
+        c.execute(text("INSERT INTO evaluation_runs (id, created_at, benchmark_id, version_id, kind, status, verdict, summary) VALUES (:i,:n,:b,:v,'qc','completed','GO','{}')"),
+                  {"i": rid, "n": now, "b": bid, "v": vid})
+    upgrade("head")
+    with eng.connect() as c:
+        row = c.execute(text("select b.verdict, b.runtime_verdict, v.verdict, v.runtime_verdict, v.sha256 from benchmarks b join benchmark_versions v on v.benchmark_id=b.id")).one()
+        assert tuple(row) == ("GO", None, "GO", None, "a" * 64)
+        assert c.execute(text("select verdict, config from evaluation_runs")).one()[0] == "GO"
+        c.execute(text("update evaluation_runs set verdict='INCONCLUSIVE'"))  # widened column accepts the new verdict
+
+
+def test_partial_unique_index_allows_one_active_runtime_run(pg_env, monkeypatch):
+    attach(pg_env, monkeypatch)
+    vid = pg_env.upload(eb.good(), auto_qc="false").json()["version"]["id"]
+    rid = pg_env.exec.post("/runs", {"version_id": vid, "repeats": 1}).json()["id"]
+    with pg_env.Session() as db:
+        run = db.get(EvaluationRun, uuid.UUID(rid))
+        db.add(EvaluationRun(benchmark_id=run.benchmark_id, version_id=run.version_id, kind="oracle", status="queued"))
+        with pytest.raises(IntegrityError):
+            db.commit()
+
+
+def test_concurrent_workers_run_each_job_exactly_once(pg_env, monkeypatch):
+    from app.execution.governor import LocalGovernor
+    attach(pg_env, monkeypatch, governor=LocalGovernor(100, 10**6, 10**6))
+    vid = pg_env.upload(eb.good(), auto_qc="false").json()["version"]["id"]
+    rid = uuid.UUID(pg_env.exec.post("/runs", {"version_id": vid, "repeats": 1}).json()["id"])
+    ids = list(pg_env.exec.queue)
+    barrier, results = threading.Barrier(len(ids) * 3), []
+
+    def worker(jid):
+        barrier.wait(timeout=20)
+        results.append(pg_env.exec.service.execute_job(uuid.UUID(jid), pg_env.exec.runner, pg_env.exec.governor, session_factory=pg_env.Session))
+
+    ts = [threading.Thread(target=worker, args=(j,)) for j in ids for _ in range(3)]  # every message delivered three times
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    assert results.count("skipped") == len(ids) * 2 and len(pg_env.exec.runner.calls) == len(ids)
+    run = pg_env.client.get(f"/api/v1/execution/runs/{rid}").json()
+    assert run["status"] == "completed" and run["verdict"] == "PASS"
+    with pg_env.Session() as db:
+        assert {j.attempts for j in db.scalars(select(ExecutionResult).where(ExecutionResult.run_id == rid))} == {1}
+
+
+def test_concurrent_finalize_writes_findings_once(pg_env, monkeypatch):
+    attach(pg_env, monkeypatch)
+    _, rid = pg_env.exec.run_fixture("synthetic-exec-weak-verifier", repeats=1)
+    rid = uuid.UUID(rid)
+    with pg_env.Session() as db:
+        n = db.query(Finding).filter(Finding.run_id == rid).count()
+        db.execute(text("update evaluation_runs set status='running' where id=:i"), {"i": rid})  # crash between last job and finalize
+        db.execute(text("delete from findings where run_id=:i"), {"i": rid})
+        db.commit()
+    wins, barrier = [], threading.Barrier(6)
+
+    def fin():
+        with pg_env.Session() as db:
+            barrier.wait(timeout=10)
+            wins.append(pg_env.exec.service.finalize_if_done(db, rid))
+
+    ts = [threading.Thread(target=fin) for _ in range(6)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    assert sum(wins) == 1
+    with pg_env.Session() as db:
+        assert db.query(Finding).filter(Finding.run_id == rid).count() == n >= 1

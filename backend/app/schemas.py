@@ -50,10 +50,15 @@ class VersionOut(ORM):
     task_count: int
     original_filename: str
     schema_version: str | None
-    verdict: str | None
+    verdict: str | None  # static QC verdict
+    runtime_verdict: str | None = None  # PASS | FAIL | INCONCLUSIVE from sandboxed oracle validation
     created_at: datetime
     latest_run_id: uuid.UUID | None = None
     latest_run_status: str | None = None
+    latest_runtime_run_id: uuid.UUID | None = None
+    latest_runtime_run_status: str | None = None
+    executable: bool = False
+    execution_block_reason: str | None = None
 
 
 class BenchmarkOut(ORM):
@@ -64,6 +69,7 @@ class BenchmarkOut(ORM):
     description: str
     source: str
     verdict: str | None
+    runtime_verdict: str | None = None
     created_at: datetime
     task_count: int = 0
     run_count: int = 0
@@ -153,3 +159,5 @@ class Overview(BaseModel):
     verdicts: list[CountItem]  # latest completed QC verdict per version
     top_rules: list[CountItem]
     recent_runs: list[RunOut]
+    runtime_verdicts: list[CountItem] = []
+    job_outcomes: list[CountItem] = []

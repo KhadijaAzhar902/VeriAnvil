@@ -48,8 +48,8 @@ export default function BenchmarkPage() {
                 <span className="ml-3 text-xs text-muted">oldest → newest</span>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[44rem]">
-                  <thead><tr><Th>Version</Th><Th>SHA-256</Th><Th>Size</Th><Th>Files</Th><Th>Tasks</Th><Th>QC</Th><Th>Verdict</Th><Th>Uploaded</Th><Th /></tr></thead>
+                <table className="w-full min-w-[52rem]">
+                  <thead><tr><Th>Version</Th><Th>SHA-256</Th><Th>Size</Th><Th>Files</Th><Th>Tasks</Th><Th>QC</Th><Th>Static QC</Th><Th>Runtime</Th><Th>Uploaded</Th><Th /></tr></thead>
                   <tbody className="divide-y divide-line">
                     {data.versions.map((v) => (
                       <tr key={v.id} onClick={() => setSel(v.id)} className={`cursor-pointer hover:bg-line/40 ${v.id === versionId ? "bg-line/40" : ""}`}>
@@ -57,9 +57,11 @@ export default function BenchmarkPage() {
                         <Td mono><button title="Copy full SHA-256" onClick={(e) => { e.stopPropagation(); navigator.clipboard?.writeText(v.sha256); }} className="hover:text-accent">{v.sha256.slice(0, 12)}…</button></Td>
                         <Td mono>{bytes(v.size_bytes)}</Td><Td mono>{v.file_count}</Td><Td mono>{v.task_count}</Td>
                         <Td>{v.latest_run_status ? <Status value={v.latest_run_status} /> : <span className="text-muted">none</span>}</Td>
-                        <Td><VerdictBadge value={v.verdict} /></Td><Td>{fmt(v.created_at)}</Td>
+                        <Td><VerdictBadge value={v.verdict} /></Td><Td><VerdictBadge value={v.runtime_verdict} /></Td><Td>{fmt(v.created_at)}</Td>
                         <Td className="whitespace-nowrap text-right">
                           {v.latest_run_id && <Link href={`/runs/${v.latest_run_id}`} onClick={(e) => e.stopPropagation()} className="mr-3 text-accent hover:underline">Open report</Link>}
+                          {v.latest_runtime_run_id ? <Link href={`/executions/${v.latest_runtime_run_id}`} onClick={(e) => e.stopPropagation()} className="mr-3 text-accent hover:underline">Runtime</Link>
+                            : v.executable ? <Link href="/executions" onClick={(e) => e.stopPropagation()} className="mr-3 text-accent hover:underline" title="Trusted fixture: sandboxed validation available">Validate</Link> : null}
                           {!v.latest_run_id && <button onClick={(e) => { e.stopPropagation(); runQc(v.id); }} className="text-accent hover:underline">Run QC</button>}
                         </Td>
                       </tr>

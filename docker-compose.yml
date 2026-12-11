@@ -30,6 +30,10 @@ services:
       REDIS_URL: redis://redis:6379/0
       CORS_ORIGINS: http://localhost:3000
       PACKAGE_STORAGE_DIR: /data/packages
+      OPERATOR_TOKEN: ${OPERATOR_TOKEN:-}
+      EXEC_TOTAL_CPUS: ${EXEC_TOTAL_CPUS:-6}
+      EXEC_TOTAL_MEMORY_MB: ${EXEC_TOTAL_MEMORY_MB:-4096}
+      EXEC_MAX_CONCURRENT: ${EXEC_MAX_CONCURRENT:-6}
     volumes:
       - packages:/data/packages
       - ./samples:/app/samples:ro
@@ -40,13 +44,65 @@ services:
 
   worker:
     build: ./backend
-    command: celery -A app.worker.celery_app worker --loglevel=info --concurrency=2
+    command: celery -A app.worker.celery_app worker -Q celery --loglevel=info --concurrency=2 -n qc@%h
     environment: *appenv
     volumes:
       - packages:/data/packages
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
+
+  # Sandboxed execution worker: the ONLY service that can reach the Docker API (through a filtering proxy).
+  exec-worker:
+    build: ./backend
+    command: celery -A app.worker.celery_app worker -Q exec --loglevel=info --concurrency=${EXEC_WORKER_CONCURRENCY:-6} -n exec@%h
+    environment:
+      <<: *appenv
+      EXEC_WORKER: "1"
+      EXEC_DOCKER_HOST: tcp://docker-proxy:2375
+    volumes:
+      - packages:/data/packages:ro
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [default, execnet]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      docker-proxy: { condition: service_started }
+
+  # Filtering Docker API proxy: containers/images only; no exec, volumes, build, swarm, secrets, plugins, system.
+  # NOTE: mounting the socket here is still root-equivalent on the host for whoever can reach the proxy; it sits on an
+  # internal network reachable only by the exec worker. See docs/EXECUTION.md.
+  docker-proxy:
+    image: tecnativa/docker-socket-proxy:0.3.0
+    environment:
+      CONTAINERS: 1
+      IMAGES: 1
+      POST: 1
+      EXEC: 0
+      VOLUMES: 0
+      BUILD: 0
+      NETWORKS: 0
+      SERVICES: 0
+      SWARM: 0
+      SECRETS: 0
+      PLUGINS: 0
+      SYSTEM: 0
+      INFO: 0
+      AUTH: 0
+      COMMIT: 0
+      DISTRIBUTION: 0
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock:ro"]
+    networks: [execnet]
+    restart: unless-stopped
+
+  # Trusted runtime image build:  docker compose --profile build build runtime-py312
+  runtime-py312:
+    profiles: [build]
+    build: ./runtime/py312
+    image: evalforge/runtime-py312:1
 
   frontend:
     build:
@@ -61,6 +117,10 @@ services:
     volumes: ["./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
     ports: ["127.0.0.1:9090:9090"]
     depends_on: [backend]
+
+networks:
+  execnet:
+    internal: true
 
 volumes:
   pgdata:

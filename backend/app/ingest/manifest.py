@@ -42,6 +42,15 @@ class Verifier(_M):
     timeout_s: int | None = Field(default=None, ge=1, le=3600)
 
 
+class NegativeControl(_M):
+    """A known-incorrect variant of the reference solution. `path` REPLACES the reference solution file in the sandbox.
+    `expected_failures` are substrings of pytest node ids that must fail for the control to count as correctly rejected."""
+    id: str = Field(pattern=r"^[a-z0-9][a-z0-9._-]{0,59}$")
+    path: str = Field(max_length=300)
+    description: str = Field(default="", max_length=1000)
+    expected_failures: list[str] = []
+
+
 class TaskSpec(_M):
     id: str = Field(pattern=SLUG)
     title: str = Field(min_length=1, max_length=300)
@@ -55,6 +64,7 @@ class TaskSpec(_M):
     dependencies: Dependencies = Dependencies()
     environment: Environment | None = None
     requirements: list[Requirement] = []
+    negative_controls: list[NegativeControl] = []
 
 
 class BenchmarkMeta(_M):

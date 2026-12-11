@@ -61,3 +61,9 @@ All paths are package-relative, use `/`, and must not escape the package root.
 Weights must be finite, positive and sum to 1.0 (±1e-6); ids unique; automated criteria need a `verifier_ref` that exists.
 
 Unknown fields are rejected (`extra: forbid`) so typos are caught. Schema evolution adds a new `schema_version`.
+
+## `tasks[].negative_controls` (Phase 3, optional)
+
+`[{"id": "no-buzz", "path": "tasks/x/controls/no_buzz.py", "description": "...", "expected_failures": ["test_buzz"]}]` — a known-incorrect
+variant that **replaces** `reference_solution` during runtime validation. `expected_failures` are substrings of pytest node ids that must
+fail for the control to count as rejected for the right reason. Static QC treats the `path` as a referenced file (existence, size, path safety).

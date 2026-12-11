@@ -16,6 +16,8 @@ from app.ingest.manifest import manifest_json_schema
 from app.models import (
     SEVERITY_ORDER, Benchmark, BenchmarkVersion, EvaluationRun, ExecutionResult, Finding, RunKind, Task,
 )
+from app.execution import trust
+from app.execution.rules import RUNTIME_RULES
 from app.qc import dispatch, service as qc
 from app.qc.engine import REGISTRY, ruleset_version
 from app.qc.report import build_report
@@ -62,6 +64,12 @@ def _version_out(db: Session, v: BenchmarkVersion) -> VersionOut:
                      .order_by(EvaluationRun.created_at.desc()).limit(1))
     if last:
         out.latest_run_id, out.latest_run_status = last.id, last.status
+    rt = db.scalar(select(EvaluationRun).where(EvaluationRun.version_id == v.id, EvaluationRun.kind == "oracle")
+                   .order_by(EvaluationRun.created_at.desc()).limit(1))
+    if rt:
+        out.latest_runtime_run_id, out.latest_runtime_run_status = rt.id, rt.status
+    why = trust.block_reason(v.sha256)
+    out.executable, out.execution_block_reason = why is None, why
     return out
 
 
@@ -105,7 +113,9 @@ def manifest_schema():
 def rules():
     ruleset_version()
     return {"ruleset_version": ruleset_version(), "verdict_policy": POLICY_VERSION,
-            "rules": [r.meta() for r in sorted(REGISTRY.values(), key=lambda r: r.id)]}
+            "rules": [r.meta() for r in sorted(REGISTRY.values(), key=lambda r: r.id)],
+            "runtime_rules": [{"id": r.id, "title": r.title, "severity": r.severity, "category": r.category, "description": r.description,
+                               "remediation": r.remediation} for r in sorted(RUNTIME_RULES.values(), key=lambda r: r.id)]}
 
 
 # ---- ingestion -------------------------------------------------------------------------------------------------
@@ -316,4 +326,6 @@ def overview(db: Session = Depends(get_db)):
         verdicts=_counts(db, BenchmarkVersion.verdict),
         top_rules=_counts(db, Finding.rule_id)[:8],
         recent_runs=[_run_out(db, r) for r in recent],
+        runtime_verdicts=_counts(db, BenchmarkVersion.runtime_verdict),
+        job_outcomes=_counts(db, ExecutionResult.outcome),
     )

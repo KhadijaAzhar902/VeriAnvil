@@ -1,0 +1,73 @@
+{
+  "note": "Original synthetic fixtures built by tests/fixtures/exec_builders.py. Only these (plus EXECUTION_TRUSTED_SHA256) may execute.",
+  "fixtures": [
+    {
+      "slug": "synthetic-exec-good",
+      "sha256": "d4e81bc926c50c9cc887c8f7cf79e8873bccabdd0e412279bd58690f47295b70",
+      "expected": "PASS",
+      "rules": []
+    },
+    {
+      "slug": "synthetic-exec-bad-oracle",
+      "sha256": "b737399c312fa5f89183fa6e2a8f6b0f4f88bc70448367f6fc4c4afd9789f932",
+      "expected": "FAIL",
+      "rules": [
+        "EF-RUN-001"
+      ]
+    },
+    {
+      "slug": "synthetic-exec-weak-verifier",
+      "sha256": "b5f4d4974dae10bd0e61808f67fe0ae259ea3c2d51eeec01148e7428f1f2b9ad",
+      "expected": "FAIL",
+      "rules": [
+        "EF-RUN-006"
+      ]
+    },
+    {
+      "slug": "synthetic-exec-invalid-control",
+      "sha256": "7fa9aa601e291ec1ce6610d7edbdebeea840deadad7f6401ea0b7d64f1acaa5b",
+      "expected": "INCONCLUSIVE",
+      "rules": [
+        "EF-RUN-007"
+      ]
+    },
+    {
+      "slug": "synthetic-exec-flaky",
+      "sha256": "6cf54ceaf7a66c117f41115ab0c24e60fa0463a91989cc869f44044c7f001996",
+      "expected": "FAIL",
+      "rules": [
+        "EF-RUN-005"
+      ]
+    },
+    {
+      "slug": "synthetic-exec-timeout",
+      "sha256": "32d8ae617a5555a2a30c2c98ed886dfe62e612d77c6726302b7a94bb1910c9c6",
+      "expected": "FAIL",
+      "rules": [
+        "EF-RUN-002"
+      ]
+    },
+    {
+      "slug": "synthetic-exec-memory",
+      "sha256": "561aa060aa30606b610b1baee08ce8de48032eaa819894a037f85e36cab483ac",
+      "expected": "FAIL",
+      "rules": [
+        "EF-RUN-003"
+      ]
+    },
+    {
+      "slug": "synthetic-exec-malformed-config",
+      "sha256": "2310b5114dd72a7f1ded9e1031814fb938ab03aec5dae9cfc997868290bead62",
+      "expected": "INCONCLUSIVE",
+      "rules": [
+        "EF-RUN-011"
+      ]
+    },
+    {
+      "slug": "synthetic-exec-isolation",
+      "sha256": "de5333cf2247a42c7b258795e5c1a9345938feefb3d1911171dd64e288623bbb",
+      "expected": "PASS",
+      "rules": []
+    }
+  ]
+}
