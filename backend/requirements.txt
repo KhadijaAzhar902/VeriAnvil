@@ -1,0 +1,10 @@
+fastapi==0.115.14
+uvicorn[standard]==0.32.*
+SQLAlchemy==2.0.59
+alembic==1.14.1
+psycopg[binary]==3.2.13
+pydantic-settings==2.*
+prometheus-client
+celery==5.5.3
+kombu==5.5.4
+redis==5.2.1
