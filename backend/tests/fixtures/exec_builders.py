@@ -219,6 +219,48 @@ def isolation() -> bytes:
                    controls=[("zero", "def answer():\n    return 0\n", ["test_answer"])], env={"timeout_s": 30, "memory_mb": 256})
 
 
+
+# ---- evaluation suite (Phase 4): four small original tasks used to evaluate (mock) models --------------------------------
+def eval_suite() -> bytes:
+    from app.llm.mock import BUGGY, CORRECT
+    specs = {
+        "fizzbuzz": ("FizzBuzz list", "Implement `fizzbuzz(n)` returning a list of strings for 1..n: multiples of 3 are \"Fizz\", of 5 \"Buzz\", of both \"FizzBuzz\", others the decimal string.",
+                     "from solution import fizzbuzz\n\n\ndef test_plain():\n    assert fizzbuzz(2) == ['1', '2']\n\n\ndef test_fizz():\n    assert fizzbuzz(3)[-1] == 'Fizz'\n\n\n"
+                     "def test_buzz():\n    assert fizzbuzz(5)[-1] == 'Buzz'\n\n\ndef test_fizzbuzz():\n    assert fizzbuzz(15)[-1] == 'FizzBuzz'\n", ["test_buzz", "test_fizzbuzz"]),
+        "ports": ("Parse listening ports", "Implement `load_ports(text)`: `text` is YAML with a top-level `ports` list of integers. Return the ports sorted ascending; a document without `ports` gives [].",
+                  "from solution import load_ports\n\n\ndef test_sorted():\n    assert load_ports('ports: [8080, 80, 443]') == [80, 443, 8080]\n\n\ndef test_missing():\n    assert load_ports('name: x') == []\n\n\n"
+                  "def test_empty():\n    assert load_ports('') == []\n", ["test_sorted"]),
+        "slugify": ("Slugify text", "Implement `slugify(text)`: lowercase the text, replace every run of non-alphanumeric characters with a single hyphen and strip leading/trailing hyphens.",
+                    "from solution import slugify\n\n\ndef test_basic():\n    assert slugify('Hello World') == 'hello-world'\n\n\ndef test_punctuation():\n    assert slugify('Hello,   World!') == 'hello-world'\n\n\n"
+                    "def test_edges():\n    assert slugify('  --A b--  ') == 'a-b'\n", ["test_punctuation", "test_edges"]),
+        "running-total": ("Running total", "Implement `running_total(nums)` returning the cumulative sums of a list of numbers, e.g. [1, 2, 3] -> [1, 3, 6]. An empty list gives [].",
+                          "from solution import running_total\n\n\ndef test_basic():\n    assert running_total([1, 2, 3]) == [1, 3, 6]\n\n\ndef test_empty():\n    assert running_total([]) == []\n\n\n"
+                          "def test_negative():\n    assert running_total([5, -2, 1]) == [5, 3, 4]\n", ["test_basic", "test_negative"]),
+    }
+    files = {"README.md": "# Synthetic evaluation suite\nOriginal fixture for model evaluation.\n"}
+    tasks = []
+    for tid, (title, instr, test, expect) in specs.items():
+        d = f"tasks/{tid}"
+        files[f"{d}/instructions.md"] = f"# {title}\n\n{instr}\n"
+        files[f"{d}/solution.py"] = CORRECT[tid][1]
+        files[f"{d}/tests/test_{tid.replace('-', '_')}.py"] = test
+        files[f"{d}/controls/buggy.py"] = BUGGY[tid]
+        tpath = f"{d}/tests/test_{tid.replace('-', '_')}.py"
+        files[f"{d}/rubric.json"] = json.dumps({"name": f"{title} rubric", "criteria": [
+            {"id": "correct", "description": "Produces the specified results", "weight": 0.7, "kind": "automated", "verifier_ref": tpath},
+            {"id": "clarity", "description": "Readable, idiomatic code", "weight": 0.3, "kind": "manual"}]}, indent=2)
+        tasks.append({"id": tid, "title": title, "difficulty": "easy", "tags": ["eval"], "instructions": f"{d}/instructions.md", "reference_solution": f"{d}/solution.py",
+                      "tests": [tpath], "verifier": {"type": "pytest", "timeout_s": 8}, "rubric": f"{d}/rubric.json",
+                      "requirements": [{"id": "R1", "text": "Behaviour matches the specification"}],
+                      "negative_controls": [_ctl("buggy", f"{d}/controls/buggy.py", "Plausible but incorrect", expect)],
+                      **({"dependencies": {"python": ["pyyaml==6.0.2"]}} if tid == "ports" else {})})
+    m = {"schema_version": "1.0", "benchmark": {"id": "synthetic-eval-suite", "name": "Synthetic Eval Suite", "version": "1.0.0", "description": "Four small original Python tasks for model evaluation.",
+                                                "license": "CC0-1.0", "authors": ["EvalForge synthetic fixtures"]},
+         "defaults": {"environment": {"image": "python:3.12.7-slim", "timeout_s": 8, "memory_mb": 128, "cpus": 1, "network": "none"}}, "tasks": tasks}
+    files["manifest.json"] = json.dumps(m, indent=2)
+    return make_zip(files)
+
+
 # slug -> (builder, expected runtime verdict, rule ids that must be present)
 EXEC_FIXTURES: dict[str, tuple[Callable[[], bytes], str, set[str]]] = {
     "synthetic-exec-good": (good, "PASS", set()),
@@ -230,4 +272,5 @@ EXEC_FIXTURES: dict[str, tuple[Callable[[], bytes], str, set[str]]] = {
     "synthetic-exec-memory": (memory, "FAIL", {"EF-RUN-003"}),
     "synthetic-exec-malformed-config": (malformed_config, "INCONCLUSIVE", {"EF-RUN-011"}),
     "synthetic-exec-isolation": (isolation, "PASS", set()),
+    "synthetic-eval-suite": (eval_suite, "PASS", set()),
 }

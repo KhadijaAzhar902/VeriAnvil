@@ -145,3 +145,69 @@ def test_live_execution_runs_in_real_sandboxes(http, slug, verdict, rule):
         jobs = http.get(f"/api/v1/execution/runs/{run['id']}/jobs").json()
         det = http.get(f"/api/v1/execution/jobs/{jobs[0]['id']}").json()
         assert det["sandbox"]["hardening"]["network_mode"] == "none" and det["container_id"]
+
+
+# ---- Phase 4: API -> eval worker (mock provider) -> exec worker -> real sandbox containers ------------------------
+def _eval_start(http, tok, models, trials=1, tasks=None, **extra):
+    from tests.fixtures import exec_builders as eb
+    up = http.post("/api/v1/packages", files={"file": ("ev.zip", eb.eval_suite(), "application/zip")}, params={"auto_qc": "false"})
+    assert up.status_code in (200, 201), up.text
+    cfg = {"models": [{"provider": "mock", "model": m} for m in models], "trials": trials}
+    if tasks:
+        cfg["tasks"] = tasks
+    r = http.post("/api/v1/evaluations/runs", json={"version_id": up.json()["version"]["id"], "config": cfg, **extra}, headers={"Authorization": f"Bearer {tok}"})
+    return r
+
+
+def _wait_eval(http, rid, timeout=300):
+    t0, last = time.time(), None
+    while time.time() - t0 < timeout:
+        last = http.get(f"/api/v1/evaluations/runs/{rid}").json()
+        if last["status"] in ("completed", "failed", "cancelled"):
+            return last
+        time.sleep(1.5)
+    raise AssertionError(f"evaluation stuck: {last}")
+
+
+def test_live_evaluation_guards(http):
+    tok = _operator_token()
+    if not tok:
+        pytest.skip("no operator token")
+    from tests.fixtures import exec_builders as eb
+    vid = http.post("/api/v1/packages", files={"file": ("ev.zip", eb.eval_suite(), "application/zip")}, params={"auto_qc": "false"}).json()["version"]["id"]
+    body = {"version_id": vid, "config": {"models": [{"provider": "mock", "model": "mock-expert"}]}}
+    assert http.post("/api/v1/evaluations/runs", json=body).status_code == 401
+    assert http.post("/api/v1/evaluations/runs", json=body, headers={"Authorization": "Bearer wrong"}).status_code == 401
+    for approve in (False, True):
+        r = http.post("/api/v1/evaluations/runs", json={**body, "config": {"models": [{"provider": "openai", "model": "gpt-4o-mini"}]}, "approve_billable": approve},
+                      headers={"Authorization": f"Bearer {tok}"})
+        assert r.status_code == 403 and r.json()["detail"]["code"] == "PROVIDER_NOT_PERMITTED"
+    untrusted = http.post("/api/v1/packages", files={"file": ("u.zip", b.variant(f"e2e-ev-{uuid.uuid4().hex[:8]}", "1.0.0", lambda f, m: None), "application/zip")}, params={"auto_qc": "false"}).json()["version"]["id"]
+    r = http.post("/api/v1/evaluations/runs", json={**body, "version_id": untrusted}, headers={"Authorization": f"Bearer {tok}"})
+    assert r.status_code == 403 and r.json()["detail"]["code"] == "EXECUTION_NOT_PERMITTED"
+    prov = {p["id"]: p for p in http.get("/api/v1/evaluations/providers").json()["providers"]}
+    assert prov["mock"]["available"] and not prov["openai"]["available"]
+    assert "sk-" not in http.get("/api/v1/evaluations/providers").text
+
+
+def test_live_evaluation_runs_models_through_real_sandboxes(http):
+    tok = _operator_token()
+    if not tok:
+        pytest.skip("no operator token")
+    r = _eval_start(http, tok, ["mock-expert", "mock-syntax", "mock-slowcode", "mock-chatty"], tasks=["fizzbuzz"])
+    assert r.status_code == 202, r.text
+    run = _wait_eval(http, r.json()["id"])
+    assert run["status"] == "completed" and run["contains_mock_results"] is True
+    agg = {m["model"]: m for m in http.get(f"/api/v1/evaluations/runs/{run['id']}/summary").json()["models"]}
+    assert agg["mock-expert"]["mean_score"] == 1.0
+    assert agg["mock-syntax"]["failure_distribution"] == {"implementation_failure": 1}
+    assert agg["mock-slowcode"]["failure_distribution"] == {"timeout": 1}
+    assert agg["mock-chatty"]["failure_distribution"] == {"invalid_format": 1}
+    t = http.get(f"/api/v1/evaluations/runs/{run['id']}/trials", params={"model_key": "mock/mock-expert#0"}).json()
+    items = t["items"] if isinstance(t, dict) else t
+    d = http.get(f"/api/v1/evaluations/trials/{items[0]['id']}").json()
+    assert d["exec_job_id"] and d["score"]["execution"]["outcome"] == "passed" and d["is_mock"]
+    job = http.get(f"/api/v1/execution/jobs/{d['exec_job_id']}").json()
+    assert job["sandbox"]["hardening"]["network_mode"] == "none"
+    rep = http.get(f"/api/v1/evaluations/runs/{run['id']}/report", params={"download": True})
+    assert rep.json()["schema"] == "evalforge.evaluation-report/1" and "sk-" not in rep.text

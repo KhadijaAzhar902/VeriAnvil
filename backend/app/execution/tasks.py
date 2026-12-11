@@ -64,7 +64,7 @@ def sweep() -> dict:
         log.exception("janitor failed")
     n = 0
     with SessionLocal() as db:
-        for rid in db.scalars(select(EvaluationRun.id).where(EvaluationRun.kind == "oracle", EvaluationRun.status.in_(["queued", "running"]))):
+        for rid in db.scalars(select(EvaluationRun.id).where(EvaluationRun.kind.in_(["oracle", "model_eval"]), EvaluationRun.status.in_(["queued", "running"]))):
             run = db.get(EvaluationRun, rid)
             for jid in service.requeue_run(db, run):
                 celery_app.send_task("evalforge.exec.job", args=[str(jid)], queue="exec")

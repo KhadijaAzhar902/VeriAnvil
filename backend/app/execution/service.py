@@ -176,13 +176,18 @@ def execute_job(job_id: uuid.UUID, runner: Runner, governor: Governor, retries_s
             if not _claim(db, job_id):
                 return "skipped"
             _set_run_running(db, run.id)
-            res, outcome, err = _run_one(version, plan, job, runner, run)
+            override = None
+            if job.phase == "model":  # model-evaluation candidate: untrusted code, executed only here, inside the sandbox
+                from app.models import EvalTrial
+                tr = db.get(EvalTrial, uuid.UUID(job.control_id))
+                override = (tr.extracted_code or "").encode() if tr else b""
+            res, outcome, err = _run_one(version, plan, job, runner, run, override)
         finally:
             governor.release(lease)
         return _persist(db, job_id, res, outcome, err, plan, retries_so_far)
 
 
-def _run_one(version, plan, job, runner, run) -> tuple[SandboxResult, str, str | None]:
+def _run_one(version, plan, job, runner, run, override: bytes | None = None) -> tuple[SandboxResult, str, str | None]:
     s = get_settings()
     if (why := trust.block_reason(version.sha256)):  # re-checked at execution time
         return SandboxResult(), oc.CONFIG_ERROR, why
@@ -191,7 +196,7 @@ def _run_one(version, plan, job, runner, run) -> tuple[SandboxResult, str, str |
         workspace.verify_archive(path, version.sha256)
         tp = workspace.TaskPlan(plan["slug"], plan["tests"], plan["solution"], plan["controls"], plan["timeout_s"], plan["memory_mb"], plan["cpus"], plan["network"])
         ctrl = next((c["path"] for c in plan["controls"] if c["id"] == job.control_id), None) if job.control_id else None
-        payload = workspace.build_payload(path, tp, ctrl, job.repeat_index, s.exec_max_log_bytes)
+        payload = workspace.build_payload(path, tp, ctrl, job.repeat_index, s.exec_max_log_bytes, override)
     except workspace.IntegrityError as e:
         return SandboxResult(), oc.CONFIG_ERROR, f"integrity: {e}"
     except FileNotFoundError as e:
@@ -231,10 +236,19 @@ def _persist(db: Session, job_id: uuid.UUID, res: SandboxResult, outcome: str, e
         stdout_tail=(f.get("stdout") or "")[-s.exec_max_log_bytes:], stderr_tail=((f.get("stderr") if f else res.raw_log_tail) or "")[-s.exec_max_log_bytes:],
         image_id=res.image_id, container_id=res.container_id, error=(err or "")[:2000] or None, sandbox=sandbox))
     db.commit()
+    _after_job(db, job_id)
+    return "completed" if status == "completed" else "failed"
+
+
+def _after_job(db: Session, job_id: uuid.UUID) -> None:
     job = db.get(ExecutionResult, job_id)
+    run = db.get(EvaluationRun, job.run_id)
+    if run.kind == RunKind.model_eval.value:  # model evaluation: score the candidate; the evaluation service finalizes its own run
+        from app.evaluation import service as ev
+        ev.on_exec_done(db, job_id)
+        return
     _progress(db, job.run_id)
     finalize_if_done(db, job.run_id)
-    return "completed" if status == "completed" else "failed"
 
 
 def _progress(db: Session, run_id: uuid.UUID) -> None:
@@ -336,5 +350,4 @@ def fail_job_permanently(job_id: uuid.UUID, error: str) -> None:
         db.execute(update(ExecutionResult).where(ExecutionResult.id == job_id, ExecutionResult.status.in_(["queued", "running"])).values(
             status="failed", outcome=oc.INFRA_ERROR, finished_at=utcnow(), error=error[:1000], result_digest=oc.digest(oc.INFRA_ERROR, [])))
         db.commit()
-        job = db.get(ExecutionResult, job_id)
-        finalize_if_done(db, job.run_id)
+        _after_job(db, job_id)

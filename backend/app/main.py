@@ -34,6 +34,8 @@ def create_app() -> FastAPI:
     app.include_router(api)
     from app.api.execution import router as execution_router
     app.include_router(execution_router)
+    from app.api.evaluation import router as evaluation_router
+    app.include_router(evaluation_router)
 
     @app.get("/metrics", include_in_schema=False)
     def metrics():

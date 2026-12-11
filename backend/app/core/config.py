@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -56,6 +57,27 @@ class Settings(BaseSettings):
     exec_max_repeats: int = 20
     exec_job_max_retries: int = 3
     exec_stale_job_seconds: int = 900
+
+    # --- Phase 4: LLM evaluation. Credentials are server-side only (SecretStr) and never serialised or logged. ---
+    openai_api_key: SecretStr | None = None
+    openai_base_url: str = "https://api.openai.com"
+    anthropic_api_key: SecretStr | None = None
+    anthropic_base_url: str = "https://api.anthropic.com"
+    gemini_api_key: SecretStr | None = None
+    gemini_base_url: str = "https://generativelanguage.googleapis.com"
+    openai_compat_base_url: str = ""
+    openai_compat_api_key: SecretStr | None = None
+    ollama_base_url: str = ""  # e.g. http://host.docker.internal:11434 ; empty = not configured
+    llm_billable_enabled: bool = False  # master switch: external (billable) providers are refused unless true AND the run is approved
+    llm_max_concurrent_per_provider: int = 4
+    llm_request_timeout_s: int = 60
+    llm_max_retries: int = 3
+    llm_max_retry_wait_s: float = 20.0
+    llm_pricing_json: str = "{}"  # {"provider/model": {"input_per_mtok": 1.0, "output_per_mtok": 2.0}}
+    llm_max_response_chars: int = 100_000
+    eval_max_trials_per_run: int = 2000
+    eval_stale_trial_seconds: int = 900
+    eval_worker_concurrency: int = 8
 
     @property
     def cors_origin_list(self) -> list[str]:

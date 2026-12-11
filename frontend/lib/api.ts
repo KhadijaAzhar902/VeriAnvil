@@ -159,3 +159,69 @@ export async function execPost<T>(path: string, body?: unknown): Promise<T> {
   return r.json();
 }
 export const execReportUrl = (runId: string) => `${API_URL}/api/v1/execution/runs/${runId}/report?download=true`;
+
+// ---- Phase 4: LLM evaluation ---------------------------------------------------------------------------------
+export type Provider = {
+  id: string; label: string; configured: boolean; billable: boolean; simulated: boolean; local: boolean; available: boolean;
+  blocked_reason: string | null; suggested_models: string[]; model_notes?: Record<string, string>;
+};
+export type ProvidersResp = { providers: Provider[]; billable_enabled: boolean; note: string };
+export type PromptTpl = { id: string; name: string; version: number; response_format: string; description: string; content_hash: string; builtin?: boolean };
+export type EvalRun = Omit<Run, "verdict" | "summary"> & {
+  verdict: null; summary: Record<string, unknown>; contains_mock_results: boolean; trial_counts: Record<string, number>; enqueued?: number;
+  config: { eval: { models: { provider: string; model: string; params: Record<string, number> }[]; trials: number; tasks: string[] | null; prompt: { name: string; version: number };
+    judge: { provider: string; model: string } | null; timeout_s: number; max_retries: number }; prompt: { name: string; version: number; hash: string; format: string };
+    skipped_tasks: Record<string, string> | null; approved_billable: boolean };
+};
+export type Latency = { mean: number | null; p50: number | null; p95: number | null; n: number };
+export type ModelAgg = {
+  model_key: string; provider: string; model: string; is_mock: boolean; n_trials: number; n_done: number; n_scored: number; n_provider_failures: number;
+  mean_score: number | null; score_stdev: number | null; pass_rate: number | null; mean_rubric_score: number | null; inconsistent_tasks: string[];
+  tasks: Record<string, { mean: number; min: number; max: number; n: number; inconsistent: boolean; categories: string[] }>;
+  failure_distribution: Record<string, number>; latency_ms: Latency;
+  tokens: { input: number; output: number; trials_with_usage: number; trials_missing_usage: number };
+  cost_usd: { total: number | null; complete: boolean; simulated: boolean };
+  judge: { mean_score: number | null; n: number; subjective: true } | null;
+};
+export type EvalSummary = { models: ModelAgg[]; tasks: string[]; contains_mock_results: boolean; run_status: string };
+export type TrialLight = {
+  id: string; run_id: string; task_slug: string; model_key: string; provider: string; model: string; is_mock: boolean; trial_index: number; status: string;
+  final_score: number | null; category: string | null; confidence: number | null; latency_ms: number | null;
+  usage: { input_tokens: number; output_tokens: number; total: number } | null; cost_usd: number | null; judge_status: string | null; judge_score: number | null; exec_outcome: string | null;
+};
+export type Assertion = { id: string; type: string; score: number; weight: number; passed: boolean; detail: string };
+export type RubricCriterion = { id: string; kind: string; basis: string; score: number | null; weight: number; description: string };
+export type TrialDetail = TrialLight & {
+  params: Record<string, number>; request: { prompt: string; messages: { role: string; content: string }[]; json_mode: boolean; parameters: Record<string, number> };
+  response_text: string | null; response_meta: Record<string, unknown>; parse: { ok: boolean; errors: string[]; format: string; lenient: boolean; code_chars: number; notes: string | null } | null;
+  extracted_code: string | null;
+  score: { kind: string; score: number; assertions: Assertion[]; rubric: { score: number | null; coverage: number; criteria: RubricCriterion[] }; execution: { outcome: string; passed?: number; failed?: number; total?: number } | null } | null;
+  classification: { category: string; label: string; summary: string; confidence: number; evidence: Record<string, unknown>[] } | null;
+  judge: { status: string; subjective: boolean; score?: number | null; note?: string; error?: string; criteria?: { id: string; score: number; rationale?: string }[]; model?: string } | null;
+  error: string | null; attempts: number; worker: string | null; exec_job_id: string | null; observability_note: string;
+};
+export type TrialCompare = { a: TrialDetail; b: TrialDetail; same_task: boolean; score_delta: number | null; response_diff: string[]; category_a: string | null; category_b: string | null };
+
+export async function evalPost<T>(path: string, body?: unknown): Promise<T> {
+  const token = getOperatorToken();
+  const r = await fetch(`${API_URL}/api/v1/evaluations${path}`, {
+    method: "POST", headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (!r.ok) {
+    let m = `${r.status}`;
+    try {
+      const j = await r.json();
+      m = j.detail?.message ?? (j.detail?.errors ? j.detail.errors.join("; ") : typeof j.detail === "string" ? j.detail : m);
+    } catch { /* ignore */ }
+    throw new ApiError(r.status, m);
+  }
+  return r.json();
+}
+export const evalReportUrl = (runId: string) => `${API_URL}/api/v1/evaluations/runs/${runId}/report?download=true`;
+
+export const CATEGORY_LABEL: Record<string, string> = {
+  passed: "Passed", assertion_failure: "Failed assertions", implementation_failure: "Implementation failure", instruction_following: "Instruction following",
+  invalid_format: "Invalid format", benchmark_defect: "Benchmark / verifier defect", provider_error: "Provider error", infrastructure_error: "Infrastructure error",
+  timeout: "Timeout", resource_limit: "Resource limit", inconclusive: "Inconclusive",
+};

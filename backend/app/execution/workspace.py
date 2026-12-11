@@ -54,7 +54,7 @@ def _safe(p: str) -> bool:
     return bool(p) and not p.startswith("/") and "\\" not in p and "\x00" not in p and ".." not in p.split("/")
 
 
-def build_payload(zip_path: Path, plan: TaskPlan, control_path: str | None, repeat_index: int, max_log_bytes: int) -> bytes:
+def build_payload(zip_path: Path, plan: TaskPlan, control_path: str | None, repeat_index: int, max_log_bytes: int, solution_override: bytes | None = None) -> bytes:
     """control_path=None -> oracle (reference solution). Otherwise the control file REPLACES the solution content."""
     sol_dir = posixpath.dirname(plan.solution)
     test_dirs = {posixpath.dirname(t) for t in plan.tests}
@@ -73,6 +73,10 @@ def build_payload(zip_path: Path, plan: TaskPlan, control_path: str | None, repe
             want[name] = zf.read(info)
 
         add(plan.solution, control_path)  # same destination path either way
+        if solution_override is not None:  # model-generated candidate replaces the solution file (still run only inside the sandbox)
+            if len(solution_override) > MAX_MEMBER_BYTES:
+                raise IntegrityError("candidate solution too large")
+            want[plan.solution] = solution_override
         for t in plan.tests:
             add(t)
         for n in sorted(names):  # sibling support files (conftest.py, helpers) next to tests / solution

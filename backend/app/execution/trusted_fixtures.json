@@ -68,6 +68,12 @@
       "sha256": "de5333cf2247a42c7b258795e5c1a9345938feefb3d1911171dd64e288623bbb",
       "expected": "PASS",
       "rules": []
+    },
+    {
+      "slug": "synthetic-eval-suite",
+      "sha256": "57dbde22cefe8a814c1c409152ba34e6771744f9d8313e67eba6d0233855c00a",
+      "expected": "PASS",
+      "rules": []
     }
   ]
 }

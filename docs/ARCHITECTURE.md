@@ -59,3 +59,10 @@ Phase 1 ships none of this execution path: `POST /api/v1/runs` only records a `q
   `governor` (Redis resource leases), `service` (lifecycle), `analysis`/`outcomes` (pure verdict logic), `janitor`, `tasks`.
 * `runtime/py312/`: the trusted image (entrypoint + pytest plugin). Data: `execution_results` is the job table; runtime runs are
   `evaluation_runs` with `kind='oracle'`; findings use `EF-RUN-*`. Details: [EXECUTION.md](EXECUTION.md).
+
+## Phase 4 additions
+
+- `app/llm/` provider abstraction (httpx; mock; retry/rate-limit handling; redaction), `app/evaluation/` (prompts, extraction, scoring, classification, aggregation, judge, service, Celery tasks), `app/api/evaluation.py`.
+- Services: `eval-worker` calls providers over the network with **no Docker access**; `exec-worker` remains the only sandbox executor. Queues: `celery` (QC), `exec`, `eval`.
+- Tables (migration 0004): `prompt_templates`, `eval_configs` (immutable versions), `eval_trials`. Runs reuse `evaluation_runs` with `kind=model_eval`.
+- Flow: API creates run + trials -> eval worker claims a trial (atomic UPDATE), calls the provider under a Redis per-provider limiter -> parse -> sandbox job (`ExecutionResult`, phase `model`) on the exec queue -> completion hook scores, classifies, optionally judges -> conditional-UPDATE finalizer.

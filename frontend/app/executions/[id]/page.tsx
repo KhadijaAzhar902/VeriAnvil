@@ -68,7 +68,7 @@ function Matrix({ run, jobs, selected, onPick }: { run: ExecRun; jobs: ExecJob[]
               <span className="text-xs text-muted">limits {run.config.tasks[slug].limits.timeout_s}s · {run.config.tasks[slug].limits.memory_mb} MB · {run.config.tasks[slug].limits.cpus} cpu</span></div>
             {problems.length > 0 && <ul className="mb-2 list-disc pl-5 text-xs text-violet-300">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
             {problems.length === 0 && (
-              <table className="w-full text-xs">
+              <div className="overflow-x-auto"><table className="w-full min-w-[34rem] text-xs">
                 <thead><tr className="text-left text-muted"><th className="py-1 pr-3 font-medium">Subject</th><th className="py-1 pr-3 font-medium">Expected</th><th className="py-1 pr-3 font-medium">Repeats</th><th className="py-1 pr-3 font-medium">Observed</th><th className="py-1 font-medium">Reproducible</th></tr></thead>
                 <tbody>
                   {subjects.map((cid) => {
@@ -89,7 +89,7 @@ function Matrix({ run, jobs, selected, onPick }: { run: ExecRun; jobs: ExecJob[]
                     );
                   })}
                 </tbody>
-              </table>
+              </table></div>
             )}
           </div>
         );

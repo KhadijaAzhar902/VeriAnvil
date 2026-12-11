@@ -259,7 +259,74 @@ class ExecutionResult(_Mixin, Base):
     run: Mapped[EvaluationRun] = relationship(back_populates="results")
 
 
+class PromptTemplate(_Mixin, Base):
+    """Immutable, versioned prompt. A change is a new (name, version) row; runs snapshot the exact text they used."""
+
+    __tablename__ = "prompt_templates"
+    __table_args__ = (UniqueConstraint("name", "version", name="uq_prompt_name_version"),)
+
+    name: Mapped[str] = mapped_column(String(80), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    response_format: Mapped[str] = mapped_column(String(20))  # json_files | fenced_code
+    system: Mapped[str] = mapped_column(Text)
+    template: Mapped[str] = mapped_column(Text)
+    content_hash: Mapped[str] = mapped_column(String(64))
+    description: Mapped[str] = mapped_column(Text, default="")
+
+
+class EvalConfig(_Mixin, Base):
+    """Immutable, versioned evaluation configuration (models, parameters, trials, assertions, judge)."""
+
+    __tablename__ = "eval_configs"
+    __table_args__ = (UniqueConstraint("name", "version", name="uq_evalconfig_name_version"),)
+
+    name: Mapped[str] = mapped_column(String(80), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    config: Mapped[dict] = mapped_column(JsonType, default=dict)
+    content_hash: Mapped[str] = mapped_column(String(64))
+
+
+class EvalTrial(_Mixin, Base):
+    """One model call for one task (plus its sandboxed execution and scoring). Everything shown in the trace explorer is stored here:
+    only observable data (request, response, parse result, execution evidence, scoring decisions) - never hidden reasoning."""
+
+    __tablename__ = "eval_trials"
+    __table_args__ = (
+        UniqueConstraint("run_id", "task_slug", "model_key", "trial_index", name="uq_trial_identity"),
+        Index("ix_trial_run_status", "run_id", "status"),
+    )
+
+    run_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("evaluation_runs.id", ondelete="CASCADE"), index=True)
+    task_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("tasks.id", ondelete="SET NULL"), nullable=True)
+    task_slug: Mapped[str] = mapped_column(String(120))
+    model_key: Mapped[str] = mapped_column(String(200))  # "<provider>/<model>#<config index>"
+    provider: Mapped[str] = mapped_column(String(40), index=True)
+    model: Mapped[str] = mapped_column(String(120))
+    is_mock: Mapped[bool] = mapped_column(default=False)
+    trial_index: Mapped[int] = mapped_column(Integer, default=0)
+    status: Mapped[str] = mapped_column(String(20), default="queued", index=True)  # queued|calling|executing|completed|failed|cancelled
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    params: Mapped[dict] = mapped_column(JsonType, default=dict)
+    request: Mapped[dict] = mapped_column(JsonType, default=dict)       # messages + parameters sent (no credentials)
+    response_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    response_meta: Mapped[dict] = mapped_column(JsonType, default=dict)  # finish_reason, request id, retry events
+    usage: Mapped[dict | None] = mapped_column(JsonType, nullable=True)  # null = provider reported none
+    latency_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    cost_usd: Mapped[float | None] = mapped_column(Float, nullable=True)
+    parse: Mapped[dict] = mapped_column(JsonType, default=dict)
+    extracted_code: Mapped[str | None] = mapped_column(Text, nullable=True)
+    exec_job_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, nullable=True)
+    score: Mapped[dict] = mapped_column(JsonType, default=dict)         # deterministic: assertions + rubric
+    final_score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    classification: Mapped[dict] = mapped_column(JsonType, default=dict)
+    judge: Mapped[dict | None] = mapped_column(JsonType, nullable=True)  # subjective, advisory, never part of final_score
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    worker: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
 __all__ = [
-    "Base", "Benchmark", "BenchmarkVersion", "Task", "Rubric", "EvaluationRun", "Finding", "ExecutionResult",
+    "Base", "Benchmark", "BenchmarkVersion", "Task", "Rubric", "EvaluationRun", "Finding", "ExecutionResult", "PromptTemplate", "EvalConfig", "EvalTrial",
     "RunStatus", "RunKind", "Severity", "SEVERITY_ORDER", "Confidence", "FindingCategory", "Verdict", "utcnow",
 ]

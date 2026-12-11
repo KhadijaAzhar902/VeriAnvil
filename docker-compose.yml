@@ -34,6 +34,13 @@ services:
       EXEC_TOTAL_CPUS: ${EXEC_TOTAL_CPUS:-6}
       EXEC_TOTAL_MEMORY_MB: ${EXEC_TOTAL_MEMORY_MB:-4096}
       EXEC_MAX_CONCURRENT: ${EXEC_MAX_CONCURRENT:-6}
+      LLM_BILLABLE_ENABLED: ${LLM_BILLABLE_ENABLED:-false}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+      OPENAI_COMPAT_BASE_URL: ${OPENAI_COMPAT_BASE_URL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_COMPAT_API_KEY: ${OPENAI_COMPAT_API_KEY:-}
     volumes:
       - packages:/data/packages
       - ./samples:/app/samples:ro
@@ -45,7 +52,12 @@ services:
   worker:
     build: ./backend
     command: celery -A app.worker.celery_app worker -Q celery --loglevel=info --concurrency=2 -n qc@%h
-    environment: *appenv
+    environment:
+      <<: *appenv
+      OPENAI_API_KEY: ""
+      ANTHROPIC_API_KEY: ""
+      GEMINI_API_KEY: ""
+      OPENAI_COMPAT_API_KEY: ""
     volumes:
       - packages:/data/packages
     depends_on:
@@ -59,6 +71,10 @@ services:
     environment:
       <<: *appenv
       EXEC_WORKER: "1"
+      OPENAI_API_KEY: ""
+      ANTHROPIC_API_KEY: ""
+      GEMINI_API_KEY: ""
+      OPENAI_COMPAT_API_KEY: ""
       EXEC_DOCKER_HOST: tcp://docker-proxy:2375
     volumes:
       - packages:/data/packages:ro
@@ -71,6 +87,24 @@ services:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
       docker-proxy: { condition: service_started }
+
+  # Model-evaluation worker: calls LLM providers over the network. It has NO Docker access and NO execnet membership;
+  # model-generated code is only ever run by exec-worker in the Phase 3 sandbox.
+  eval-worker:
+    build: ./backend
+    command: celery -A app.worker.celery_app worker -Q eval --loglevel=info --concurrency=${EVAL_WORKER_CONCURRENCY:-8} -n eval@%h
+    environment:
+      <<: *appenv
+      EVAL_WORKER: "1"
+    volumes:
+      - packages:/data/packages:ro
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
 
   # Filtering Docker API proxy: containers/images only; no exec, volumes, build, swarm, secrets, plugins, system.
   # NOTE: mounting the socket here is still root-equivalent on the host for whoever can reach the proxy; it sits on an

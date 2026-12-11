@@ -1,7 +1,7 @@
 # EvalForge
 
-Distributed AI benchmarking and quality-control platform. **Status: Phase 3 - sandboxed execution and oracle validation.**
-Static QC (Phase 2) never executes uploaded code. Phase 3 adds Docker-sandboxed oracle / negative-control validation for allow-listed synthetic fixtures only (see docs/EXECUTION.md); LLM evaluation is Phase 4.
+Distributed AI benchmarking and quality-control platform. **Status: Phase 4 - LLM evaluation and failure analysis.**
+Static QC (Phase 2) never executes uploaded code. Phase 3 adds Docker-sandboxed oracle / negative-control validation for allow-listed synthetic fixtures only (see docs/EXECUTION.md); Phase 4 evaluates models against those benchmarks (see docs/EVALUATION.md); everything is demonstrable with the deterministic mock provider.
 
 ## What works today
 - Secure ZIP ingestion with a versioned manifest schema, checksums and immutable benchmark versions ([docs/INGESTION.md](docs/INGESTION.md), [docs/MANIFEST.md](docs/MANIFEST.md)).
@@ -59,3 +59,12 @@ Oracle + negative-control validation runs in hardened, network-less Docker conta
 Only original synthetic fixtures on an allowlist can execute; uploads are never run. Start the runtime image with
 `docker compose --profile build build runtime-py312`, set `OPERATOR_TOKEN` in `.env`, open http://localhost:3000/executions.
 Architecture, security limits and the "Docker is not a sufficient boundary for hostile code" caveat: [docs/EXECUTION.md](docs/EXECUTION.md).
+
+## Phase 4: LLM evaluation
+
+Providers: mock (default, deterministic, labelled `MOCK` everywhere), Ollama, OpenAI-compatible, OpenAI, Anthropic, Gemini.
+Real hosted providers are **billable and refused** unless `LLM_BILLABLE_ENABLED=true`, a key is set, and the run is explicitly approved.
+Keys are server-side only (eval worker); they never appear in logs, API responses or reports.
+Model-written code runs only in the Phase 3 sandbox, only for allow-listed benchmarks.
+UI: `/evaluations` (configure, history, live progress) and `/evaluations/<id>` (comparison, failure distribution, trace explorer, side-by-side, report download).
+Details: [docs/EVALUATION.md](docs/EVALUATION.md). New service: `eval-worker` (queue `eval`, no Docker access). Migration `0004` is additive.

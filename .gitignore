@@ -13,3 +13,4 @@ out/
 # uploaded benchmark packages & execution artifacts (untrusted)
 /data/
 backend/data/
+backups/

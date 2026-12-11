@@ -219,3 +219,74 @@ def test_concurrent_finalize_writes_findings_once(pg_env, monkeypatch):
     assert sum(wins) == 1
     with pg_env.Session() as db:
         assert db.query(Finding).filter(Finding.run_id == rid).count() == n >= 1
+
+
+# ---- Phase 4 ---------------------------------------------------------------------------------------------------
+from tests import eval_cases as evc  # noqa: E402
+from tests.eval_support import attach_eval  # noqa: E402
+
+
+@pytest.mark.parametrize("case", [getattr(evc, n) for n in dir(evc) if n.startswith("case_")], ids=lambda c: c.__name__)
+def test_evaluation_workflow_on_postgres(pg_env, monkeypatch, case):
+    attach_eval(pg_env, monkeypatch)
+    case(pg_env, monkeypatch) if "monkeypatch" in pyinspect.signature(case).parameters else case(pg_env)
+
+
+def test_phase3_data_survives_0004(pg_database):
+    url, upgrade = pg_database
+    upgrade("0003")
+    eng = create_engine(url)
+    bid, rid = uuid.uuid4(), uuid.uuid4()
+    now = datetime.now(timezone.utc)
+    with eng.begin() as c:
+        c.execute(text("INSERT INTO benchmarks (id, created_at, name, version, description, source, config) VALUES (:i,:n,'keep','1.0.0','','upload','{}')"), {"i": bid, "n": now})
+        c.execute(text("INSERT INTO evaluation_runs (id, created_at, benchmark_id, kind, status, verdict, summary, config) VALUES (:i,:n,:b,'oracle','completed','PASS','{}','{}')"), {"i": rid, "n": now, "b": bid})
+    upgrade("head")
+    with eng.connect() as c:
+        assert c.execute(text("select verdict from evaluation_runs")).scalar() == "PASS"
+        assert c.execute(text("select count(*) from eval_trials")).scalar() == 0 and c.execute(text("select count(*) from prompt_templates")).scalar() == 0
+
+
+def test_concurrent_workers_call_each_provider_once(pg_env, monkeypatch):
+    from app.llm.mock import MockProvider
+    calls = []
+
+    class Counting(MockProvider):
+        def complete(self, req):
+            calls.append(req.trial_key)
+            return super().complete(req)
+    attach_eval(pg_env, monkeypatch, {"mock": Counting()})
+    vid = pg_env.upload(eb.eval_suite(), auto_qc="false").json()["version"]["id"]
+    pg_env.ev.post("/runs", {"version_id": vid, "config": {"models": [{"provider": "mock", "model": "mock-expert"}], "trials": 1, "tasks": ["fizzbuzz", "ports"]}})
+    ids = list(pg_env.ev.q.trial)
+    pg_env.ev.q.trial.clear()
+    barrier, results = threading.Barrier(len(ids) * 4), []
+
+    def worker(tid):
+        barrier.wait(timeout=20)
+        results.append(pg_env.ev.service.run_trial(uuid.UUID(tid), pg_env.ev.limiter, session_factory=pg_env.Session, enqueue_exec=lambda j: 0))
+
+    ts = [threading.Thread(target=worker, args=(i,)) for i in ids for _ in range(4)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    assert len(calls) == len(ids) and results.count("skipped") == len(ids) * 3 and results.count("executing") == len(ids)
+
+
+def test_concurrent_eval_finalize_has_one_winner(pg_env, monkeypatch):
+    attach_eval(pg_env, monkeypatch)
+    _, rid = pg_env.ev.start([("mock", "mock-expert")], tasks=["fizzbuzz"])
+    rid = uuid.UUID(rid)
+    with pg_env.Session() as db:
+        db.execute(text("update evaluation_runs set status='running', summary='{}' where id=:i"), {"i": rid})
+        db.commit()
+    wins, barrier = [], threading.Barrier(6)
+
+    def fin():
+        with pg_env.Session() as db:
+            barrier.wait(timeout=10)
+            wins.append(pg_env.ev.service.finalize_eval_if_done(db, rid))
+
+    ts = [threading.Thread(target=fin) for _ in range(6)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    assert sum(wins) == 1
