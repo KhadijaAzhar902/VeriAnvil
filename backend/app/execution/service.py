@@ -177,10 +177,13 @@ def execute_job(job_id: uuid.UUID, runner: Runner, governor: Governor, retries_s
                 return "skipped"
             _set_run_running(db, run.id)
             override = None
+            s_ = get_settings()
             if job.phase == "model":  # model-evaluation candidate: untrusted code, executed only here, inside the sandbox
                 from app.models import EvalTrial
                 tr = db.get(EvalTrial, uuid.UUID(job.control_id))
-                override = (tr.extracted_code or "").encode() if tr else b""
+                if tr is None or tr.provider not in s_.model_code_exec_provider_list:  # defence in depth (also checked at run creation)
+                    return _persist(db, job_id, SandboxResult(), oc.CONFIG_ERROR, "generated-code execution is not permitted for this provider", plan, retries_so_far)
+                override = (tr.extracted_code or "").encode()
             res, outcome, err = _run_one(version, plan, job, runner, run, override)
         finally:
             governor.release(lease)

@@ -326,7 +326,67 @@ class EvalTrial(_Mixin, Base):
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
+class EvalBaseline(_Mixin, Base):
+    """Immutable snapshot of a completed evaluation run. The snapshot holds the reduced trial data, so the baseline stays valid
+    even if the source run is later changed or removed. Only `is_default` (a pointer) is mutable."""
+
+    __tablename__ = "eval_baselines"
+    __table_args__ = (UniqueConstraint("benchmark_id", "name", name="uq_baseline_name"),)
+
+    name: Mapped[str] = mapped_column(String(120))
+    benchmark_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("benchmarks.id", ondelete="CASCADE"), index=True)
+    version_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("benchmark_versions.id", ondelete="SET NULL"), nullable=True)
+    run_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("evaluation_runs.id", ondelete="SET NULL"), nullable=True)
+    is_default: Mapped[bool] = mapped_column(default=False)
+    note: Mapped[str] = mapped_column(Text, default="")
+    snapshot: Mapped[dict] = mapped_column(JsonType, default=dict)
+    content_hash: Mapped[str] = mapped_column(String(64))
+
+
+class QualityPolicy(_Mixin, Base):
+    """Immutable, versioned quality-gate policy (identical content re-uses the existing version)."""
+
+    __tablename__ = "quality_policies"
+    __table_args__ = (UniqueConstraint("name", "version", name="uq_policy_name_version"),)
+
+    name: Mapped[str] = mapped_column(String(80), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    config: Mapped[dict] = mapped_column(JsonType, default=dict)
+    content_hash: Mapped[str] = mapped_column(String(64))
+
+
+class QualityCheck(_Mixin, Base):
+    """A recorded quality-gate decision with its evidence."""
+
+    __tablename__ = "quality_checks"
+
+    benchmark_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("benchmarks.id", ondelete="CASCADE"), index=True)
+    version_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("benchmark_versions.id", ondelete="SET NULL"), nullable=True)
+    eval_run_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("evaluation_runs.id", ondelete="SET NULL"), nullable=True)
+    baseline_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("eval_baselines.id", ondelete="SET NULL"), nullable=True)
+    policy_name: Mapped[str] = mapped_column(String(80), default="")
+    policy_version: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    decision: Mapped[str] = mapped_column(String(16), index=True)
+    result: Mapped[dict] = mapped_column(JsonType, default=dict)
+
+
+class RegressionReport(_Mixin, Base):
+    """A stored baseline-vs-candidate comparison (used for regression-frequency analytics and downloadable reports)."""
+
+    __tablename__ = "regression_reports"
+
+    benchmark_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("benchmarks.id", ondelete="CASCADE"), index=True)
+    candidate_run_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("evaluation_runs.id", ondelete="SET NULL"), nullable=True)
+    baseline_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("eval_baselines.id", ondelete="SET NULL"), nullable=True)
+    base_run_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("evaluation_runs.id", ondelete="SET NULL"), nullable=True)
+    comparable: Mapped[bool] = mapped_column(default=True)
+    regressions: Mapped[int] = mapped_column(Integer, default=0)
+    improvements: Mapped[int] = mapped_column(Integer, default=0)
+    result: Mapped[dict] = mapped_column(JsonType, default=dict)
+
+
 __all__ = [
     "Base", "Benchmark", "BenchmarkVersion", "Task", "Rubric", "EvaluationRun", "Finding", "ExecutionResult", "PromptTemplate", "EvalConfig", "EvalTrial",
+    "EvalBaseline", "QualityPolicy", "QualityCheck", "RegressionReport",
     "RunStatus", "RunKind", "Severity", "SEVERITY_ORDER", "Confidence", "FindingCategory", "Verdict", "utcnow",
 ]

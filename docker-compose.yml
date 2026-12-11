@@ -28,7 +28,8 @@ services:
     environment: &appenv
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-evalforge}:${POSTGRES_PASSWORD:-evalforge}@postgres:5432/${POSTGRES_DB:-evalforge}
       REDIS_URL: redis://redis:6379/0
-      CORS_ORIGINS: http://localhost:3000
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      MODEL_CODE_EXEC_PROVIDERS: ${MODEL_CODE_EXEC_PROVIDERS:-mock}
       PACKAGE_STORAGE_DIR: /data/packages
       OPERATOR_TOKEN: ${OPERATOR_TOKEN:-}
       EXEC_TOTAL_CPUS: ${EXEC_TOTAL_CPUS:-6}

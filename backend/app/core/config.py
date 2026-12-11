@@ -8,11 +8,11 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=(".env", "../.env"), extra="ignore")
 
     app_name: str = "EvalForge"
-    app_version: str = "0.3.0"
+    app_version: str = "0.5.0"
     environment: str = "development"
     database_url: str = "postgresql+psycopg://evalforge:evalforge@127.0.0.1:5432/evalforge"
     redis_url: str = "redis://127.0.0.1:6379/0"
-    cors_origins: str = "http://localhost:3000"
+    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"  # explicit, comma-separated; never "*"
 
     # Package storage (uploaded archives are stored by checksum and never extracted to disk)
     package_storage_dir: str = "./data/packages"
@@ -78,6 +78,13 @@ class Settings(BaseSettings):
     eval_max_trials_per_run: int = 2000
     eval_stale_trial_seconds: int = 900
     eval_worker_concurrency: int = 8
+    # Providers whose generated code may be executed in the sandbox. Until stronger isolation (gVisor / microVM) exists this is
+    # limited to the deterministic mock provider (predefined outputs). Widening it is an explicit operator decision.
+    model_code_exec_providers: str = "mock"
+
+    @property
+    def model_code_exec_provider_list(self) -> list[str]:
+        return [p.strip() for p in self.model_code_exec_providers.split(",") if p.strip()]
 
     @property
     def cors_origin_list(self) -> list[str]:

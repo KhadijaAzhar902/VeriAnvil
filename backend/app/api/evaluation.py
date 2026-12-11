@@ -98,6 +98,32 @@ def providers():
             "note": "Credentials are server-side only and never returned. Billable providers are refused unless LLM_BILLABLE_ENABLED=true and the run is explicitly approved."}
 
 
+@router.get("/status")
+def eval_status(db: Session = Depends(get_db)):
+    """Evaluation summary for the Overview and System pages: real counts only."""
+    s = get_settings()
+    runs = db.execute(select(EvaluationRun.status, func.count()).where(EvaluationRun.kind == RunKind.model_eval.value).group_by(EvaluationRun.status)).all()
+    cats: dict[str, int] = {}
+    mock = real = 0
+    for cls, is_mock, st in db.execute(select(EvalTrial.classification, EvalTrial.is_mock, EvalTrial.status)):
+        if st != "completed":
+            continue
+        c = (cls or {}).get("category") or "unclassified"
+        cats[c] = cats.get(c, 0) + 1
+        mock, real = (mock + 1, real) if is_mock else (mock, real + 1)
+    workers: list[str] = []
+    try:
+        from app.worker import celery_app
+        workers = sorted(w for w in (celery_app.control.inspect(timeout=0.8).ping() or {}) if w.startswith("eval@"))
+    except Exception:  # noqa: BLE001
+        pass
+    last = db.scalar(select(EvaluationRun).where(EvaluationRun.kind == RunKind.model_eval.value).order_by(EvaluationRun.created_at.desc()).limit(1))
+    return {"runs_by_status": dict(runs), "runs_total": sum(n for _, n in runs), "trials_by_category": cats, "completed_trials": {"mock": mock, "real": real},
+            "workers": workers, "billable_enabled": s.llm_billable_enabled, "model_code_exec_providers": s.model_code_exec_provider_list,
+            "providers": [{"id": p["id"], "available": p["available"], "billable": p["billable"], "simulated": p["simulated"]} for p in registry.catalog()],
+            "latest_run": {"id": str(last.id), "status": last.status, "created_at": last.created_at, "contains_mock": bool((last.config or {}).get("contains_mock"))} if last else None}
+
+
 @router.get("/prompts")
 def list_prompts(db: Session = Depends(get_db)):
     prompts.ensure_builtin(db)

@@ -66,3 +66,9 @@ Phase 1 ships none of this execution path: `POST /api/v1/runs` only records a `q
 - Services: `eval-worker` calls providers over the network with **no Docker access**; `exec-worker` remains the only sandbox executor. Queues: `celery` (QC), `exec`, `eval`.
 - Tables (migration 0004): `prompt_templates`, `eval_configs` (immutable versions), `eval_trials`. Runs reuse `evaluation_runs` with `kind=model_eval`.
 - Flow: API creates run + trials -> eval worker claims a trial (atomic UPDATE), calls the provider under a Redis per-provider limiter -> parse -> sandbox job (`ExecutionResult`, phase `model`) on the exec queue -> completion hook scores, classifies, optionally judges -> conditional-UPDATE finalizer.
+
+## Phase 5 additions
+
+- `app/intel/`: `versions.py` (fingerprint diff), `regression.py` (pure comparison over normalised datasets), `gates.py` (policies and decisions), `analytics.py`, `reports.py` (CSV/HTML); API in `app/api/intel.py`; migration 0005.
+- Datasets are built either from a run or from an immutable `eval_baselines.snapshot`; comparison code never touches the database.
+- `cli/evalforge_cli.py` is a stdlib-only client of `POST /quality/check`.

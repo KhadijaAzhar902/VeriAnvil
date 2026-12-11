@@ -1,13 +1,15 @@
 "use client";
 import Link from "next/link";
-import { get, type Overview } from "@/lib/api";
+import { get, type EvalStatus, type Overview } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
+import { MockBadge } from "@/components/eval";
 import { BarList, Empty, ErrorBanner, PageHeader, Panel, SEV_ORDER, Status, Td, Th, VerdictBadge, fmt } from "@/components/ui";
 
 const VERDICT_BAR: Record<string, string> = { GO: "bg-emerald-500", REVIEW: "bg-amber-400", "NO-GO": "bg-red-500" };
 
 export default function Dashboard() {
   const { data, error } = useApi(() => get<Overview>("/api/v1/stats/overview"), 3000);
+  const ev = useApi(() => get<EvalStatus>("/api/v1/evaluations/status"), 6000);
   if (error) return <ErrorBanner error={error} />;
   if (!data) return <PageHeader title="Overview" sub="Loading…" />;
 
@@ -29,6 +31,24 @@ export default function Dashboard() {
             </div>
           ))}
         </div>
+
+        <Panel title="Model evaluations" action={<Link className="text-xs text-accent hover:underline" href="/evaluations">Evaluations →</Link>}>
+          {!ev.data ? <Empty>Loading…</Empty> : ev.data.runs_total === 0 ? <Empty>No evaluations yet. <Link className="text-accent hover:underline" href="/evaluations">Configure one</Link>.</Empty> : (
+            <div className="grid gap-4 p-4 md:grid-cols-3" data-testid="overview-evaluations">
+              <div>
+                <div className="text-xs text-muted">Runs</div>
+                <div className="mt-1 font-mono text-2xl">{ev.data.runs_total}</div>
+                <div className="mt-1 font-mono text-xs text-muted">{Object.entries(ev.data.runs_by_status).map(([k, v]) => `${k} ${v}`).join(" · ")}</div>
+                {ev.data.latest_run && <div className="mt-2 text-xs">Latest: <Link className="font-mono text-accent hover:underline" href={`/evaluations/${ev.data.latest_run.id}`}>{ev.data.latest_run.id.slice(0, 8)}</Link> <Status value={ev.data.latest_run.status} /> {ev.data.latest_run.contains_mock && <MockBadge />}</div>}
+              </div>
+              <div>
+                <div className="text-xs text-muted">Completed trials</div>
+                <div className="mt-1 flex items-center gap-2 font-mono text-sm"><MockBadge /> {ev.data.completed_trials.mock} · real {ev.data.completed_trials.real}</div>
+                <div className="mt-2 text-xs text-muted">Billable providers {ev.data.billable_enabled ? "enabled" : "disabled"} · generated code runs only for: {ev.data.model_code_exec_providers.join(", ") || "none"}</div>
+              </div>
+              <BarList items={Object.entries(ev.data.trials_by_category).map(([k, v]) => ({ key: k, count: v }))} empty="No completed trials" />
+            </div>)}
+        </Panel>
 
         <div className="grid gap-4 lg:grid-cols-3">
           <Panel title="Runtime validation (sandboxed)" action={<Link className="text-xs text-accent hover:underline" href="/executions">Executions →</Link>}>

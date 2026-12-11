@@ -211,3 +211,86 @@ def test_live_evaluation_runs_models_through_real_sandboxes(http):
     assert job["sandbox"]["hardening"]["network_mode"] == "none"
     rep = http.get(f"/api/v1/evaluations/runs/{run['id']}/report", params={"download": True})
     assert rep.json()["schema"] == "evalforge.evaluation-report/1" and "sk-" not in rep.text
+
+
+# ---- Phase 5: regression, gates, CLI and analytics against the live stack ---------------------------------------------
+def _tok_hdr():
+    return {"Authorization": f"Bearer {_operator_token()}"}
+
+
+def test_live_regression_gates_cli_and_analytics(http):
+    import json as _json
+    import subprocess
+    import sys
+    from pathlib import Path
+    tok = _operator_token()
+    if not tok:
+        pytest.skip("no operator token")
+    tasks = ["fizzbuzz", "slugify"]
+    ra = _eval_start(http, tok, ["mock-expert", "mock-average"], trials=3, tasks=tasks)
+    rb = _eval_start(http, tok, ["mock-expert", "mock-sloppy"], trials=3, tasks=tasks)
+    assert ra.status_code == 202 and rb.status_code == 202, (ra.text, rb.text)
+    a, b = _wait_eval(http, ra.json()["id"]), _wait_eval(http, rb.json()["id"])
+    assert a["status"] == b["status"] == "completed"
+    # guards
+    assert http.post("/api/v1/regression/baselines", json={"run_id": a["id"], "name": "x"}).status_code == 401
+    assert http.post("/api/v1/quality/check", json={"version_id": a["version_id"], "policy_name": "standard"}).status_code == 401
+    name = f"e2e-{uuid.uuid4().hex[:8]}"
+    bl = http.post("/api/v1/regression/baselines", json={"run_id": a["id"], "name": name}, headers=_tok_hdr())
+    assert bl.status_code == 201 and bl.json()["immutable"], bl.text
+    assert http.post("/api/v1/regression/baselines", json={"run_id": b["id"], "name": name}, headers=_tok_hdr()).status_code == 409
+    cmp = http.post("/api/v1/regression/compare", headers=_tok_hdr(), json={"candidate_run_id": b["id"], "baseline_id": bl.json()["id"],
+                    "pairs": [{"base": "mock/mock-expert#0", "candidate": "mock/mock-expert#0"}, {"base": "mock/mock-average#1", "candidate": "mock/mock-sloppy#1"}]})
+    assert cmp.status_code == 200, cmp.text
+    res = cmp.json()
+    assert res["verdict"] == "regression" and res["contains_mock"] and res["summary"]["regressions"] >= 1
+    html = http.get(f"/api/v1/regression/reports/{res['id']}/report", params={"format": "html"})
+    assert html.status_code == 200 and "Contains mock-provider results" in html.text
+    # gate: expert-only policy passes, an unfiltered one fails on the sloppy model
+    ok = http.post("/api/v1/quality/check", headers=_tok_hdr(), json={"version_id": b["version_id"], "eval_run_id": b["id"], "policy": {"evaluation": {"min_mean_score": 0.9, "models": ["mock-expert"]}}})
+    bad = http.post("/api/v1/quality/check", headers=_tok_hdr(), json={"version_id": b["version_id"], "eval_run_id": b["id"], "policy": {"evaluation": {"min_mean_score": 0.9}}})
+    assert ok.json()["decision"] == "PASS" and bad.json()["decision"] == "FAIL" and bad.json()["contains_mock"]
+    # version diff on the live benchmark (single version: must be refused cleanly)
+    assert http.get("/api/v1/versions/compare", params={"base": a["version_id"], "candidate": a["version_id"]}).status_code == 422
+    # CLI against the live API
+    cli = str(Path(__file__).resolve().parents[3] / "cli" / "evalforge_cli.py")
+    base = [sys.executable, cli, "check", "--api", str(http.base_url).rstrip("/"), "--benchmark", "synthetic-eval-suite", "--version", "1.0.0"]
+    env = {**os.environ, "EVALFORGE_TOKEN": tok}
+    pol_ok = Path(__file__).with_name("_gate_ok.json")
+    pol_ok.write_text(_json.dumps({"evaluation": {"min_mean_score": 0.9, "models": ["mock-expert"]}}))
+    try:
+        r = subprocess.run([*base, "--run-id", b["id"], "--policy-file", str(pol_ok), "--json"], env=env, capture_output=True, text=True, timeout=60)
+        assert r.returncode == 0 and _json.loads(r.stdout)["decision"] == "PASS", r.stdout + r.stderr
+        pol_bad = Path(__file__).with_name("_gate_bad.json")
+        pol_bad.write_text(_json.dumps({"evaluation": {"min_mean_score": 0.9}}))
+        r = subprocess.run([*base, "--run-id", b["id"], "--policy-file", str(pol_bad)], env=env, capture_output=True, text=True, timeout=60)
+        assert r.returncode == 1 and "How to fix" in r.stdout
+        pol_inc = Path(__file__).with_name("_gate_inc.json")
+        pol_inc.write_text(_json.dumps({"evaluation": {"max_cost_per_trial_usd": 0.01}}))
+        r = subprocess.run([*base, "--run-id", b["id"], "--policy-file", str(pol_inc)], env=env, capture_output=True, text=True, timeout=60)
+        assert r.returncode == 2 and "cost unavailable" in r.stdout
+        r = subprocess.run([*base, "--run-id", b["id"], "--policy-file", str(pol_inc), "--strict"], env=env, capture_output=True, text=True, timeout=60)
+        assert r.returncode == 1
+        r = subprocess.run([*base, "--policy-file", str(pol_ok)], env={**env, "EVALFORGE_TOKEN": "wrong"}, capture_output=True, text=True, timeout=60)
+        assert r.returncode == 5
+        r = subprocess.run([sys.executable, cli, "check", "--api", str(http.base_url).rstrip("/"), "--benchmark", "no-such", "--version", "9", "--policy-file", str(pol_ok)], env=env, capture_output=True, text=True, timeout=60)
+        assert r.returncode == 3 and "not found" in r.stderr
+    finally:
+        for n in ("_gate_ok.json", "_gate_bad.json", "_gate_inc.json"):
+            Path(__file__).with_name(n).unlink(missing_ok=True)
+    # analytics
+    an = http.get("/api/v1/analytics/summary").json()
+    assert {s["key"] for s in an["models"]["series"]} >= {"mock/mock-expert", "mock/mock-sloppy"} and an["regressions"]["total"] >= 1 and an["failures"]["trials_considered"] > 0
+    assert http.get("/api/v1/analytics/report", params={"format": "csv", "section": "models"}).text.startswith("model,is_mock")
+    assert http.get("/api/v1/analytics/report", params={"format": "html"}).text.startswith("<!doctype html>")
+    # CORS: explicit origins only
+    for origin in ("http://localhost:3000", "http://127.0.0.1:3000"):
+        pre = http.options("/api/v1/analytics/summary", headers={"Origin": origin, "Access-Control-Request-Method": "GET"})
+        assert pre.headers.get("access-control-allow-origin") == origin
+    assert "access-control-allow-origin" not in http.options("/api/v1/analytics/summary", headers={"Origin": "http://evil.example", "Access-Control-Request-Method": "GET"}).headers
+    # generated code from a non-mock provider is never executed, whatever the benchmark's trust status
+    ev = http.post("/api/v1/evaluations/runs", headers=_tok_hdr(), json={"version_id": a["version_id"], "config": {"models": [{"provider": "ollama", "model": "x"}]}})
+    assert ev.status_code == 403
+    st = http.get("/api/v1/evaluations/status").json()
+    assert st["model_code_exec_providers"] == ["mock"] and st["workers"] and st["completed_trials"]["real"] == 0
+    assert http.get("/health/ready").json()["version"] == "0.5.0"

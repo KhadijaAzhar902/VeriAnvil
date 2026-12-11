@@ -225,3 +225,75 @@ export const CATEGORY_LABEL: Record<string, string> = {
   invalid_format: "Invalid format", benchmark_defect: "Benchmark / verifier defect", provider_error: "Provider error", infrastructure_error: "Infrastructure error",
   timeout: "Timeout", resource_limit: "Resource limit", inconclusive: "Inconclusive",
 };
+
+// ---- Phase 5: regression intelligence, quality gates, analytics ---------------------------------------------------
+export async function opPost<T>(path: string, body?: unknown): Promise<T> {
+  const token = getOperatorToken();
+  const r = await fetch(`${API_URL}/api/v1${path}`, {
+    method: "POST", headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (!r.ok) {
+    let m = `${r.status}`;
+    try {
+      const j = await r.json();
+      m = j.detail?.message ?? (j.detail?.errors ? j.detail.errors.join("; ") : typeof j.detail === "string" ? j.detail : m);
+    } catch { /* ignore */ }
+    throw new ApiError(r.status, m);
+  }
+  return r.json();
+}
+export const api = (path: string) => `${API_URL}/api/v1${path}`;
+
+export type DiffFinding = { fingerprint: string; rule_id: string; severity: string; category: string; confidence: string; task: string | null; file: string | null; title: string; message: string; remediation: string;
+  from_severity?: string; to_severity?: string; direction?: "escalated" | "reduced" };
+export type VersionDiff = {
+  base: { id: string; version: string; sha256: string; qc_run_id: string | null }; candidate: { id: string; version: string; sha256: string; qc_run_id: string | null };
+  identical_content: boolean; counts: Record<"new" | "resolved" | "unchanged" | "severity_changed", number>;
+  findings: Record<"new" | "resolved" | "unchanged" | "severity_changed", DiffFinding[]>;
+  static_verdict: { from: string | null; to: string | null };
+  manifest: { field: string; from: unknown; to: unknown }[];
+  tasks: { added: string[]; removed: string[]; unchanged: string[]; changed: { task: string; changed: string[]; rubric: { criterion: string; change: string; weight?: number; from?: number; to?: number }[] }[] };
+  runtime: { verdict: { from: string | null; to: string | null }; tasks: { task: string; from: string | null; to: string | null; changed: boolean }[] };
+  missing: string[]; impact: { level: "blocking" | "attention" | "positive" | "info"; text: string; evidence: unknown[] }[];
+};
+export type Baseline = { id: string; name: string; benchmark_id: string; version_id: string | null; run_id: string | null; is_default: boolean; note: string; created_at: string; content_hash: string;
+  version: string | null; models: { key: string; provider: string; model: string; is_mock: boolean }[]; trials: number; scored_trials: number; contains_mock: boolean; immutable: boolean };
+export type SideStats = { n_scored: number; n_excluded: number; excluded_by_category: Record<string, number>; n_missing: number; mean: number | null; min: number | null; max: number | null; stdev: number | null; range: number | null; passed: number };
+export type TaskRow = { task: string; status: string; reason: string | null; base: SideStats | null; candidate: SideStats | null; delta: number | null; inconsistent?: boolean; within_noise?: boolean; confidence?: "high" | "low" };
+export type MetricCmp = { metric: string; base: number | null; candidate: number | null; threshold: number | null; delta: number | null; pct_change: number | null; breach: boolean | null; status: string; reason: string | null; note?: string };
+export type PairCmp = { base_model: string; candidate_model: string; matched_by: string; provider: string; model: string; is_mock: boolean; comparable: boolean; reason: string | null;
+  tasks: TaskRow[]; metrics: MetricCmp[]; summary: Record<string, number | string[]> & { metric_breaches?: string[]; inconsistent_tasks?: string[] } };
+export type RegressionResult = {
+  id?: string; verdict: "regression" | "no_regression" | "inconclusive" | "incomparable"; reason?: string; thresholds: Record<string, number>; contains_mock: boolean;
+  compatibility: { comparable: boolean; blocking: string[]; notes: string[]; differs: string[] };
+  base: { run_id: string | null; version: string | null; prompt: { name: string; version: number } | null; trials_per_task: number | null };
+  candidate: { run_id: string | null; version: string | null; prompt: { name: string; version: number } | null; trials_per_task: number | null };
+  pairs: PairCmp[]; unmatched_base: string[]; unmatched_candidate: string[]; notes: string[];
+  summary: { regressions: number; improvements: number; compared_tasks: number; metric_breaches?: number; insufficient_samples?: number; incomparable_pairs?: number };
+};
+export type RegressionListItem = { id: string; created_at: string; benchmark_id: string; candidate_run_id: string | null; baseline_id: string | null; comparable: boolean; regressions: number; improvements: number; verdict: string; contains_mock: boolean };
+export type Policy = { id: string; name: string; version: number; config: Record<string, Record<string, unknown>>; content_hash: string; created_at: string };
+export type GateCheck = { id: string; group: string; status: "PASS" | "FAIL" | "INCONCLUSIVE"; observed: unknown; threshold: unknown; message: string; evidence: unknown[] };
+export type GateResult = { id?: string; decision: "PASS" | "FAIL" | "INCONCLUSIVE"; counts: Record<string, number>; checks: GateCheck[]; summary: string; policy: { name: string; version: number | null; hash: string | null };
+  version: { id: string; version: string; sha256: string }; eval_run_id: string | null; baseline_id: string | null; contains_mock: boolean; regression_verdict: string | null };
+export type GateListItem = { id: string; created_at: string; decision: string; policy: string; policy_version: number | null; version: { version: string } | null; counts: Record<string, number>; summary: string; contains_mock: boolean };
+export type AnalyticsFilters = { benchmark_id?: string; version_id?: string; provider?: string; model?: string; date_from?: string; date_to?: string };
+export type ModelPoint = { run_id: string; at: string; params: Record<string, number>; n_trials: number; n_completed: number; n_scored: number; mean_score: number | null; pass_rate: number | null;
+  latency_p50_ms: number | null; latency_p95_ms: number | null; tokens_in: number; tokens_out: number; trials_missing_usage: number };
+export type Analytics = {
+  filters: Record<string, string | null>; generated_at: string;
+  quality: { points: { benchmark_id: string; benchmark: string; version_id: string; version: string; at: string; tasks: number; static_verdict: string | null; findings: Record<string, number> | null; findings_total: number | null; runtime_verdict: string | null }[] };
+  models: { series: { key: string; provider: string; model: string; is_mock: boolean; points: ModelPoint[] }[] };
+  failures: { total: Record<string, number>; by_model: Record<string, Record<string, number>>; by_day: Record<string, Record<string, number>>; trials_considered: number };
+  regressions: { comparisons: { report_id: string; at: string; comparable: boolean; regressions: number; improvements: number; verdict: string }[]; total: number; with_regression: number; incomparable: number; gate_decisions: Record<string, number>;
+    gates: { check_id: string; at: string; decision: string; policy: string; policy_version: number | null }[] };
+  findings: { benchmarks: { benchmark_id: string; benchmark: string; steps: { from: string; to: string; at: string; new: number; resolved: number; unchanged: number; severity_changed: number; open_after: number; resolved_rules: string[]; new_rules: string[] }[] }[] };
+  resources: { evaluations: { run_id: string; at: string; wall_clock_s: number | null; trials: number; trials_per_minute: number | null; sandbox_jobs: number; sandbox_time_s: number | null; sandbox_peak_memory_mb: number | null; model_latency_total_s: number; tokens_in: number; tokens_out: number; contains_mock: boolean }[];
+    validations: { run_id: string; at: string; wall_clock_s: number | null; jobs: number; sandbox_time_s: number; peak_memory_mb: number | null }[] };
+  configs: { configs: (ModelPoint & { provider: string; model: string; params: Record<string, number>; prompt: string; is_mock: boolean; runs: number })[] };
+};
+export type EvalStatus = { runs_by_status: Record<string, number>; runs_total: number; trials_by_category: Record<string, number>; completed_trials: { mock: number; real: number }; workers: string[];
+  billable_enabled: boolean; model_code_exec_providers: string[]; providers: { id: string; available: boolean; billable: boolean; simulated: boolean }[];
+  latest_run: { id: string; status: string; created_at: string; contains_mock: boolean } | null };
+export const qs = (o: Record<string, string | undefined>) => { const p = new URLSearchParams(Object.entries(o).filter(([, v]) => v) as [string, string][]); const s = p.toString(); return s ? `?${s}` : ""; };

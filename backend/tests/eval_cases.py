@@ -145,7 +145,10 @@ def case_billable_requires_server_switch_and_explicit_approval(env, monkeypatch)
     assert r.status_code == 403 and "not explicitly approved" in r.json()["detail"]["message"]
     assert env.ev.get("/providers").json()["providers"][3]["available"] is True
     env.ev.q.trial.clear()
-    # approved + enabled: the run is created, but nothing is called in this test (no network): drop the queue
+    # approved + enabled passes the billable gate, but generated code from a non-mock provider is still never executed (Phase 5 restriction)
+    r = env.ev.post("/runs", {"version_id": vid, "config": cfg, "approve_billable": True})
+    assert r.status_code == 403 and r.json()["detail"]["code"] == "EXECUTION_NOT_PERMITTED" and "not permitted" in r.json()["detail"]["message"]
+    monkeypatch.setattr(s, "model_code_exec_providers", "mock,openai")  # explicit operator opt-in: created, but nothing is called here (no network)
     assert env.ev.post("/runs", {"version_id": vid, "config": cfg, "approve_billable": True}).status_code == 202
     env.ev.q.trial.clear()
 

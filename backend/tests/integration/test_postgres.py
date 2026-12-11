@@ -290,3 +290,79 @@ def test_concurrent_eval_finalize_has_one_winner(pg_env, monkeypatch):
     [t.start() for t in ts]
     [t.join() for t in ts]
     assert sum(wins) == 1
+
+
+# ---- Phase 5 ----------------------------------------------------------------------------------------------------------
+from app.models import EvalBaseline, QualityCheck, RegressionReport  # noqa: E402
+from tests import intel_cases as ic  # noqa: E402
+
+
+@pytest.mark.parametrize("case", [getattr(ic, n) for n in dir(ic) if n.startswith("case_")], ids=lambda c: c.__name__)
+def test_regression_intelligence_on_postgres(pg_env, monkeypatch, case):
+    attach_eval(pg_env, monkeypatch)
+    case(pg_env, monkeypatch)
+
+
+def test_phase4_data_survives_0005(pg_database):
+    url, upgrade = pg_database
+    upgrade("0004")
+    eng = create_engine(url)
+    bid, rid = uuid.uuid4(), uuid.uuid4()
+    now = datetime.now(timezone.utc)
+    with eng.begin() as c:
+        c.execute(text("INSERT INTO benchmarks (id, created_at, name, version, description, source, config) VALUES (:i,:n,'keep','1.0.0','','upload','{}')"), {"i": bid, "n": now})
+        c.execute(text("INSERT INTO evaluation_runs (id, created_at, benchmark_id, kind, status, summary, config) VALUES (:i,:n,:b,'model_eval','completed','{}','{}')"), {"i": rid, "n": now, "b": bid})
+    upgrade("head")
+    with eng.connect() as c:
+        assert c.execute(text("select kind from evaluation_runs")).scalar() == "model_eval"
+        for t in ("eval_baselines", "quality_policies", "quality_checks", "regression_reports"):
+            assert c.execute(text(f"select count(*) from {t}")).scalar() == 0
+
+
+def test_concurrent_baseline_creation_has_one_winner_and_compares_agree(pg_env, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    attach_eval(pg_env, monkeypatch)
+    _, run_a = pg_env.ev.start([ic.E, ic.A], trials=2)
+    _, run_b = pg_env.ev.start([ic.E, ic.S], trials=2)
+
+    def create(_):
+        return ic.api(pg_env, "post", "/regression/baselines", {"run_id": run_a, "name": "race"}).status_code
+    with ThreadPoolExecutor(8) as ex:
+        codes = sorted(ex.map(create, range(8)))
+    assert codes == [201] + [409] * 7
+    with pg_env.Session() as db:
+        assert db.query(EvalBaseline).count() == 1 and db.query(EvalBaseline).filter_by(is_default=True).count() == 1
+    bl = pg_env.client.get("/api/v1/regression/baselines").json()[0]
+    body = {"candidate_run_id": run_b, "baseline_id": bl["id"]}
+
+    def compare(_):
+        r = ic.api(pg_env, "post", "/regression/compare", body)
+        return r.status_code, r.json()["pairs"], r.json()["summary"]
+    with ThreadPoolExecutor(8) as ex:
+        results = list(ex.map(compare, range(8)))
+    assert all(r[0] == 200 and r[1] == results[0][1] and r[2] == results[0][2] for r in results)
+    with pg_env.Session() as db:
+        assert db.query(RegressionReport).count() == 8  # every request was recorded exactly once
+
+
+def test_concurrent_policy_creation_and_checks(pg_env, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    attach_eval(pg_env, monkeypatch)
+    vid, run = pg_env.ev.start([ic.E], trials=2)
+    cfg = {"evaluation": {"min_mean_score": 0.5}}
+
+    def mk(_):
+        r = ic.api(pg_env, "post", "/quality/policies", {"name": "race", "config": cfg})
+        return r.status_code, r.json().get("version")
+    with ThreadPoolExecutor(6) as ex:
+        out = list(ex.map(mk, range(6)))
+    assert {o[0] for o in out} == {201} and {o[1] for o in out} == {1}  # identical content => one immutable version, however many racers
+    with pg_env.Session() as db:
+        from app.models import QualityPolicy
+        assert db.query(QualityPolicy).filter_by(name="race").count() == 1
+    def chk(_):
+        return ic.api(pg_env, "post", "/quality/check", {"version_id": vid, "eval_run_id": run, "policy": cfg}).json()["decision"]
+    with ThreadPoolExecutor(8) as ex:
+        assert set(ex.map(chk, range(16))) == {"PASS"}
+    with pg_env.Session() as db:
+        assert db.query(QualityCheck).count() == 16

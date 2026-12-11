@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 # Must happen before any `app` import: settings are cached on first use.
 os.environ.setdefault("DATABASE_URL", "sqlite://")
+os.environ["CORS_ORIGINS"] = "http://localhost:3000,http://127.0.0.1:3000"
 os.environ["PACKAGE_STORAGE_DIR"] = tempfile.mkdtemp(prefix="evalforge-test-packages-")
 
 import pytest  # noqa: E402

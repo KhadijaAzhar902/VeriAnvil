@@ -1,6 +1,6 @@
 # EvalForge
 
-Distributed AI benchmarking and quality-control platform. **Status: Phase 4 - LLM evaluation and failure analysis.**
+Distributed AI benchmarking and quality-control platform. **Status: Phase 5 - regression intelligence, analytics and quality gates.**
 Static QC (Phase 2) never executes uploaded code. Phase 3 adds Docker-sandboxed oracle / negative-control validation for allow-listed synthetic fixtures only (see docs/EXECUTION.md); Phase 4 evaluates models against those benchmarks (see docs/EVALUATION.md); everything is demonstrable with the deterministic mock provider.
 
 ## What works today
@@ -68,3 +68,9 @@ Keys are server-side only (eval worker); they never appear in logs, API response
 Model-written code runs only in the Phase 3 sandbox, only for allow-listed benchmarks.
 UI: `/evaluations` (configure, history, live progress) and `/evaluations/<id>` (comparison, failure distribution, trace explorer, side-by-side, report download).
 Details: [docs/EVALUATION.md](docs/EVALUATION.md). New service: `eval-worker` (queue `eval`, no Docker access). Migration `0004` is additive.
+
+## Phase 5: regression intelligence
+
+Version diff by stable finding fingerprints, immutable evaluation baselines, regression detection with explicit handling of incomparable / missing / insufficient data, quality gates (PASS / FAIL / INCONCLUSIVE), the `evalforge check` CLI for CI, analytics with JSON / CSV / HTML reports.
+UI: `/regression`, `/regression/versions`, `/gates`, `/analytics`. Details and CLI exit codes: [docs/REGRESSION.md](docs/REGRESSION.md); changes: [CHANGELOG.md](CHANGELOG.md).
+Security: generated code runs in the sandbox only for predefined mock outputs (`MODEL_CODE_EXEC_PROVIDERS=mock`). CORS origins are configured with `CORS_ORIGINS` (default: `localhost` and `127.0.0.1` on port 3000).

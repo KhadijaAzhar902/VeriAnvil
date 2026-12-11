@@ -30,6 +30,8 @@ def create_app() -> FastAPI:
                     {"code": "ARC_TOO_LARGE", "message": f"request exceeds the {s.max_upload_bytes} byte upload limit", "path": None}]}}, status_code=413)
         return await call_next(request)
 
+    from app.api.intel import router as intel_router  # before `api`: /versions/compare must win over /versions/{version_id}
+    app.include_router(intel_router)
     app.include_router(health)
     app.include_router(api)
     from app.api.execution import router as execution_router
