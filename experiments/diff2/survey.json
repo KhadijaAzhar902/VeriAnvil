@@ -1,0 +1,391 @@
+{
+ "terminal_bench_2": {
+  "commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+  "measured": {
+   "tasks": 89,
+   "has": {
+    "reference solution": 89,
+    "solve script": 89,
+    "verifier script": 89,
+    "test files": 89,
+    "Dockerfile": 89,
+    "compose file": 0
+   },
+   "solution_files_by_language": {
+    "shell": 89,
+    "python": 1
+   },
+   "solve_script_shape (pattern match)": {
+    "writes files with heredocs (plus commands)": 44,
+    "needs network or package install": 32,
+    "plain commands": 11,
+    "single command": 2
+   },
+   "test_file_languages (tasks)": {
+    "python": 89,
+    "c": 4,
+    "sql": 1
+   },
+   "verifier_runner": {
+    "mentions pytest": 89
+   },
+   "environment": {
+    "verifier installs or downloads at test time": 89,
+    "Dockerfile installs packages": 66,
+    "names a prebuilt image": 89,
+    "allows internet": 89,
+    "requests a GPU": 0,
+    "compose file with more than one service (approx.)": 0
+   },
+   "base_image": {
+    "python": 46,
+    "ubuntu": 39,
+    "debian": 4
+   },
+   "heredoc_target_languages (tasks)": {
+    "python": 37,
+    "other": 18,
+    "c": 8,
+    "r": 3,
+    "javascript": 2,
+    "rust": 2,
+    "c++": 1,
+    "shell": 1
+   },
+   "category": {
+    "software-engineering": 26,
+    "system-administration": 9,
+    "scientific-computing": 8,
+    "security": 8,
+    "data-science": 8,
+    "debugging": 5,
+    "file-operations": 5,
+    "model-training": 4,
+    "mathematics": 4,
+    "data-processing": 4,
+    "machine-learning": 3,
+    "games": 1,
+    "personal-assistant": 1,
+    "optimization": 1,
+    "data-querying": 1
+   }
+  },
+  "signals (heuristic, verifier source)": {
+   "reads_files": 80,
+   "runs_processes": 51,
+   "talks_to_service": 9,
+   "inspects_os_state": 10,
+   "uses_absolute_container_paths": 85,
+   "shape: runs processes": 45,
+   "shape: reads files only": 32,
+   "shape: talks to a service": 9,
+   "shape: none of these": 3
+  },
+  "estimate": {
+   "no_service_and_offline_solution (upper bound for a state-based adapter)": 53
+  },
+  "current_importer": {
+   "runnable": 0,
+   "blockers": {
+    "solve.sh is not a single Python file write (arbitrary shell solutions are not supported)": 87,
+    "tests use absolute container paths (/app, /tests) that this runner does not reproduce": 77
+   }
+  }
+ },
+ "terminal_bench_1": {
+  "commit": "d28711d0da2675d0bb1d56de45ae5df6082438a3",
+  "measured": {
+   "tasks": 241,
+   "has": {
+    "reference solution": 241,
+    "solve script": 233,
+    "verifier script": 241,
+    "test files": 238,
+    "Dockerfile": 236,
+    "compose file": 241
+   },
+   "solution_files_by_language": {
+    "shell": 233,
+    "other": 8
+   },
+   "solve_script_shape (pattern match)": {
+    "writes files with heredocs (plus commands)": 103,
+    "needs network or package install": 92,
+    "plain commands": 30,
+    "single command": 8
+   },
+   "test_file_languages (tasks)": {
+    "python": 238,
+    "none": 3
+   },
+   "verifier_runner": {
+    "mentions pytest": 241
+   },
+   "environment": {
+    "verifier installs or downloads at test time": 240,
+    "Dockerfile installs packages": 192,
+    "compose file with more than one service (approx.)": 11
+   },
+   "base_image": {
+    "ghcr.io/laude-institute/t-bench/ubuntu-24-04": 106,
+    "ghcr.io/laude-institute/t-bench/python-3-13": 99,
+    "python": 21,
+    "debian": 4,
+    "ubuntu": 2,
+    "taichidev/taichi": 1,
+    "localstack/localstack": 1,
+    "stage-${USER_PRIVILEGE_LEVEL}": 1
+   },
+   "heredoc_target_languages (tasks)": {
+    "python": 91,
+    "other": 43,
+    "c": 8,
+    "shell": 6,
+    "r": 3,
+    "javascript": 3,
+    "rust": 3,
+    "c++": 2,
+    "sql": 1
+   },
+   "category": {
+    "software-engineering": 47,
+    "system-administration": 26,
+    "security": 22,
+    "data-science": 20,
+    "scientific-computing": 18,
+    "debugging": 17,
+    "file-operations": 16,
+    "mathematics": 13,
+    "model-training": 13,
+    "games": 9,
+    "machine-learning": 9,
+    "data-processing": 8,
+    "algorithms": 6,
+    "personal-assistant": 3,
+    "game": 2
+   }
+  },
+  "signals (heuristic, verifier source)": {
+   "reads_files": 206,
+   "runs_processes": 112,
+   "talks_to_service": 24,
+   "inspects_os_state": 25,
+   "uses_absolute_container_paths": 213,
+   "shape: runs processes": 104,
+   "shape: none of these": 18,
+   "shape: reads files only": 95,
+   "shape: talks to a service": 24
+  },
+  "estimate": {
+   "no_service_and_offline_solution (upper bound for a state-based adapter)": 132
+  }
+ },
+ "overlap": {
+  "tb1_and_tb2_same_task_name": 88
+ },
+ "humaneval": {
+  "tasks": 164,
+  "reference_parses_as_python": 164,
+  "tests_parse_as_python": 164,
+  "imports_only_stdlib": 164,
+  "third_party_imports": {}
+ },
+ "mbpp_test_split": {
+  "tasks": 500,
+  "reference_parses_as_python": 500,
+  "tests_parse_as_python": 500,
+  "imports_only_stdlib": 500,
+  "third_party_imports": {},
+  "has_extra_challenge_tests": 11
+ },
+ "bigcodebench": {
+  "tasks": 1140,
+  "reference_parses_as_python": 1140,
+  "tests_parse_as_python": 1140,
+  "imports_only_stdlib": 300,
+  "third_party_imports": {
+   "pandas": 474,
+   "numpy": 419,
+   "matplotlib": 360,
+   "sklearn": 152,
+   "scipy": 85,
+   "seaborn": 72,
+   "requests": 41,
+   "faker": 39,
+   "nltk": 26,
+   "pytz": 22,
+   "bs4": 14,
+   "PIL": 11,
+   "dateutil": 11,
+   "cv2": 10,
+   "statsmodels": 7
+  },
+  "tests_use_unittest": 1140,
+  "tests_use_mocks": 198
+ },
+ "swe_bench_verified": {
+  "tasks": 500,
+  "repositories": 12,
+  "largest_repositories": {
+   "django/django": 231,
+   "sympy/sympy": 75,
+   "sphinx-doc/sphinx": 44,
+   "matplotlib/matplotlib": 34,
+   "scikit-learn/scikit-learn": 32
+  },
+  "has_reference_patch": 500,
+  "files_changed_by_reference_patch": {
+   "1": 429,
+   "4+": 10,
+   "2-3": 61
+  },
+  "patch_languages (tasks)": {
+   "python": 500,
+   "other": 1
+  },
+  "test_patch_languages (tasks)": {
+   "python": 499,
+   "other": 7
+  }
+ },
+ "swe_bench_pro": {
+  "tasks": 642,
+  "repositories": 11,
+  "largest_repositories": {
+   "ansible/ansible": 82,
+   "internetarchive/openlibrary": 82,
+   "flipt-io/flipt": 78,
+   "qutebrowser/qutebrowser": 73,
+   "gravitational/teleport": 68
+  },
+  "has_reference_patch": 642,
+  "files_changed_by_reference_patch": {
+   "4+": 335,
+   "1": 92,
+   "2-3": 215
+  },
+  "patch_languages (tasks)": {
+   "other": 308,
+   "go": 256,
+   "python": 237,
+   "typescript": 83,
+   "javascript": 55,
+   "sql": 6,
+   "shell": 2,
+   "c++": 1
+  },
+  "test_patch_languages (tasks)": {
+   "go": 256,
+   "python": 237,
+   "other": 146,
+   "typescript": 69,
+   "javascript": 41,
+   "shell": 12
+  },
+  "repository_language": {
+   "go": 256,
+   "python": 237,
+   "js": 145,
+   "ts": 4
+  }
+ },
+ "tau_bench": {
+  "commit": "59a200c6d575d595120f1cb70fea53cef0632f6b",
+  "task_files": {
+   "airline/tasks.py": {
+    "tasks": 50,
+    "distinct_instructions": 50
+   },
+   "airline/tasks_test.py": {
+    "tasks": 50,
+    "distinct_instructions": 50
+   },
+   "retail/tasks.py": {
+    "tasks": 115,
+    "distinct_instructions": 114
+   },
+   "retail/tasks_dev.py": {
+    "tasks": 20,
+    "distinct_instructions": 20
+   },
+   "retail/tasks_test.py": {
+    "tasks": 115,
+    "distinct_instructions": 114
+   },
+   "retail/tasks_train.py": {
+    "tasks": 500,
+    "distinct_instructions": 500
+   }
+  },
+  "distinct_instructions_across_all_files": 692
+ },
+ "osworld": {
+  "commit": "10f830d8af0557c72c4a43b7a8a9e49fce09e3cd",
+  "tasks": 368,
+  "domains": {
+   "chrome": 45,
+   "gimp": 26,
+   "libreoffice_calc": 47,
+   "libreoffice_impress": 47,
+   "libreoffice_writer": 23,
+   "multi_apps": 101,
+   "os": 24,
+   "thunderbird": 15,
+   "vlc": 17,
+   "vs_code": 23
+  },
+  "distinct_evaluator_functions": 123,
+  "most_common_evaluator_functions": {
+   "compare_table": 61,
+   "compare_pptx_files": 49,
+   "infeasible": 26,
+   "check_include_exclude": 21,
+   "check_direct_json_object": 19,
+   "exact_match": 18,
+   "compare_docx_files": 16,
+   "compare_pdfs": 12
+  },
+  "distinct_result_getter_types": 43,
+  "most_common_result_getters": {
+   "vm_file": 257,
+   "vm_command_line": 41,
+   "active_url_from_accessTree": 12,
+   "active_tab_html_parse": 9,
+   "cache_file": 9,
+   "vlc_config": 8,
+   "active_tab_url_parse": 7,
+   "googledrive_file": 7
+  },
+  "tasks_with_several_evaluator_functions": 51
+ },
+ "harbor_registry": {
+  "datasets (name+version)": 80,
+  "distinct_dataset_names": 75,
+  "task_entries": 51625,
+  "distinct (git_url, path) tasks": 45650,
+  "distinct_tasks_by_source": {
+   "https://github.com/laude-institute/harbor-datasets.git": 28096,
+   "https://huggingface.co/datasets/harborframework/harbor-datasets": 9858,
+   "https://github.com/ucsb-mlsec/terminal-bench-env.git": 3566,
+   "https://github.com/camel-ai/seta-env.git": 1376,
+   "https://github.com/VmaxAI/tasks.git": 1043,
+   "https://github.com/abundant-ai/SWE-gen-JS.git": 1000,
+   "https://github.com/scaleapi/SWE-Atlas.git": 214,
+   "https://github.com/alibaba/terminal-bench-pro.git": 200
+  },
+  "entries_from_terminal_bench_2_repo": 89,
+  "datasets_with_terminal_or_swe_in_name": [
+   "scale-ai/swe-atlas-qna",
+   "scale-ai/swe-atlas-tw",
+   "swe-gen-js",
+   "swe-lancer-diamond",
+   "swebench-verified",
+   "swebench_multilingual",
+   "swebenchpro",
+   "swesmith",
+   "terminal-bench",
+   "terminal-bench-pro",
+   "terminal-bench-sample"
+  ]
+ }
+}
