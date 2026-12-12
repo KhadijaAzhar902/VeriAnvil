@@ -1,0 +1,89 @@
+{
+ "note": "Original synthetic Experiment 1 tasks. Any edit revokes trust.",
+ "tasks": [
+  {
+   "task": "caesar",
+   "sha256": "3b23b0a1a36b15213458569c9eb6e73b20b37c7e70f13cf5d96a7ef5983da547"
+  },
+  {
+   "task": "chunk",
+   "sha256": "b59e1e33d492fbabc0f71e0fb4c88c72f523d53480c7d6ad6bc6c4cc4791e71c"
+  },
+  {
+   "task": "clamp",
+   "sha256": "0257ada09acbc72f6cdced6c2f72de8d6ff307cf8c5274ff57bbd14d3bb509c2"
+  },
+  {
+   "task": "common-elements",
+   "sha256": "37ae614f3bada5c34dda803377062b35fc75e21abe45f642f28fbf888039f880"
+  },
+  {
+   "task": "discount",
+   "sha256": "ba5a2568497bfa761214715eeee641004bbfd03db6830be7dfd733222c39c11b"
+  },
+  {
+   "task": "leap-year",
+   "sha256": "11b38522b96abab6bd58b38d537a953a7d575465c5aad6a76c3b8f35392635ff"
+  },
+  {
+   "task": "max-run",
+   "sha256": "4a2eb6028b7fda3314d098e7757327aab07da71fff5b02cb15859643a7dbdbc4"
+  },
+  {
+   "task": "mean",
+   "sha256": "1ca783f2d1f34f37cce1fd3e6102a76367f8f9be980e90eff1cbb7aa847c40bb"
+  },
+  {
+   "task": "median",
+   "sha256": "3d107d1bb00f8ec16a502d9121c36f7f6243445a94e2f35a659166acaed88cd5"
+  },
+  {
+   "task": "normalise-name",
+   "sha256": "2a3e6392953cad8666385b0b356cb3cdec0b11c41a444c6732749c997e95d99a"
+  },
+  {
+   "task": "optional-module",
+   "sha256": "6942fd22d4a0ce4d7c0a56465555b6db08d0cf1910172f9694cc556c41bc7295"
+  },
+  {
+   "task": "parse-duration",
+   "sha256": "1e9da2251c8a68da3feecb9c1b999873758a6ca8bc580d1e5d1b85375da0370b"
+  },
+  {
+   "task": "parse-port",
+   "sha256": "eb2b03e44083543f79c2e9d4ea01e435db00de881278b968590c56455e890c59"
+  },
+  {
+   "task": "roman",
+   "sha256": "dbd330e3e5dd227285882cf9847f48d1eeb4b8ab6f5f051bed4abbf3dfcb1e93"
+  },
+  {
+   "task": "safe-divide",
+   "sha256": "84ba4350bd4d528346d97154c1d70cefb46fa3dbbce553c967516275915da2de"
+  },
+  {
+   "task": "slugify",
+   "sha256": "d23b9065ba731da679155fcbbbff4d8e7bf76c19660f1a809ca6c80e159a97b0"
+  },
+  {
+   "task": "tags",
+   "sha256": "337fb1e4ce5be5d25f0eeecde418952919b021be023ed666fd9d2ebe80c30a96"
+  },
+  {
+   "task": "top-scorer",
+   "sha256": "924bed22e468692a2a341b9d16a8ef1c1d2605b901b1ed182964891bec4b7ffa"
+  },
+  {
+   "task": "unique-any-order",
+   "sha256": "dfd4b658d7a9ae3b4ccc85042e86dd6f8623781eb0eaba2448967b13f3f22e02"
+  },
+  {
+   "task": "unpinned-env",
+   "sha256": "70904305eff9e161d70d3f55cee596a7847c6e240aa2f431ecfb4c45a00275c2"
+  },
+  {
+   "task": "word-count",
+   "sha256": "b2ffc5c476b5bd17a1f0cb66f98ee6af59c80470eedd712643b6069d127f8e27"
+  }
+ ]
+}
