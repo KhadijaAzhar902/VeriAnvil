@@ -24,7 +24,7 @@ function Stepper({ run }: { run: Run }) {
             return (
               <li key={s} className="flex flex-1 items-center gap-2">
                 <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] ${
-                  done ? "border-emerald-500 bg-emerald-500 text-black" : failed && i === 2 ? "border-red-500 bg-red-500 text-black" : current ? "border-sky-400 text-sky-300" : "border-line text-muted"}`}>
+                  done ? "border-ok/40 bg-ok text-black" : failed && i === 2 ? "border-danger/40 bg-danger text-black" : current ? "border-info/40 text-info" : "border-line text-muted"}`}>
                   {done ? "✓" : failed && i === 2 ? "!" : i + 1}
                 </span>
                 <span className={`font-mono text-xs ${current || done ? "text-fg" : "text-muted"}`}>{label}</span>
@@ -36,7 +36,7 @@ function Stepper({ run }: { run: Run }) {
         {(ACTIVE(run.status) || run.status === "completed") && (
           <div>
             <div className="mb-1 flex justify-between text-xs"><span className="text-muted">rules executed</span><span className="font-mono">{run.progress_done}/{run.progress_total || "?"}</span></div>
-            <div className="h-1 rounded bg-line"><div className={`h-1 rounded transition-all ${run.status === "completed" ? "bg-emerald-500" : "bg-sky-400"}`} style={{ width: `${run.status === "completed" ? 100 : pct}%` }} /></div>
+            <div className="h-1 rounded bg-line"><div className={`h-1 rounded transition-all ${run.status === "completed" ? "bg-ok" : "bg-info"}`} style={{ width: `${run.status === "completed" ? 100 : pct}%` }} /></div>
           </div>
         )}
         <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
@@ -111,9 +111,9 @@ export default function RunPage() {
       </PageHeader>
 
       <div className="space-y-4 p-4 md:p-8">
-        {msg && <p role="alert" className="text-red-300">Request failed: {msg}</p>}
+        {msg && <p role="alert" className="text-danger">Request failed: {msg}</p>}
         {run.status === "failed" && (
-          <div role="alert" className="rounded-md border border-red-900/60 bg-red-950/30 px-4 py-3 text-red-300">
+          <div role="alert" className="rounded-md border border-danger/40 bg-danger/10 px-4 py-3 text-danger">
             <p className="font-medium">QC run failed</p><p className="mt-1 font-mono text-xs">{run.error}</p>
           </div>
         )}
@@ -199,7 +199,7 @@ export default function RunPage() {
                       <p className="mt-1 font-mono text-xs text-muted">task: {current.task_slug ?? "—"} · file: {current.file_path ?? "—"}</p></section>
                     <section><h4 className="mb-1 text-xs uppercase tracking-wider text-muted">Evidence</h4>
                       <pre className="overflow-x-auto rounded border border-line bg-bg p-3 font-mono text-xs leading-relaxed">{JSON.stringify(current.evidence, null, 2)}</pre></section>
-                    <section><h4 className="mb-1 text-xs uppercase tracking-wider text-muted">Recommended remediation</h4><p className="rounded border border-emerald-900/50 bg-emerald-950/20 p-3">{current.remediation}</p></section>
+                    <section><h4 className="mb-1 text-xs uppercase tracking-wider text-muted">Recommended remediation</h4><p className="rounded border border-ok/40 bg-ok/10 p-3">{current.remediation}</p></section>
                     {ruleMeta && <section><h4 className="mb-1 text-xs uppercase tracking-wider text-muted">About this rule</h4><p className="text-xs text-muted">{ruleMeta.description}</p></section>}
                     <footer className="flex items-center gap-3 font-mono text-[11px] text-muted">
                       <span title={current.fingerprint}>fingerprint {current.fingerprint.slice(0, 12)}…</span>

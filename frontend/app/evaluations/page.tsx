@@ -84,7 +84,7 @@ function ConfigWorkspace() {
             <input aria-label="Trials per task" type="number" min={1} max={20} value={trials} onChange={(e) => setTrials(Math.max(1, Math.min(20, Number(e.target.value) || 1)))} className={`${field} w-20 font-mono`} />
           </label>
         </div>
-        {chosen && !chosen.executable && <p role="note" className="text-xs text-amber-300">{chosen.execution_block_reason} Generated code only runs for allow-listed benchmarks.</p>}
+        {chosen && !chosen.executable && <p role="note" className="text-xs text-warn">{chosen.execution_block_reason} Generated code only runs for allow-listed benchmarks.</p>}
 
         <fieldset className="space-y-2 rounded border border-line p-3">
           <legend className="px-1 text-xs text-muted">Add a model</legend>
@@ -106,7 +106,7 @@ function ConfigWorkspace() {
             </label>
             <Btn onClick={() => add(model)} disabled={!model.trim() || !cur?.available}>Add model</Btn>
           </div>
-          {cur && !cur.available && <p className="text-xs text-amber-300" role="note">{cur.blocked_reason}</p>}
+          {cur && !cur.available && <p className="text-xs text-warn" role="note">{cur.blocked_reason}</p>}
           {cur?.simulated && (
             <div className="flex flex-wrap gap-1.5" aria-label="Mock models">
               {cur.suggested_models.map((m) => <button key={m} onClick={() => add(m)} title={cur.model_notes?.[m]} className="rounded border border-line px-2 py-0.5 font-mono text-[11px] hover:bg-line/60">+ {m}</button>)}
@@ -122,7 +122,7 @@ function ConfigWorkspace() {
                 <li key={r.key} className="flex items-center gap-2 rounded border border-line px-2 py-1 text-xs">
                   {r.provider === "mock" && <MockBadge />}<span className="font-mono">{r.provider}/{r.model}</span>
                   <span className="text-muted">T={r.temperature} · {r.max_tokens} tok</span>
-                  <button aria-label={`Remove ${r.model}`} onClick={() => setRows(rows.filter((x) => x.key !== r.key))} className="text-muted hover:text-red-300">✕</button>
+                  <button aria-label={`Remove ${r.model}`} onClick={() => setRows(rows.filter((x) => x.key !== r.key))} className="text-muted hover:text-danger">✕</button>
                 </li>
               ))}
             </ul>
@@ -137,7 +137,7 @@ function ConfigWorkspace() {
         </label>
 
         {billableSel && (
-          <label className="flex items-start gap-2 rounded border border-amber-700/60 bg-amber-950/20 p-3 text-xs text-amber-200">
+          <label className="flex items-start gap-2 rounded border border-warn/40 bg-warn/10 p-3 text-xs text-warn">
             <input type="checkbox" checked={approve} onChange={(e) => setApprove(e.target.checked)} className="mt-0.5" />
             <span>I approve billable API calls for this run. A selected provider charges per token; the server also requires <code>LLM_BILLABLE_ENABLED=true</code>.</span>
           </label>
@@ -146,7 +146,7 @@ function ConfigWorkspace() {
           <Btn variant="primary" onClick={start} disabled={!ver || !chosen?.executable || rows.length === 0 || busy || (!!billableSel && !approve)}>{busy ? "Starting…" : "Start evaluation"}</Btn>
           <span className="text-xs text-muted">{rows.length ? `≈ ${total} model calls for a 4-task suite` : ""}{anyMock ? " · includes mock results (simulated)" : ""}</span>
         </div>
-        {err && <p role="alert" className="text-xs text-red-300">{err}</p>}
+        {err && <p role="alert" className="text-xs text-danger">{err}</p>}
         <p className="text-xs text-muted">Model-written code is never run on the host: it is executed only by the sandboxed exec worker, and only for allow-listed benchmarks.</p>
       </div>
     </Panel>

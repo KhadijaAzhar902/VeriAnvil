@@ -6,7 +6,7 @@ import { get, post, type BenchmarkDetail, type Run, type Task } from "@/lib/api"
 import { useApi } from "@/lib/useApi";
 import { Empty, ErrorBanner, PageHeader, Panel, Status, Td, Th, VerdictBadge, bytes, fmt } from "@/components/ui";
 
-const DOT: Record<string, string> = { GO: "bg-emerald-500", REVIEW: "bg-amber-400", "NO-GO": "bg-red-500" };
+const DOT: Record<string, string> = { GO: "bg-ok", REVIEW: "bg-warn", "NO-GO": "bg-danger" };
 
 export default function BenchmarkPage() {
   const { id } = useParams<{ id: string }>();
@@ -32,7 +32,7 @@ export default function BenchmarkPage() {
         <div className="flex items-center gap-3"><span className="text-xs text-muted">latest verdict</span><VerdictBadge value={data.verdict} size="lg" /></div>
       </PageHeader>
       <div className="space-y-4 p-4 md:p-8">
-        {msg && <p role="alert" className="text-red-300">Request failed: {msg}</p>}
+        {msg && <p role="alert" className="text-danger">Request failed: {msg}</p>}
 
         <Panel title="Version history">
           {data.versions.length === 0 ? <Empty>This benchmark has no uploaded package versions (created via the legacy JSON API).</Empty> : (
@@ -42,7 +42,7 @@ export default function BenchmarkPage() {
                   <div key={v.id} className="flex items-center gap-1.5">
                     {i > 0 && <span className="h-px w-6 bg-line" />}
                     <button onClick={() => setSel(v.id)} title={`${v.version}: ${v.verdict ?? "not QC'd"}`} aria-label={`${v.version} ${v.verdict ?? "pending"}`}
-                      className={`h-3 w-3 rounded-full ring-offset-2 ring-offset-panel transition-all ${DOT[v.verdict ?? ""] ?? "bg-zinc-600"} ${v.id === versionId ? "ring-2 ring-accent" : ""}`} />
+                      className={`h-3 w-3 rounded-full ring-offset-2 ring-offset-panel transition-all ${DOT[v.verdict ?? ""] ?? "bg-neutral"} ${v.id === versionId ? "ring-2 ring-accent" : ""}`} />
                   </div>
                 ))}
                 <span className="ml-3 text-xs text-muted">oldest → newest</span>

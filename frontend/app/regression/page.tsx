@@ -9,12 +9,12 @@ import { MockBadge, MockBanner } from "@/components/eval";
 import { Btn, Empty, ErrorBanner, PageHeader, Panel, Td, Th, fmt } from "@/components/ui";
 
 const VERDICT: Record<string, { cls: string; label: string }> = {
-  regression: { cls: "border-red-700/60 bg-red-950/40 text-red-300", label: "REGRESSION" },
-  no_regression: { cls: "border-emerald-700/60 bg-emerald-950/40 text-emerald-300", label: "NO REGRESSION" },
-  inconclusive: { cls: "border-violet-700/60 bg-violet-950/40 text-violet-300", label: "INCONCLUSIVE" },
-  incomparable: { cls: "border-violet-700/60 bg-violet-950/40 text-violet-300", label: "INCOMPARABLE" },
+  regression: { cls: "border-danger/40 bg-danger/10 text-danger", label: "REGRESSION" },
+  no_regression: { cls: "border-ok/40 bg-ok/10 text-ok", label: "NO REGRESSION" },
+  inconclusive: { cls: "border-special/40 bg-special/10 text-special", label: "INCONCLUSIVE" },
+  incomparable: { cls: "border-special/40 bg-special/10 text-special", label: "INCOMPARABLE" },
 };
-const STATUS_TONE: Record<string, string> = { regression: "text-red-300", improvement: "text-emerald-300", stable: "text-muted", insufficient_samples: "text-violet-300", incomparable: "text-violet-300", missing_in_base: "text-violet-300", missing_in_candidate: "text-violet-300" };
+const STATUS_TONE: Record<string, string> = { regression: "text-danger", improvement: "text-ok", stable: "text-muted", insufficient_samples: "text-special", incomparable: "text-special", missing_in_base: "text-special", missing_in_candidate: "text-special" };
 const METRIC_LABEL: Record<string, string> = { mean_score: "Mean score", pass_rate: "Pass rate", latency_p50_ms: "Latency p50 (ms)", latency_p95_ms: "Latency p95 (ms)", tokens_per_trial: "Tokens / trial", cost_per_trial_usd: "Cost / trial (USD)" };
 const THRESHOLD_FIELDS: { key: string; label: string; step: number }[] = [
   { key: "score_drop", label: "Score drop", step: 0.01 }, { key: "pass_rate_drop", label: "Pass-rate drop", step: 0.01 }, { key: "latency_increase_pct", label: "Latency +%", step: 5 },
@@ -40,7 +40,7 @@ function PairView({ pair, id, sel: selAll, setSel: setAll }: { pair: PairCmp; id
   const tasks = pair.tasks.map((t) => t.task);
   const byTask = useMemo(() => Object.fromEntries(pair.tasks.map((t) => [t.task, t])), [pair]);
   const row: TaskRow | null = sel ? byTask[sel] ?? null : null;
-  if (!pair.comparable) return <p className="p-4 text-sm text-violet-300" role="note">Not comparable: {pair.reason}</p>;
+  if (!pair.comparable) return <p className="p-4 text-sm text-special" role="note">Not comparable: {pair.reason}</p>;
   return (
     <div>
       <div className="overflow-x-auto"><table className="w-full min-w-[40rem]" aria-label={`Metrics for ${pair.model}`}>
@@ -51,7 +51,7 @@ function PairView({ pair, id, sel: selAll, setSel: setAll }: { pair: PairCmp; id
               <Td>{METRIC_LABEL[m.metric] ?? m.metric}</Td><Td mono>{m.base ?? "—"}</Td><Td mono>{m.candidate ?? "—"}</Td>
               <Td mono>{m.pct_change != null && m.metric !== "mean_score" && m.metric !== "pass_rate" ? `${m.pct_change > 0 ? "+" : ""}${m.pct_change}%` : m.delta != null ? `${m.delta > 0 ? "+" : ""}${m.delta}` : "—"}</Td>
               <Td mono>{m.threshold ?? "—"}</Td>
-              <Td className="text-xs">{m.status === "unavailable" ? <span className="text-violet-300">unavailable — {m.reason}</span> : m.breach ? <span className="text-red-300">breach</span> : <span className="text-muted">ok</span>}{m.note && <div className="text-amber-300">{m.note}</div>}</Td>
+              <Td className="text-xs">{m.status === "unavailable" ? <span className="text-special">unavailable — {m.reason}</span> : m.breach ? <span className="text-danger">breach</span> : <span className="text-muted">ok</span>}{m.note && <div className="text-warn">{m.note}</div>}</Td>
             </tr>
           ))}
         </tbody></table></div>
@@ -63,15 +63,15 @@ function PairView({ pair, id, sel: selAll, setSel: setAll }: { pair: PairCmp; id
           {!row ? <p className="text-sm text-muted">Select a task to see the evidence behind its status.</p> : (
             <div className="space-y-2 text-xs" data-testid="task-evidence">
               <div className="flex items-center gap-2"><span className="font-mono text-sm">{row.task}</span><span className={`font-mono ${STATUS_TONE[row.status]}`}>{row.status}</span>{row.confidence && <span className="text-muted">confidence {row.confidence}</span>}</div>
-              {row.reason && <p className="text-violet-300">{row.reason}</p>}
+              {row.reason && <p className="text-special">{row.reason}</p>}
               <table className="w-full"><thead><tr><Th>&nbsp;</Th><Th>Baseline</Th><Th>Candidate</Th></tr></thead><tbody className="divide-y divide-line">
                 {(["mean", "min", "max", "stdev", "n_scored", "n_excluded", "n_missing"] as const).map((k) => (
                   <tr key={k}><Td>{k.replace("_", " ")}</Td><Td mono>{row.base?.[k] ?? "—"}</Td><Td mono>{row.candidate?.[k] ?? "—"}</Td></tr>))}
               </tbody></table>
               {[["Baseline", row.base], ["Candidate", row.candidate]].map(([l, s]) => s && Object.keys((s as NonNullable<TaskRow["base"]>).excluded_by_category).length > 0 && (
                 <p key={l as string} className="text-muted">{l as string} excluded (not scored, not zero): {Object.entries((s as NonNullable<TaskRow["base"]>).excluded_by_category).map(([k, v]) => `${k} ×${v}`).join(", ")}</p>))}
-              {row.inconsistent && <p className="text-amber-300">Trials disagree with each other (range above the consistency limit): treat this delta with caution.</p>}
-              {row.within_noise && <p className="text-amber-300">The change is smaller than the observed trial-to-trial spread.</p>}
+              {row.inconsistent && <p className="text-warn">Trials disagree with each other (range above the consistency limit): treat this delta with caution.</p>}
+              {row.within_noise && <p className="text-warn">The change is smaller than the observed trial-to-trial spread.</p>}
             </div>
           )}
         </div>
@@ -170,7 +170,7 @@ export default function RegressionPage() {
                     <select aria-label={`Pair ${i + 1} baseline model`} className={`${field} text-xs`} value={pr.base} onChange={(e) => setPairs(pairs.map((x, j) => (j === i ? { ...x, base: e.target.value } : x)))}>{baseKeys.map((k) => <option key={k.key} value={k.key}>{k.label}</option>)}</select>
                     <span className="text-muted">→</span>
                     <select aria-label={`Pair ${i + 1} candidate model`} className={`${field} text-xs`} value={pr.candidate} onChange={(e) => setPairs(pairs.map((x, j) => (j === i ? { ...x, candidate: e.target.value } : x)))}>{candKeys.map((k) => <option key={k.key} value={k.key}>{k.label}</option>)}</select>
-                    <button aria-label={`Remove pair ${i + 1}`} className="text-muted hover:text-red-300" onClick={() => setPairs(pairs.filter((_, j) => j !== i))}>✕</button>
+                    <button aria-label={`Remove pair ${i + 1}`} className="text-muted hover:text-danger" onClick={() => setPairs(pairs.filter((_, j) => j !== i))}>✕</button>
                   </div>))}
                 <Btn onClick={() => setPairs([...pairs, { base: baseKeys[0]?.key ?? "", candidate: candKeys[0]?.key ?? "" }])} disabled={!baseKeys.length || !candKeys.length}>Add model pair</Btn>
                 <p className="text-muted">Pair different models or configurations to compare them head-to-head. Mock and real models cannot be paired.</p>
@@ -185,7 +185,7 @@ export default function RegressionPage() {
               <Btn variant="primary" onClick={compare} disabled={!ready || busy}>{busy ? "Comparing…" : "Compare"}</Btn>
               <span className="text-xs text-muted">Only scored trials count. Provider/infrastructure errors, inconclusive trials and unfinished trials are excluded and reported — never treated as zero or as a pass.</span>
             </div>
-            {err && <p role="alert" className="text-xs text-red-300">{err}</p>}
+            {err && <p role="alert" className="text-xs text-danger">{err}</p>}
           </div>
         </Panel>
         <Panel title="Baselines">
@@ -193,7 +193,7 @@ export default function RegressionPage() {
             {(baselines.data ?? []).length === 0 ? <p className="text-xs text-muted">No baselines yet.</p> : (
               <ul className="space-y-2">{(baselines.data ?? []).map((b) => (
                 <li key={b.id} className="rounded border border-line p-2 text-xs">
-                  <div className="flex flex-wrap items-center gap-2"><span className="font-mono">{b.name}</span>{b.is_default && <span className="rounded border border-emerald-700/60 px-1 text-[10px] text-emerald-300">default</span>}{b.contains_mock && <MockBadge />}</div>
+                  <div className="flex flex-wrap items-center gap-2"><span className="font-mono">{b.name}</span>{b.is_default && <span className="rounded border border-ok/40 px-1 text-[10px] text-ok">default</span>}{b.contains_mock && <MockBadge />}</div>
                   <div className="text-muted">{b.version} · {b.scored_trials}/{b.trials} scored trials · snapshot {b.content_hash.slice(0, 8)} · immutable</div>
                   {!b.is_default && <button className="mt-1 text-accent hover:underline" onClick={() => setDefault(b.id)}>Make default</button>}
                 </li>))}</ul>)}
@@ -217,10 +217,10 @@ export default function RegressionPage() {
               </div>
               {(res.compatibility.blocking.length > 0 || res.notes.length > 0 || res.unmatched_base.length > 0 || res.unmatched_candidate.length > 0) && (
                 <ul className="space-y-1 border-t border-line p-4 text-xs" aria-label="Compatibility notes">
-                  {res.compatibility.blocking.map((b) => <li key={b} className="text-red-300">✗ {b}</li>)}
-                  {res.notes.map((n) => <li key={n} className="text-amber-300">• {n}</li>)}
-                  {res.unmatched_base.length > 0 && <li className="text-violet-300">Baseline-only model configurations (not compared): {res.unmatched_base.join(", ")}</li>}
-                  {res.unmatched_candidate.length > 0 && <li className="text-violet-300">Candidate-only model configurations (not compared): {res.unmatched_candidate.join(", ")}</li>}
+                  {res.compatibility.blocking.map((b) => <li key={b} className="text-danger">✗ {b}</li>)}
+                  {res.notes.map((n) => <li key={n} className="text-warn">• {n}</li>)}
+                  {res.unmatched_base.length > 0 && <li className="text-special">Baseline-only model configurations (not compared): {res.unmatched_base.join(", ")}</li>}
+                  {res.unmatched_candidate.length > 0 && <li className="text-special">Candidate-only model configurations (not compared): {res.unmatched_candidate.join(", ")}</li>}
                 </ul>)}
             </Panel>
             {res.pairs.map((p) => (

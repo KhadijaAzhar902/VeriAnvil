@@ -9,15 +9,15 @@ import { Btn, ConfidenceTag, Empty, ErrorBanner, PageHeader, Panel, Status, Verd
 
 const ACTIVE = (s?: string) => s === "queued" || s === "running";
 const OUT_COLOR: Record<string, string> = {
-  passed: "bg-emerald-500", tests_failed: "bg-red-500", timeout: "bg-orange-400", oom: "bg-orange-500", verifier_error: "bg-amber-400", no_tests: "bg-amber-300",
-  infra_error: "bg-violet-500", harness_error: "bg-violet-400", config_error: "bg-violet-400", killed: "bg-violet-400", cancelled: "bg-zinc-600",
+  passed: "bg-ok", tests_failed: "bg-danger", timeout: "bg-severe", oom: "bg-severe", verifier_error: "bg-warn", no_tests: "bg-warn",
+  infra_error: "bg-special", harness_error: "bg-special", config_error: "bg-special", killed: "bg-special", cancelled: "bg-neutral",
 };
 const OUT_HELP: Record<string, string> = {
   passed: "all tests passed", tests_failed: "one or more tests failed", timeout: "exceeded the time limit", oom: "killed for exceeding the memory limit",
   verifier_error: "tests could not be collected / errored", no_tests: "no tests ran", infra_error: "environment failure (not a verdict about the package)",
   harness_error: "sandbox harness failure (environment)", config_error: "configuration/integrity error (environment)", killed: "killed by the environment", cancelled: "cancelled",
 };
-const dot = (j?: ExecJob) => (j?.outcome ? OUT_COLOR[j.outcome] ?? "bg-zinc-500" : j?.status === "running" ? "bg-sky-400 animate-pulse" : "bg-zinc-700");
+const dot = (j?: ExecJob) => (j?.outcome ? OUT_COLOR[j.outcome] ?? "bg-neutral" : j?.status === "running" ? "bg-info animate-pulse" : "bg-neutral");
 const subject = (j: ExecJob) => (j.control_id ? `control · ${j.control_id}` : "oracle");
 const ms = (n: number | null | undefined) => (n == null ? "—" : n < 1000 ? `${n} ms` : `${(n / 1000).toFixed(2)} s`);
 
@@ -42,7 +42,7 @@ function Timeline({ jobs, selected, onPick }: { jobs: ExecJob[]; selected: strin
                 return (
                   <button key={j.id} onClick={() => onPick(j.id)} aria-label={`${row} repeat ${j.repeat_index}: ${j.outcome ?? j.status}`}
                     title={`repeat ${j.repeat_index} · ${j.outcome ?? j.status} · ${ms(j.duration_ms)}`}
-                    className={`absolute top-0.5 h-4 min-w-[5px] rounded-sm opacity-90 transition-all hover:opacity-100 ${dot(j)} ${selected === j.id ? "ring-2 ring-white" : ""}`}
+                    className={`absolute top-0.5 h-4 min-w-[5px] rounded-sm opacity-90 transition-all hover:opacity-100 ${dot(j)} ${selected === j.id ? "ring-2 ring-fg" : ""}`}
                     style={{ left: `${((s - start) / span) * 100}%`, width: `${Math.max(((e - s) / span) * 100, 0.8)}%` }} />
                 );
               })}
@@ -66,7 +66,7 @@ function Matrix({ run, jobs, selected, onPick }: { run: ExecRun; jobs: ExecJob[]
           <div key={slug} className="p-4">
             <div className="mb-2 flex items-center gap-3"><span className="font-medium">{slug}</span>{det && <VerdictBadge value={det.verdict} />}
               <span className="text-xs text-muted">limits {run.config.tasks[slug].limits.timeout_s}s · {run.config.tasks[slug].limits.memory_mb} MB · {run.config.tasks[slug].limits.cpus} cpu</span></div>
-            {problems.length > 0 && <ul className="mb-2 list-disc pl-5 text-xs text-violet-300">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
+            {problems.length > 0 && <ul className="mb-2 list-disc pl-5 text-xs text-special">{problems.map((p) => <li key={p}>{p}</li>)}</ul>}
             {problems.length === 0 && (
               <div className="overflow-x-auto"><table className="w-full min-w-[34rem] text-xs">
                 <thead><tr className="text-left text-muted"><th className="py-1 pr-3 font-medium">Subject</th><th className="py-1 pr-3 font-medium">Expected</th><th className="py-1 pr-3 font-medium">Repeats</th><th className="py-1 pr-3 font-medium">Observed</th><th className="py-1 font-medium">Reproducible</th></tr></thead>
@@ -82,9 +82,9 @@ function Matrix({ run, jobs, selected, onPick }: { run: ExecRun; jobs: ExecJob[]
                         <td className="py-1.5 pr-3 text-muted">{cid ? "must fail the right tests" : "must pass"}</td>
                         <td className="py-1.5 pr-3"><span className="flex gap-1">{js.map((j) => (
                           <button key={j.id} onClick={() => onPick(j.id)} aria-label={`${slug} ${subject(j)} repeat ${j.repeat_index}: ${j.outcome ?? j.status}`} title={`repeat ${j.repeat_index}: ${j.outcome ?? j.status} — ${OUT_HELP[j.outcome ?? ""] ?? ""}`}
-                            className={`h-3.5 w-3.5 rounded-full ${dot(j)} ${selected === j.id ? "ring-2 ring-white ring-offset-1 ring-offset-panel" : ""}`} />))}</span></td>
-                        <td className="py-1.5 pr-3 font-mono">{cs ? <span className={cs.state === "rejected" ? "text-emerald-300" : "text-amber-300"}>{cs.state}</span> : done ? <Status value={js[0].outcome ?? ""} /> : "…"}</td>
-                        <td className="py-1.5 font-mono">{done ? (digests.size <= 1 ? <span className="text-emerald-300" title={[...digests][0] ?? ""}>✓ identical · {[...digests][0]?.slice(0, 8)}</span> : <span className="text-red-300">✗ {digests.size} distinct results</span>) : "…"}</td>
+                            className={`h-3.5 w-3.5 rounded-full ${dot(j)} ${selected === j.id ? "ring-2 ring-fg ring-offset-1 ring-offset-panel" : ""}`} />))}</span></td>
+                        <td className="py-1.5 pr-3 font-mono">{cs ? <span className={cs.state === "rejected" ? "text-ok" : "text-warn"}>{cs.state}</span> : done ? <Status value={js[0].outcome ?? ""} /> : "…"}</td>
+                        <td className="py-1.5 font-mono">{done ? (digests.size <= 1 ? <span className="text-ok" title={[...digests][0] ?? ""}>✓ identical · {[...digests][0]?.slice(0, 8)}</span> : <span className="text-danger">✗ {digests.size} distinct results</span>) : "…"}</td>
                       </tr>
                     );
                   })}
@@ -98,7 +98,7 @@ function Matrix({ run, jobs, selected, onPick }: { run: ExecRun; jobs: ExecJob[]
   );
 }
 
-const TCOL: Record<string, string> = { passed: "text-emerald-300", failed: "text-red-300", error: "text-amber-300", skipped: "text-zinc-400", xfailed: "text-zinc-400", xpassed: "text-amber-300" };
+const TCOL: Record<string, string> = { passed: "text-ok", failed: "text-danger", error: "text-warn", skipped: "text-neutral", xfailed: "text-neutral", xpassed: "text-warn" };
 function JobInspector({ jobId }: { jobId: string | null }) {
   const { data: j, error } = useApi(() => (jobId ? get<ExecJobDetail>(`/api/v1/execution/jobs/${jobId}`) : Promise.resolve(null)), (d) => (d && (d.status === "running" || d.status === "queued") ? 1500 : 0), [jobId]);
   const [filter, setFilter] = useState<string>("all");
@@ -118,9 +118,9 @@ function JobInspector({ jobId }: { jobId: string | null }) {
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <Status value={j.outcome ?? j.status} /><span className="text-muted">{OUT_HELP[j.outcome ?? ""] ?? ""}</span>
           </div>
-          {j.error && <p role="alert" className="rounded border border-violet-900/60 bg-violet-950/30 px-3 py-2 text-xs text-violet-200">{j.error}</p>}
-          {(sum.collection_errors?.length ?? 0) > 0 && <div className="rounded border border-amber-900/60 bg-amber-950/20 p-3 text-xs"><div className="mb-1 font-medium text-amber-300">Collection errors</div>
-            {sum.collection_errors!.map((c, i) => <pre key={i} className="overflow-x-auto whitespace-pre-wrap font-mono text-[11px] text-amber-100">{c.message}</pre>)}</div>}
+          {j.error && <p role="alert" className="rounded border border-special/40 bg-special/10 px-3 py-2 text-xs text-special">{j.error}</p>}
+          {(sum.collection_errors?.length ?? 0) > 0 && <div className="rounded border border-warn/40 bg-warn/10 p-3 text-xs"><div className="mb-1 font-medium text-warn">Collection errors</div>
+            {sum.collection_errors!.map((c, i) => <pre key={i} className="overflow-x-auto whitespace-pre-wrap font-mono text-[11px] text-warn">{c.message}</pre>)}</div>}
           <div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Test filters">
             {counts.map(([k, n]) => (
               <button key={k} onClick={() => setFilter(k)} aria-pressed={filter === k}
@@ -210,14 +210,14 @@ export default function ExecutionRunPage() {
         </div>
       </PageHeader>
       <div className="space-y-4 p-4 md:p-8">
-        {msg && <p role="alert" className="text-xs text-red-300">{msg}</p>}
+        {msg && <p role="alert" className="text-xs text-danger">{msg}</p>}
         {ACTIVE(run.status) && <div className="flex justify-end"><OperatorToken onChange={setTok} /></div>}
         <div className="grid gap-4 md:grid-cols-2">
           <Panel title="Runtime validation (sandboxed execution)">
             <div className="space-y-3 p-4">
               <div className="flex items-center gap-4"><VerdictBadge value={run.verdict} size="lg" /><Status value={run.status} /></div>
               {v ? <><p>{v.explanation}</p><p className="text-xs text-muted">{v.disclaimer}</p></> : ACTIVE(run.status) ? <p className="text-muted">Running {run.progress_done}/{run.progress_total} jobs…</p> : null}
-              <div><div className="h-1 rounded bg-line"><div className={`h-1 rounded transition-all ${run.status === "completed" ? "bg-emerald-500" : "bg-sky-400"}`} style={{ width: `${run.status === "completed" ? 100 : pct}%` }} /></div></div>
+              <div><div className="h-1 rounded bg-line"><div className={`h-1 rounded transition-all ${run.status === "completed" ? "bg-ok" : "bg-info"}`} style={{ width: `${run.status === "completed" ? 100 : pct}%` }} /></div></div>
               <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
                 <dt className="text-muted">Created</dt><dd>{fmt(run.created_at)}</dd><dt className="text-muted">Started</dt><dd>{fmt(run.started_at)}</dd><dt className="text-muted">Finished</dt><dd>{fmt(run.finished_at)}</dd>
                 <dt className="text-muted">Repeats</dt><dd className="font-mono">{run.config.repeats}</dd><dt className="text-muted">Runtime image</dt><dd className="font-mono">{run.config.runtime_image}</dd>

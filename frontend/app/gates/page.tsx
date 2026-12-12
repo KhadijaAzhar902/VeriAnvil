@@ -8,7 +8,7 @@ import { MockBadge, MockBanner } from "@/components/eval";
 import { Btn, Empty, ErrorBanner, PageHeader, Panel, Td, Th, fmt } from "@/components/ui";
 
 const TONE: Record<string, string> = {
-  PASS: "border-emerald-700/60 bg-emerald-950/40 text-emerald-300", FAIL: "border-red-700/60 bg-red-950/40 text-red-300", INCONCLUSIVE: "border-violet-700/60 bg-violet-950/40 text-violet-300",
+  PASS: "border-ok/40 bg-ok/10 text-ok", FAIL: "border-danger/40 bg-danger/10 text-danger", INCONCLUSIVE: "border-special/40 bg-special/10 text-special",
 };
 type F = { section: string; key: string; label: string; kind: "num" | "bool" | "verdicts"; help: string; opts?: string[] };
 const FIELDS: F[] = [
@@ -98,7 +98,7 @@ export default function GatesPage() {
   if (policies.error && !policies.data) return <ErrorBanner error={policies.error} />;
   const field = "rounded border border-line bg-bg px-2 py-1.5 text-fg";
   const runsForVer = (runs.data ?? []).filter((r) => r.status === "completed" && (!ver || r.version_id === ver));
-  const cli = `python cli/evalforge_cli.py check --benchmark <slug> --version <label> --policy ${pol ? pol : "standard"}${run ? ` --run-id ${run}` : ""} --github`;
+  const cli = `python cli/verianvil_cli.py check --benchmark <slug> --version <label> --policy ${pol ? pol : "standard"}${run ? ` --run-id ${run}` : ""} --github`;
   return (
     <>
       <PageHeader title="Quality gates" sub="Policy-driven PASS / FAIL / INCONCLUSIVE decisions with the evidence behind each check"><OperatorToken /></PageHeader>
@@ -126,7 +126,7 @@ export default function GatesPage() {
             <div className="flex flex-wrap items-center gap-2">
               <input aria-label="Policy name" placeholder="policy name (letters, digits, . _ -)" value={name} onChange={(e) => setName(e.target.value)} className={`${field} w-64`} />
               <Btn variant="primary" onClick={save} disabled={!name.trim() || Object.keys(config).length === 0}>Save policy</Btn>
-              {msg && <span role="status" className={`text-xs ${msg.ok ? "text-emerald-300" : "text-red-300"}`}>{msg.text}</span>}
+              {msg && <span role="status" className={`text-xs ${msg.ok ? "text-ok" : "text-danger"}`}>{msg.text}</span>}
             </div>
           </div>
         </Panel>
@@ -154,7 +154,7 @@ export default function GatesPage() {
                   <option value="">Select…</option>{(policies.data ?? []).map((p) => <option key={p.id} value={`${p.name}@${p.version}`}>{p.name} v{p.version}</option>)}</select></label>
               <Btn variant="primary" onClick={check} disabled={!ver || !pol || busy}>{busy ? "Checking…" : "Evaluate gate"}</Btn>
             </div>
-            {err && <p role="alert" className="text-xs text-red-300">{err}</p>}
+            {err && <p role="alert" className="text-xs text-danger">{err}</p>}
             <p className="font-mono text-[11px] text-muted" aria-label="CLI equivalent">CLI: {cli}</p>
           </div>
           {res && (

@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useRef, useState, type ReactNode } from "react";
 
-export const PALETTE = ["#5e9bff", "#34d399", "#fbbf24", "#f472b6", "#a78bfa", "#22d3ee", "#fb923c", "#a3e635"];
+export const PALETTE = ["var(--accent)", "var(--ok)", "var(--warn)", "#db2777", "var(--special)", "#0e9bb5", "var(--severe)", "#65a30d"];
 
 export type Pt = { x: number; y: number | null; label?: string; meta?: string };
 export type Series = { key: string; label: string; color?: string; dashed?: boolean; points: Pt[] };
@@ -89,7 +89,8 @@ export function deltaColor(d: number | null, max = 0.5): string {
   if (d == null) return "transparent";
   const a = Math.min(1, Math.abs(d) / max);
   const alpha = 0.18 + a * 0.62;
-  return d < 0 ? `rgba(248,113,113,${alpha})` : d > 0 ? `rgba(52,211,153,${alpha})` : "rgba(148,163,184,0.15)";
+  const tint = (c: string, pct: number) => `color-mix(in srgb, var(${c}) ${Math.round(pct * 100)}%, transparent)`;
+  return d < 0 ? tint("--danger", alpha * 0.7) : d > 0 ? tint("--ok", alpha * 0.7) : tint("--neutral", 0.15);
 }
 export const HATCH = "repeating-linear-gradient(135deg, rgba(148,163,184,.18) 0 4px, transparent 4px 8px)";
 
@@ -112,7 +113,7 @@ export function Heatmap({ rows, cols, cell, onPick, selected, caption }: {
                   <td key={c.key} className="p-0">
                     {!v ? <div className="rounded px-2 py-2 text-center text-xs text-muted">—</div> : (
                       <button onClick={() => onPick?.(r, c.key)} title={v.title} aria-label={v.title} aria-pressed={selected === id}
-                        className={`w-full rounded px-2 py-2 text-center font-mono text-xs transition-shadow hover:ring-1 hover:ring-white/60 ${selected === id ? "ring-2 ring-white" : ""}`}
+                        className={`w-full rounded px-2 py-2 text-center font-mono text-xs transition-shadow hover:ring-1 hover:ring-fg/40 ${selected === id ? "ring-2 ring-fg" : ""}`}
                         style={{ background: v.hatched ? HATCH : deltaColor(v.delta) }}>{v.text}</button>
                     )}
                   </td>
@@ -132,7 +133,7 @@ export function Heatmap({ rows, cols, cell, onPick, selected, caption }: {
   );
 }
 
-export function Bars({ items, max, fmt = (v: number) => String(v), color = "#5e9bff" }: { items: { key: string; value: number; sub?: string }[]; max?: number; fmt?: (v: number) => string; color?: string }) {
+export function Bars({ items, max, fmt = (v: number) => String(v), color = "var(--accent)" }: { items: { key: string; value: number; sub?: string }[]; max?: number; fmt?: (v: number) => string; color?: string }) {
   const m = max ?? Math.max(1e-9, ...items.map((i) => i.value));
   return (
     <ul className="space-y-2 p-4">

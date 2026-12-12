@@ -43,8 +43,8 @@ export default function AnalyticsPage() {
   }, [d]);
   const resSeries: Series[] = useMemo(() => [{ key: "evals", label: resMetric.replace(/_/g, " "), points: (d?.resources.evaluations ?? []).filter((r) => r[resMetric] != null).map((r) => ({ x: t(r.at), y: r[resMetric], label: `run ${r.run_id.slice(0, 8)} · ${r.trials} trials${r.contains_mock ? " · mock" : ""}` })) }], [d, resMetric]);
   const regSeries: Series[] = useMemo(() => [
-    { key: "reg", label: "regressed tasks", color: "#f87171", points: (d?.regressions.comparisons ?? []).map((c) => ({ x: t(c.at), y: c.regressions, label: c.verdict })) },
-    { key: "imp", label: "improved tasks", color: "#34d399", points: (d?.regressions.comparisons ?? []).map((c) => ({ x: t(c.at), y: c.improvements, label: c.verdict })) }], [d]);
+    { key: "reg", label: "regressed tasks", color: "var(--danger)", points: (d?.regressions.comparisons ?? []).map((c) => ({ x: t(c.at), y: c.regressions, label: c.verdict })) },
+    { key: "imp", label: "improved tasks", color: "var(--ok)", points: (d?.regressions.comparisons ?? []).map((c) => ({ x: t(c.at), y: c.improvements, label: c.verdict })) }], [d]);
   const cats = useMemo(() => Object.keys(d?.failures.total ?? {}).sort(), [d]);
 
   if (a.error && !d) return <ErrorBanner error={a.error} />;
@@ -71,7 +71,7 @@ export default function AnalyticsPage() {
             {([["Model series", d.models.series.length], ["Evaluation runs", d.resources.evaluations.length], ["Trials analysed", d.failures.trials_considered], ["Comparisons", d.regressions.total], ["Gate decisions", Object.values(d.regressions.gate_decisions).reduce((x, y) => x + y, 0)], ["Versions tracked", d.quality.points.length]] as [string, number][]).map(([l, n]) => (
               <div key={l} className="bg-panel px-4 py-3"><div className="text-xs text-muted">{l}</div><div className="mt-1 font-mono text-2xl">{n}</div></div>))}
           </div>
-          {mock && <div role="note" className="rounded-md border border-dashed border-amber-700/60 bg-amber-950/20 px-4 py-2 text-xs text-amber-200 lg:col-span-2"><MockBadge /> <strong>Mock-provider data is included.</strong> It is simulated and drawn dashed; do not read it as real model performance.</div>}
+          {mock && <div role="note" className="rounded-md border border-dashed border-warn/40 bg-warn/10 px-4 py-2 text-xs text-warn lg:col-span-2"><MockBadge /> <strong>Mock-provider data is included.</strong> It is simulated and drawn dashed; do not read it as real model performance.</div>}
 
           <Section id="models" title="Model performance trends" f={f} csv>
             <div className="flex flex-wrap gap-2 px-4 pt-3" role="radiogroup" aria-label="Metric">{METRICS.map((m) => (
@@ -107,9 +107,9 @@ export default function AnalyticsPage() {
                 {b.steps.map((s) => { const tot = Math.max(1, s.new + s.resolved + s.unchanged + s.severity_changed); return (
                   <div key={s.to}><div className="mb-0.5 flex justify-between text-xs"><span className="font-mono">{s.from} → {s.to}</span><span className="text-muted">{s.open_after} open</span></div>
                     <div className="flex h-3 overflow-hidden rounded bg-line" role="img" aria-label={`${s.new} new, ${s.resolved} resolved, ${s.unchanged} unchanged, ${s.severity_changed} re-rated`}>
-                      <div style={{ width: `${(s.resolved / tot) * 100}%`, background: "#34d399" }} title={`resolved ${s.resolved}`} /><div style={{ width: `${(s.severity_changed / tot) * 100}%`, background: "#fbbf24" }} title={`re-rated ${s.severity_changed}`} />
-                      <div style={{ width: `${(s.unchanged / tot) * 100}%`, background: "#64748b" }} title={`unchanged ${s.unchanged}`} /><div style={{ width: `${(s.new / tot) * 100}%`, background: "#f87171" }} title={`new ${s.new}`} /></div>
-                    <div className="mt-0.5 text-[11px] text-muted"><span style={{ color: "#34d399" }}>■</span> resolved {s.resolved} · <span style={{ color: "#fbbf24" }}>■</span> re-rated {s.severity_changed} · <span style={{ color: "#64748b" }}>■</span> unchanged {s.unchanged} · <span style={{ color: "#f87171" }}>■</span> new {s.new}</div></div>); })}
+                      <div style={{ width: `${(s.resolved / tot) * 100}%`, background: "var(--ok)" }} title={`resolved ${s.resolved}`} /><div style={{ width: `${(s.severity_changed / tot) * 100}%`, background: "var(--warn)" }} title={`re-rated ${s.severity_changed}`} />
+                      <div style={{ width: `${(s.unchanged / tot) * 100}%`, background: "var(--neutral)" }} title={`unchanged ${s.unchanged}`} /><div style={{ width: `${(s.new / tot) * 100}%`, background: "var(--danger)" }} title={`new ${s.new}`} /></div>
+                    <div className="mt-0.5 text-[11px] text-muted"><span style={{ color: "var(--ok)" }}>■</span> resolved {s.resolved} · <span style={{ color: "var(--warn)" }}>■</span> re-rated {s.severity_changed} · <span style={{ color: "var(--neutral)" }}>■</span> unchanged {s.unchanged} · <span style={{ color: "var(--danger)" }}>■</span> new {s.new}</div></div>); })}
               </div>))}
           </Section>
           <Section id="resources" title="Evaluation duration and resource utilisation" f={f} csv>

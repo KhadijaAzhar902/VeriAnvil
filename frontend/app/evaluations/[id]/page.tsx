@@ -34,11 +34,11 @@ function Comparison({ models }: { models: ModelAgg[] }) {
               <Td><MetricBar value={m.latency_ms.p95} max={maxP95} text={`${ms(m.latency_ms.p50)} / ${ms(m.latency_ms.p95)}`} /></Td>
               <Td>
                 <MetricBar value={m.tokens.input + m.tokens.output} max={maxTok} text={`${m.tokens.input} / ${m.tokens.output}`} />
-                {m.tokens.trials_missing_usage > 0 && <div className="mt-0.5 text-[11px] text-amber-300">usage missing on {m.tokens.trials_missing_usage} trial(s)</div>}
+                {m.tokens.trials_missing_usage > 0 && <div className="mt-0.5 text-[11px] text-warn">usage missing on {m.tokens.trials_missing_usage} trial(s)</div>}
               </Td>
               <Td>
                 <MetricBar value={m.cost_usd.total} max={maxCost} text={m.cost_usd.simulated ? "n/a (simulated)" : usd(m.cost_usd.total)} />
-                {!m.cost_usd.simulated && !m.cost_usd.complete && <div className="mt-0.5 text-[11px] text-amber-300">partial: some trials unpriced</div>}
+                {!m.cost_usd.simulated && !m.cost_usd.complete && <div className="mt-0.5 text-[11px] text-warn">partial: some trials unpriced</div>}
               </Td>
             </tr>
           ))}
@@ -60,7 +60,7 @@ function FailureChart({ models }: { models: ModelAgg[] }) {
               <div className="mb-1 flex justify-between text-xs"><span className="font-mono">{m.model}</span><span className="text-muted">{total} trials</span></div>
               <div className="flex h-4 overflow-hidden rounded bg-line">
                 {Object.entries(m.failure_distribution).sort().map(([k, v]) => (
-                  <div key={k} title={`${CATEGORY_LABEL[k] ?? k}: ${v}`} className="flex items-center justify-center text-[10px] font-semibold text-black" style={{ width: `${(v / total) * 100}%`, background: CAT_COLOR[k] ?? "#71717a" }}>{v}</div>
+                  <div key={k} title={`${CATEGORY_LABEL[k] ?? k}: ${v}`} className="flex items-center justify-center text-[10px] font-semibold text-black" style={{ width: `${(v / total) * 100}%`, background: CAT_COLOR[k] ?? "var(--neutral)" }}>{v}</div>
                 ))}
               </div>
             </div>
@@ -89,8 +89,8 @@ function TaskMatrix({ models, tasks, onPick }: { models: ModelAgg[]; tasks: stri
                       <button onClick={() => onPick(t, m.model_key)} title={`${c.categories.map((x) => CATEGORY_LABEL[x] ?? x).join(", ")} — open in trace explorer`}
                         className="flex items-center gap-2 rounded px-1 hover:bg-line/60">
                         <span className="font-mono text-xs">{c.mean.toFixed(2)}</span>
-                        {c.inconsistent && <span title="Scores differ between trials" className="text-[11px] text-amber-300">±{(c.max - c.min).toFixed(2)}</span>}
-                        <span className="flex gap-0.5">{c.categories.map((x) => <span key={x} className="h-2 w-2 rounded-sm" style={{ background: CAT_COLOR[x] ?? "#71717a" }} />)}</span>
+                        {c.inconsistent && <span title="Scores differ between trials" className="text-[11px] text-warn">±{(c.max - c.min).toFixed(2)}</span>}
+                        <span className="flex gap-0.5">{c.categories.map((x) => <span key={x} className="h-2 w-2 rounded-sm" style={{ background: CAT_COLOR[x] ?? "var(--neutral)" }} />)}</span>
                       </button>
                     )}
                   </Td>
@@ -144,10 +144,10 @@ function TrialView({ t, compact = false }: { t: TrialDetail; compact?: boolean }
         </section>
       )}
       {t.judge && (
-        <section aria-label="LLM judge" className="rounded border border-dashed border-violet-700/60 bg-violet-950/10 p-3">
-          <div className="mb-1 flex items-center gap-2 text-xs"><span className="rounded border border-violet-700/60 px-1.5 py-0.5 font-mono text-[10px] uppercase text-violet-300">subjective</span><Status value={t.judge.status} />{t.judge.score != null && <span className="font-mono">{t.judge.score.toFixed(2)}</span>}</div>
+        <section aria-label="LLM judge" className="rounded border border-dashed border-special/40 bg-special/10 p-3">
+          <div className="mb-1 flex items-center gap-2 text-xs"><span className="rounded border border-special/40 px-1.5 py-0.5 font-mono text-[10px] uppercase text-special">subjective</span><Status value={t.judge.status} />{t.judge.score != null && <span className="font-mono">{t.judge.score.toFixed(2)}</span>}</div>
           <p className="text-[11px] text-muted">{t.judge.note ?? "LLM judgment: advisory only, not part of the deterministic score."}</p>
-          {t.judge.error && <p className="text-xs text-red-300">{t.judge.error}</p>}
+          {t.judge.error && <p className="text-xs text-danger">{t.judge.error}</p>}
           {t.judge.criteria?.map((j) => <p key={j.id} className="mt-1 text-xs"><span className="font-mono">{j.id}</span> {j.score}{j.rationale ? ` — ${j.rationale}` : ""}</p>)}
         </section>
       )}
@@ -159,7 +159,7 @@ function TrialView({ t, compact = false }: { t: TrialDetail; compact?: boolean }
       )}
       <section aria-label="Response">
         <h3 className="mb-1 text-xs font-medium uppercase tracking-wider text-muted">Response text {t.parse && <span className="normal-case">· parse {t.parse.ok ? "ok" : "failed"}{t.parse.lenient ? " (lenient)" : ""}</span>}</h3>
-        {t.parse && !t.parse.ok && <p className="mb-1 text-xs text-red-300">{t.parse.errors.join("; ")}</p>}
+        {t.parse && !t.parse.ok && <p className="mb-1 text-xs text-danger">{t.parse.errors.join("; ")}</p>}
         {t.response_text != null ? <Pre label="response text">{t.response_text}</Pre> : <p className="text-xs text-muted">No response was received{t.error ? `: ${t.error}` : ""}.</p>}
       </section>
       <dl className="grid grid-cols-2 gap-y-1 text-xs sm:grid-cols-4">
@@ -268,7 +268,7 @@ export default function EvaluationDetail() {
         </div>
       </PageHeader>
       {r.contains_mock_results && <MockBanner />}
-      {err && <p role="alert" className="mx-4 mt-3 text-xs text-red-300 md:mx-8">{err}</p>}
+      {err && <p role="alert" className="mx-4 mt-3 text-xs text-danger md:mx-8">{err}</p>}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 p-4 md:p-8 lg:grid-cols-3">
         <Panel title="Live progress" className="lg:col-span-3">
           <div className="space-y-2 p-4">
@@ -276,8 +276,8 @@ export default function EvaluationDetail() {
               {Object.entries(r.trial_counts).map(([k, v]) => <span key={k} className="font-mono text-[11px] text-muted">{k}: {v}</span>)}</div>
             <div className="h-1.5 rounded bg-line" role="progressbar" aria-valuenow={r.progress_done} aria-valuemax={r.progress_total} aria-label="Evaluation progress">
               <div className="h-1.5 rounded bg-accent transition-all" style={{ width: `${r.progress_total ? (r.progress_done / r.progress_total) * 100 : 0}%` }} /></div>
-            {r.error && <p className="text-xs text-red-300">{r.error}</p>}
-            {r.config.skipped_tasks && Object.keys(r.config.skipped_tasks).length > 0 && <p className="text-xs text-amber-300">Skipped tasks: {Object.entries(r.config.skipped_tasks).map(([k, v]) => `${k} (${v})`).join("; ")}</p>}
+            {r.error && <p className="text-xs text-danger">{r.error}</p>}
+            {r.config.skipped_tasks && Object.keys(r.config.skipped_tasks).length > 0 && <p className="text-xs text-warn">Skipped tasks: {Object.entries(r.config.skipped_tasks).map(([k, v]) => `${k} (${v})`).join("; ")}</p>}
             {cfg.judge && <p className="text-xs text-muted">LLM judge: <span className="font-mono">{cfg.judge.provider}/{cfg.judge.model}</span> — subjective and advisory, shown separately from deterministic scores.</p>}
           </div>
         </Panel>

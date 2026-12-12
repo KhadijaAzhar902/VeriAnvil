@@ -42,7 +42,7 @@ export default function UploadZone({ onDone }: { onDone: (r: UploadResult) => vo
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files?.[0]; if (f) send(f); }}
-        className={`cursor-pointer rounded-md border border-dashed px-6 py-8 text-center transition-colors focus:outline-none focus-visible:border-accent ${over ? "border-accent bg-accent/5" : "border-line bg-panel hover:border-zinc-600"}`}
+        className={`cursor-pointer rounded-md border border-dashed px-6 py-8 text-center transition-colors focus:outline-none focus-visible:border-accent ${over ? "border-accent bg-accent/5" : "border-line bg-panel hover:border-neutral/40"}`}
       >
         <input ref={input} type="file" accept=".zip,application/zip" hidden
           onChange={(e) => { const f = e.target.files?.[0]; if (f) send(f); e.target.value = ""; }} />
@@ -57,8 +57,8 @@ export default function UploadZone({ onDone }: { onDone: (r: UploadResult) => vo
         </div>
       )}
       {state.kind === "ok" && (
-        <div className="rise mt-3 rounded-md border border-emerald-800/60 bg-emerald-950/20 px-4 py-3" role="status">
-          <p className="text-emerald-300">
+        <div className="rise mt-3 rounded-md border border-ok/40 bg-ok/10 px-4 py-3" role="status">
+          <p className="text-ok">
             {state.result.deduplicated ? "Identical package already ingested — " : "Accepted — "}
             <span className="font-mono">{state.result.benchmark.slug}@{state.result.version.version}</span>
             <span className="text-muted"> · sha256 {state.result.version.sha256.slice(0, 12)}… · {state.result.version.file_count} files · {state.result.version.task_count} tasks</span>
@@ -73,12 +73,12 @@ export default function UploadZone({ onDone }: { onDone: (r: UploadResult) => vo
         </div>
       )}
       {state.kind === "error" && (
-        <div className="rise mt-3 rounded-md border border-red-900/60 bg-red-950/30 px-4 py-3" role="alert">
-          <p className="font-medium text-red-300">Rejected: <span className="font-mono text-xs">{state.name}</span></p>
+        <div className="rise mt-3 rounded-md border border-danger/40 bg-danger/10 px-4 py-3" role="alert">
+          <p className="font-medium text-danger">Rejected: <span className="font-mono text-xs">{state.name}</span></p>
           {state.violations.length ? (
             <ul className="mt-2 space-y-1">
               {state.violations.map((v, i) => (
-                <li key={i} className="flex gap-2 text-xs"><span className="shrink-0 font-mono text-red-400">{v.code}</span><span>{v.message}{v.path && <span className="font-mono text-muted"> — {v.path}</span>}</span></li>
+                <li key={i} className="flex gap-2 text-xs"><span className="shrink-0 font-mono text-danger">{v.code}</span><span>{v.message}{v.path && <span className="font-mono text-muted"> — {v.path}</span>}</span></li>
               ))}
             </ul>
           ) : <p className="mt-1 text-xs">{state.message}</p>}

@@ -12,7 +12,7 @@ export default function Findings() {
       <PageHeader title="Findings" sub="Most recent findings across all runs. Open a run for the full explorer with filters, evidence and remediation." />
       <div className="p-4 md:p-8">
         <Panel className="overflow-x-auto">
-          {!data?.length ? <Empty>No findings yet.</Empty> : (
+          {!data ? <Empty>Loading…</Empty> : !data.length ? <Empty>No findings yet.</Empty> : (
             <table className="w-full min-w-[48rem]">
               <thead><tr><Th>Severity</Th><Th>Rule</Th><Th>Confidence</Th><Th>Message</Th><Th>Run</Th><Th>Created</Th></tr></thead>
               <tbody className="divide-y divide-line">

@@ -140,9 +140,10 @@ export type ExecStatus = {
   limits: Record<string, number>;
 };
 
-const TOKEN_KEY = "evalforge.operatorToken";
-export const getOperatorToken = () => (typeof window === "undefined" ? "" : window.localStorage.getItem(TOKEN_KEY) ?? "");
-export const setOperatorToken = (t: string) => (t ? window.localStorage.setItem(TOKEN_KEY, t) : window.localStorage.removeItem(TOKEN_KEY));
+const TOKEN_KEY = "verianvil.operatorToken";
+const LEGACY_TOKEN_KEY = "evalforge.operatorToken"; // read so tokens saved before the rename keep working
+export const getOperatorToken = () => (typeof window === "undefined" ? "" : window.localStorage.getItem(TOKEN_KEY) ?? window.localStorage.getItem(LEGACY_TOKEN_KEY) ?? "");
+export const setOperatorToken = (t: string) => (t ? window.localStorage.setItem(TOKEN_KEY, t) : [TOKEN_KEY, LEGACY_TOKEN_KEY].forEach((k) => window.localStorage.removeItem(k)));
 
 /** Execution-control POST. The operator token lives only in this browser's localStorage; it is never part of the built bundle. */
 export async function execPost<T>(path: string, body?: unknown): Promise<T> {

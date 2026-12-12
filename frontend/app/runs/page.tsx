@@ -12,7 +12,7 @@ export default function Runs() {
       <PageHeader title="Runs" sub="QC run history (persistent). Status: queued → running → completed | failed" />
       <div className="p-4 md:p-8">
         <Panel className="overflow-x-auto">
-          {!data?.length ? <Empty>No runs yet. Upload a package to start one.</Empty> : (
+          {!data ? <Empty>Loading…</Empty> : !data.length ? <Empty>No runs yet. Upload a package to start one.</Empty> : (
             <table className="w-full min-w-[44rem]">
               <thead><tr><Th>Run</Th><Th>Benchmark</Th><Th>Status</Th><Th>Progress</Th><Th>Verdict</Th><Th>Attempts</Th><Th>Created</Th></tr></thead>
               <tbody className="divide-y divide-line">

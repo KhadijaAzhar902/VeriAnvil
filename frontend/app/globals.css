@@ -1,21 +1,61 @@
 @import "tailwindcss";
 
+/* VeriAnvil design tokens. Light is the default; dark is applied by data-theme="dark" (set before first paint). */
 :root {
-  --bg: #08090b;
-  --panel: #0e1013;
-  --line: #1c1f25;
-  --fg: #e6e8eb;
-  --muted: #7d8590;
-  --accent: #5e9bff;
+  color-scheme: light;
+  --bg: #fafafa;
+  --panel: #ffffff;
+  --subtle: #f2f2f4;
+  --line: #e4e4e8;
+  --fg: #17181c;
+  --muted: #5f636d;
+  --accent: #4f46e5;
+  --accent-fg: #ffffff;
+  --ok: #067647;
+  --warn: #9a5b00;
+  --severe: #b93815;
+  --danger: #c01048;
+  --info: #026aa2;
+  --special: #6941c6;
+  --neutral: #71757f;
+  --shadow: 0 4px 16px rgb(16 18 24 / 0.12);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0c0f;
+  --panel: #111317;
+  --subtle: #191c22;
+  --line: #24272f;
+  --fg: #e7e9ee;
+  --muted: #949aa6;
+  --accent: #8b90f8;
+  --accent-fg: #0b0c0f;
+  --ok: #4ecb8d;
+  --warn: #e8b54a;
+  --severe: #f08c5a;
+  --danger: #f47186;
+  --info: #5cb8e6;
+  --special: #b29cf0;
+  --neutral: #8a909c;
+  --shadow: 0 4px 16px rgb(0 0 0 / 0.45);
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-panel: var(--panel);
+  --color-subtle: var(--subtle);
   --color-line: var(--line);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-severe: var(--severe);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-special: var(--special);
+  --color-neutral: var(--neutral);
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
@@ -28,8 +68,16 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-@keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-.rise { animation: rise 0.25s ease-out both; }
-@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.grow { transform-origin: left; animation: grow 0.5s ease-out both; }
-@media (prefers-reduced-motion: reduce) { .rise, .grow { animation: none; } }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+select, input, textarea { color: var(--fg); background-color: var(--panel); }
+::placeholder { color: var(--muted); }
+
+.skip-link { position: absolute; left: 8px; top: -48px; z-index: 50; }
+.skip-link:focus { top: 8px; }
+
+@keyframes pulse-soft { 50% { opacity: 0.45; } }
+.skeleton { background: var(--subtle); animation: pulse-soft 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* grid children may otherwise grow to their widest table and push the page sideways */
+.grid > * { min-width: 0; }

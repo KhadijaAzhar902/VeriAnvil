@@ -5,7 +5,7 @@ import { useApi } from "@/lib/useApi";
 import { MockBadge } from "@/components/eval";
 import { BarList, Empty, ErrorBanner, PageHeader, Panel, SEV_ORDER, Status, Td, Th, VerdictBadge, fmt } from "@/components/ui";
 
-const VERDICT_BAR: Record<string, string> = { GO: "bg-emerald-500", REVIEW: "bg-amber-400", "NO-GO": "bg-red-500" };
+const VERDICT_BAR: Record<string, string> = { GO: "bg-ok", REVIEW: "bg-warn", "NO-GO": "bg-danger" };
 
 export default function Dashboard() {
   const { data, error } = useApi(() => get<Overview>("/api/v1/stats/overview"), 3000);
@@ -21,7 +21,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <PageHeader title="Overview" sub="Live counts from the EvalForge database" />
+      <PageHeader title="Overview" sub="Live counts from the VeriAnvil database" />
       <div className="space-y-4 p-4 md:p-8">
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-3 lg:grid-cols-5">
           {stats.map(([label, n]) => (

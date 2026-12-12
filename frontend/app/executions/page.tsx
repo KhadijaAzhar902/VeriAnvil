@@ -54,8 +54,8 @@ function StartPanel({ onStarted }: { onStarted?: (id: string) => void }) {
           </label>
           <Btn variant="primary" onClick={start} disabled={!sel || !chosen?.executable || busy}>{busy ? "Starting…" : "Run oracle validation"}</Btn>
         </div>
-        {chosen && !chosen.executable && <p className="text-xs text-amber-300" role="note">{chosen.execution_block_reason}</p>}
-        {err && <p role="alert" className="text-xs text-red-300">{err}</p>}
+        {chosen && !chosen.executable && <p className="text-xs text-warn" role="note">{chosen.execution_block_reason}</p>}
+        {err && <p role="alert" className="text-xs text-danger">{err}</p>}
         <p className="text-xs text-muted">Only allow-listed original synthetic fixtures can execute. Uploaded packages are analysed statically and never run.</p>
       </div>
     </Panel>
@@ -86,7 +86,7 @@ export default function ExecutionsPage() {
                 <dl className="grid grid-cols-2 gap-y-1 text-xs">
                   <dt className="text-muted">Runtime image</dt><dd className="truncate font-mono" title={st.runtime_image}>{st.runtime_image}</dd>
                   <dt className="text-muted">Trusted packages</dt><dd className="font-mono">{st.trusted_packages}</dd>
-                  <dt className="text-muted">Uploaded-code execution</dt><dd className="font-mono text-emerald-300">{st.untrusted_execution}</dd>
+                  <dt className="text-muted">Uploaded-code execution</dt><dd className="font-mono text-ok">{st.untrusted_execution}</dd>
                   <dt className="text-muted">Control endpoints</dt><dd className="font-mono">{st.control_configured ? "token required" : "disabled"}</dd>
                 </dl>
               </>

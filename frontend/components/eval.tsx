@@ -3,17 +3,17 @@ import type { ReactNode } from "react";
 import { CATEGORY_LABEL } from "@/lib/api";
 
 export const CAT_COLOR: Record<string, string> = {
-  passed: "#34d399", assertion_failure: "#fbbf24", implementation_failure: "#f87171", instruction_following: "#fb923c", invalid_format: "#c084fc",
-  benchmark_defect: "#f472b6", provider_error: "#60a5fa", infrastructure_error: "#818cf8", timeout: "#22d3ee", resource_limit: "#b91c1c", inconclusive: "#a1a1aa",
+  passed: "var(--ok)", assertion_failure: "var(--warn)", implementation_failure: "var(--danger)", instruction_following: "var(--severe)", invalid_format: "var(--special)",
+  benchmark_defect: "#db2777", provider_error: "var(--info)", infrastructure_error: "#6366f1", timeout: "#0e9bb5", resource_limit: "#b91c1c", inconclusive: "var(--neutral)",
 };
 
 export function MockBadge({ title = "Simulated by the deterministic mock provider — not a real model result" }: { title?: string }) {
-  return <span title={title} className="inline-block rounded border border-dashed border-amber-600/70 bg-amber-950/30 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-300">mock</span>;
+  return <span title={title} className="inline-block rounded border border-dashed border-warn/40 bg-warn/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-warn">mock</span>;
 }
 
 export function MockBanner({ children }: { children?: ReactNode }) {
   return (
-    <div role="note" className="mx-4 mt-4 rounded-md border border-dashed border-amber-700/60 bg-amber-950/20 px-4 py-2 text-xs text-amber-200 md:mx-8">
+    <div role="note" className="mx-4 mt-4 rounded-md border border-dashed border-warn/40 bg-warn/10 px-4 py-2 text-xs text-warn md:mx-8">
       <strong>Mock-provider results.</strong> {children ?? "These scores come from a deterministic simulator that returns scripted answers. They demonstrate the platform; they say nothing about any real model."}
     </div>
   );
@@ -23,7 +23,7 @@ export function CategoryTag({ value }: { value: string | null | undefined }) {
   if (!value) return <span className="font-mono text-xs text-muted">—</span>;
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-      <span className="h-2 w-2 rounded-sm" style={{ background: CAT_COLOR[value] ?? "#71717a" }} aria-hidden />
+      <span className="h-2 w-2 rounded-sm" style={{ background: CAT_COLOR[value] ?? "var(--neutral)" }} aria-hidden />
       <span className="text-xs">{CATEGORY_LABEL[value] ?? value}</span>
     </span>
   );
@@ -44,8 +44,8 @@ export function MetricBar({ value, max, text }: { value: number | null | undefin
   const p = value == null || !max ? 0 : Math.min(100, (value / max) * 100);
   return (
     <div className="flex items-center gap-2">
-      <div className="h-1.5 w-20 shrink-0 rounded bg-line"><div className="h-1.5 rounded bg-sky-400" style={{ width: `${p}%` }} /></div>
-      <span className="font-mono text-xs">{text}</span>
+      <div className="h-1.5 w-20 shrink-0 rounded bg-line"><div className="h-1.5 rounded bg-info" style={{ width: `${p}%` }} /></div>
+      <span className="whitespace-nowrap font-mono text-xs">{text}</span>
     </div>
   );
 }
@@ -56,7 +56,7 @@ export function StackedFailures({ dist }: { dist: Record<string, number> }) {
   return (
     <div className="flex h-3 w-full min-w-32 overflow-hidden rounded bg-line" role="img"
       aria-label={Object.entries(dist).map(([k, v]) => `${CATEGORY_LABEL[k] ?? k}: ${v}`).join(", ")}>
-      {Object.entries(dist).sort().map(([k, v]) => <div key={k} title={`${CATEGORY_LABEL[k] ?? k}: ${v}`} style={{ width: `${(v / total) * 100}%`, background: CAT_COLOR[k] ?? "#71717a" }} />)}
+      {Object.entries(dist).sort().map(([k, v]) => <div key={k} title={`${CATEGORY_LABEL[k] ?? k}: ${v}`} style={{ width: `${(v / total) * 100}%`, background: CAT_COLOR[k] ?? "var(--neutral)" }} />)}
     </div>
   );
 }

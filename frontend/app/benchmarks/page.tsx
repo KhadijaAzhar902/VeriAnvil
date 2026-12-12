@@ -14,7 +14,7 @@ export default function Benchmarks() {
       <div className="space-y-6 p-4 md:p-8">
         <UploadZone onDone={reload} />
         <Panel className="overflow-x-auto">
-          {!data?.length ? <Empty>No benchmarks yet. Drop a package above, or try the synthetic samples in <span className="font-mono">samples/</span>.</Empty> : (
+          {!data ? <Empty>Loading…</Empty> : !data.length ? <Empty>No benchmarks yet. Drop a package above, or try the synthetic samples in <span className="font-mono">samples/</span>.</Empty> : (
             <table className="w-full min-w-[40rem]">
               <thead><tr><Th>Benchmark</Th><Th>Latest</Th><Th>Versions</Th><Th>Tasks</Th><Th>QC runs</Th><Th>Verdict</Th><Th>Created</Th></tr></thead>
               <tbody className="divide-y divide-line">
