@@ -1,0 +1,74 @@
+# Prioritised roadmap (proposal, nothing implemented)
+
+Date: 2026-12-12. Companion to [PRODUCT_STRATEGY.md](PRODUCT_STRATEGY.md) and [VALIDATION_PLAN.md](VALIDATION_PLAN.md). Sizes are rough engineer-weeks for one developer and are my estimates, not measurements. Order is driven by (a) whether the item tests a hypothesis cheaply, (b) dependency on safe execution, (c) evidence of value.
+
+## Recommendation recap: PIVOT (narrow) to verifier-centric dataset auditing, gated by the experiments below
+
+Continue only if the gate in VALIDATION_PLAN §9 is met.
+
+## Phase 0: decisions and enablers (about 1-2 weeks, no features)
+
+| Item | Why |
+|---|---|
+| Approve this strategy or redirect it | The user's review is the gate |
+| **Execution isolation decision**: customer-hosted execution first; hosted execution of third-party code only with VM-grade isolation (gVisor/Kata/Firecracker) after a separate security design | Blocks all runtime work on public/customer tasks |
+| Approve (or refuse) an LLM budget for baseline tools, or choose a local open-weights model | Needed for S2/S3 baselines |
+| Check licences of candidate public corpora; check ABA/BenchGuard repo licences | Required before use |
+| Naming decision timetable (no rename now) and trademark search by counsel | Collision found, MARKET_RESEARCH §6 |
+| Re-verify unverified items: BenchProofer and the Amazon AutomationBench audit primary source | Avoid building on rumours |
+
+## Phase A: measurement first (about 4-6 weeks)
+
+Build only what is needed to run the validation experiments.
+
+| Priority | Item | Effort | Depends on |
+|---|---|---|---|
+| A1 | Seeded-defect corpus generator and hidden ground truth (X1) | 1.5 | none |
+| A2 | Harbor task importer (read-only), explicit "unmapped field" report (X6) | 1.5 | none |
+| A3 | Verifier mutation engine: AST operators for Python solutions, trivial-solution baselines, equivalent-mutant filtering (X3) | 2 | existing runner, allow-listed fixtures only |
+| A4 | Alternative-solution validation via deterministic transforms (X4) | 1.5 | A3 runner |
+| A5 | Reproducibility evidence pack format (command, inputs, digests, expected/actual) and a `reproduce` command (X5) | 1 | existing digest code |
+| A6 | Evaluation harness that scores any tool against ground truth: precision/recall/CIs/incremental value | 1 | A1 |
+| A7 | Findings export: JSON + SARIF + GitHub-annotation output | 0.5 | none |
+
+Exit criterion: X1-X5 and X7 (static parts) results written up honestly, including negative results.
+
+## Phase B: only if Phase A gate passes (about 6-10 weeks)
+
+| Priority | Item | Effort | Notes |
+|---|---|---|---|
+| B1 | Batch audit: manifest of many task directories, per-task isolation, resumable, cost caps | 2 | Reuse queue/governor |
+| B2 | Shell/`test.sh` and reward-file verifier runner; shell solutions | 2 | Needed for Harbor runtime auditing; requires isolation decision |
+| B3 | Customer-hosted runner: CLI/GitHub Action that executes stages in the customer's CI and uploads only findings (optional) | 2 | Addresses confidentiality barrier |
+| B4 | Pre-delivery audit report: package hash, tool/ruleset versions, methodology and limitations, findings with evidence, reproducibility results, coverage of what was and was not analysed | 1.5 | Reuse report generator |
+| B5 | Duplicate-task detection (normalised text/AST similarity; optional embeddings) | 1 | X11 informs priority |
+| B6 | Requirement-to-test traceability: keep annotation-based; add **heuristic** LLM-assisted requirement extraction only if approved | 1-2 | Labelled heuristic |
+| B7 | Finding review workflow: states (open, accepted, waived, fixed), owner, comments, waiver reason, re-audit linking via fingerprints; GitHub issue export | 2-3 | Needs Phase 6 auth for multi-user |
+| B8 | QC time/cost analytics from measured stage times plus reviewer time logs | 1 | After X9 |
+
+## Phase C: hosted offering (only after demand evidence)
+
+Phase 6 (auth, RBAC, tenancy, audit log) as already planned; VM-grade isolation for hosted execution; data retention and deletion policy; rename/rebrand; pricing experiments. Do not start without at least one real design partner.
+
+## Deprioritise / freeze
+
+* Model-comparison analytics, trend charts, cost-by-model dashboards, regression heatmaps (commodity; keep as-is, no new work).
+* Real LLM-provider adapters, billable paths (not needed for auditing).
+* Expanding the model-eval UI.
+* Enterprise features before a design partner.
+* Other benchmark formats beyond Harbor (investigate after X6).
+
+## Key risks to schedule
+
+| Risk | Checkpoint |
+|---|---|
+| Incremental value small | End of Phase A: stop/pivot per VALIDATION_PLAN §9 |
+| Execution isolation too expensive | Phase 0 decision; fall back to customer-hosted only |
+| ABA/BenchGuard add execution-based checks meanwhile | Re-scan the literature at the start of each phase |
+| Name conflict | Decide before any public repo, package or domain is created |
+
+## What I need from the user (decisions, not questions to block this review)
+
+1. Accept, modify or reject the PIVOT recommendation.
+2. Whether to approve an LLM budget or local model for baseline comparison.
+3. Whether any reviewer besides you can be available for the labelling and time studies.
