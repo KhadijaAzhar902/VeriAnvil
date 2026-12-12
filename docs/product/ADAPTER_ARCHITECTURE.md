@@ -72,7 +72,7 @@ It works for requirements that are visible in files. It does **not** work for:
   Anything else is rejected.
 * Solution, verifier and driver share one container, so a hostile task could forge the result line. **This adapter must
   not be used on untrusted tasks** as it stands.
-* No Dockerfile is built. `environment/seed/` is an EvalForge convention, not part of Harbor.
+* No Dockerfile is built. `environment/seed/` is an VeriAnvil convention, not part of Harbor.
 
 ## What running real tasks would take
 

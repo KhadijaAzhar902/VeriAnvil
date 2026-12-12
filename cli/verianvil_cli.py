@@ -8,7 +8,7 @@ Exit codes
     1  FAIL          at least one check failed (or INCONCLUSIVE with --strict)
     2  INCONCLUSIVE  evidence was missing / insufficient for at least one check, and nothing failed
     3  USAGE         bad arguments, unknown benchmark/version/policy, invalid policy file
-    4  UNAVAILABLE   the EvalForge API could not be reached or returned a server error
+    4  UNAVAILABLE   the VeriAnvil API could not be reached or returned a server error
     5  AUTH          operator token missing, wrong, or the server has operator control disabled
 """
 from __future__ import annotations
@@ -25,7 +25,7 @@ ICON = {"PASS": "PASS", "FAIL": "FAIL", "INCONCLUSIVE": "????"}
 
 
 def _parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="evalforge", description="EvalForge CI/CD client")
+    p = argparse.ArgumentParser(prog="verianvil", description="VeriAnvil CI/CD client")
     sub = p.add_subparsers(dest="command", required=True)
     c = sub.add_parser("check", help="evaluate a benchmark version against a quality policy", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     t = c.add_argument_group("target")
@@ -37,8 +37,8 @@ def _parser() -> argparse.ArgumentParser:
     pol = c.add_argument_group("policy (one of)")
     pol.add_argument("--policy", help="stored policy name, optionally NAME@VERSION")
     pol.add_argument("--policy-file", help="JSON policy file (sent inline)")
-    c.add_argument("--api", default=os.environ.get("EVALFORGE_API", "http://127.0.0.1:8000"), help="API base URL (env EVALFORGE_API)")
-    c.add_argument("--token", default=os.environ.get("EVALFORGE_TOKEN"), help="operator token (env EVALFORGE_TOKEN; prefer the env var so it stays out of process lists)")
+    c.add_argument("--api", default=os.environ.get("VERIANVIL_API") or os.environ.get("EVALFORGE_API", "http://127.0.0.1:8000"), help="API base URL (env VERIANVIL_API)")
+    c.add_argument("--token", default=os.environ.get("VERIANVIL_TOKEN") or os.environ.get("EVALFORGE_TOKEN"), help="operator token (env VERIANVIL_TOKEN; prefer the env var so it stays out of process lists)")
     c.add_argument("--json", action="store_true", help="print the full machine-readable result as JSON on stdout")
     c.add_argument("--output", help="also write the JSON result to this file")
     c.add_argument("--github", action="store_true", help="emit GitHub Actions annotations and write $GITHUB_STEP_SUMMARY")
@@ -68,7 +68,7 @@ def _detail(d: dict) -> str:
 
 
 def _text(res: dict, strict: bool) -> str:
-    lines = [f"EvalForge quality gate: {res['decision']}  (policy {res['policy']['name']}" + (f" v{res['policy']['version']}" if res["policy"].get("version") else "") +
+    lines = [f"VeriAnvil quality gate: {res['decision']}  (policy {res['policy']['name']}" + (f" v{res['policy']['version']}" if res["policy"].get("version") else "") +
              f", benchmark version {res['version']['version']})", f"  {res['summary']}"]
     if res.get("contains_mock"):
         lines.append("  NOTE: evaluation data includes mock-provider (simulated) results.")
@@ -90,13 +90,13 @@ def _text(res: dict, strict: bool) -> str:
 def _github(res: dict, out) -> None:
     for c in res["checks"]:
         if c["status"] == "FAIL":
-            print(f"::error title=EvalForge {c['id']}::{c['message']}", file=out)
+            print(f"::error title=VeriAnvil {c['id']}::{c['message']}", file=out)
         elif c["status"] == "INCONCLUSIVE":
-            print(f"::warning title=EvalForge {c['id']}::{c['message']}", file=out)
+            print(f"::warning title=VeriAnvil {c['id']}::{c['message']}", file=out)
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if path:
         with open(path, "a", encoding="utf-8") as f:
-            f.write(f"### EvalForge quality gate: {res['decision']}\n\n| Check | Status | Message |\n|---|---|---|\n")
+            f.write(f"### VeriAnvil quality gate: {res['decision']}\n\n| Check | Status | Message |\n|---|---|---|\n")
             for c in res["checks"]:
                 f.write(f"| {c['id']} | {c['status']} | {c['message'].replace('|', '/')} |\n")
 
@@ -109,7 +109,7 @@ def run_check(a: argparse.Namespace, out=sys.stdout, err=sys.stderr) -> int:
         print("error: give exactly one of --policy or --policy-file", file=err)
         return EXIT_USAGE
     if not a.token:
-        print("error: no operator token: set EVALFORGE_TOKEN (or pass --token)", file=err)
+        print("error: no operator token: set VERIANVIL_TOKEN (or pass --token)", file=err)
         return EXIT_AUTH
     body: dict = {"record": not a.no_record}
     if a.version_id:
@@ -137,10 +137,10 @@ def run_check(a: argparse.Namespace, out=sys.stdout, err=sys.stderr) -> int:
     try:
         status, data = _post(a.api.rstrip("/") + "/api/v1/quality/check", a.token, body, a.timeout)
     except (urllib.error.URLError, TimeoutError, OSError) as e:
-        print(f"error: cannot reach the EvalForge API at {a.api}: {getattr(e, 'reason', e)}", file=err)
+        print(f"error: cannot reach the VeriAnvil API at {a.api}: {getattr(e, 'reason', e)}", file=err)
         return EXIT_UNAVAILABLE
     if status in (401, 503):
-        print(f"error: {_detail(data) or 'authorization failed'} (HTTP {status}). Check EVALFORGE_TOKEN and that OPERATOR_TOKEN is configured on the server.", file=err)
+        print(f"error: {_detail(data) or 'authorization failed'} (HTTP {status}). Check VERIANVIL_TOKEN and that OPERATOR_TOKEN is configured on the server.", file=err)
         return EXIT_AUTH
     if status >= 500:
         print(f"error: the API returned HTTP {status}: {_detail(data)}", file=err)

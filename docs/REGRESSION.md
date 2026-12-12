@@ -41,12 +41,12 @@ A policy is an immutable, versioned object (identical content re-uses the versio
 `POST /quality/check` takes `version_id` (or `benchmark` slug + `version` label), optional `eval_run_id` (default: latest completed evaluation of the version) and `baseline_id` (default: the benchmark's default baseline), and `policy_id` | `policy_name`[+`policy_version`] | inline `policy`. Each check is `PASS`, `FAIL` or `INCONCLUSIVE`; **missing or insufficient evidence is INCONCLUSIVE, never PASS** (no QC run, no runtime validation, too few scored trials, no baseline, incomparable runs, cost for mock data). Decision precedence: any FAIL => FAIL, else any INCONCLUSIVE => INCONCLUSIVE, else PASS. Thresholds are inclusive limits (a value equal to the limit passes).
 
 ## CLI
-`cli/evalforge_cli.py` (standard library only; wrappers `cli/evalforge`, `cli/evalforge.cmd`):
+`cli/verianvil_cli.py` (standard library only; wrappers `cli/evalforge`, `cli/evalforge.cmd`):
 
 ```
-export EVALFORGE_API=http://127.0.0.1:8000 EVALFORGE_TOKEN=...   # token = server OPERATOR_TOKEN
-python cli/evalforge_cli.py check --benchmark synthetic-eval-suite --version 1.0.0 --policy standard [--run-id ID] [--baseline-id ID]
-python cli/evalforge_cli.py check --version-id ID --policy-file policy.json --json --output result.json
+export VERIANVIL_API=http://127.0.0.1:8000 VERIANVIL_TOKEN=...   # token = server OPERATOR_TOKEN
+python cli/verianvil_cli.py check --benchmark synthetic-eval-suite --version 1.0.0 --policy standard [--run-id ID] [--baseline-id ID]
+python cli/verianvil_cli.py check --version-id ID --policy-file policy.json --json --output result.json
 ```
 
 | exit | meaning |
@@ -58,7 +58,7 @@ python cli/evalforge_cli.py check --version-id ID --policy-file policy.json --js
 | 4 | API unreachable or server error |
 | 5 | authorization: token missing/wrong, or `OPERATOR_TOKEN` not configured on the server |
 
-`--github` emits `::error`/`::warning` annotations and appends a table to `$GITHUB_STEP_SUMMARY`. `--no-record` skips storing the decision. A GitHub Actions example is in `docs/examples/evalforge-quality-gate.yml` (an example only; nothing is installed under `.github/workflows`).
+`--github` emits `::error`/`::warning` annotations and appends a table to `$GITHUB_STEP_SUMMARY`. `--no-record` skips storing the decision. A GitHub Actions example is in `docs/examples/verianvil-quality-gate.yml` (an example only; nothing is installed under `.github/workflows`).
 
 ## Analytics
 `GET /analytics/summary` and `/analytics/{quality|models|failures|regressions|findings|resources|configs}` with filters `benchmark_id`, `version_id`, `provider`, `model`, `date_from`, `date_to` (ISO-8601, applied to run/version creation time). `GET /analytics/report?format=json|html` (whole summary) or `format=csv&section=<name>`. CSV cells that start with `=`, `+`, `-` or `@` are prefixed with `'` to neutralise spreadsheet formula injection; the HTML report escapes all values and embeds no script.

@@ -12,7 +12,8 @@ UPLOAD_PATH = "/api/v1/packages"
 
 def create_app() -> FastAPI:
     s = get_settings()
-    app = FastAPI(title=s.app_name, version=s.app_version)
+    app = FastAPI(title=f"{s.app_name} API", version=s.app_version,
+                  description="Test the tests. Trust the results. Independent quality assurance for AI benchmarks, datasets and verifiers.")
     app.add_middleware(
         CORSMiddleware, allow_origins=s.cors_origin_list, allow_methods=["GET", "POST"], allow_headers=["*"]
     )

@@ -71,7 +71,7 @@ def no_requirements(ctx: QCContext, r: Rule):
 
 @rule("EF-ENG-001", title="QC rule crashed", category="engine", severity="medium", confidence="confirmed",
       description="A rule raised an unexpected exception; its results are missing, so the analysis is incomplete.",
-      remediation="Report the rule id and package to the EvalForge maintainers; the verdict is held at REVIEW.")
+      remediation="Report the rule id and package to the VeriAnvil maintainers; the verdict is held at REVIEW.")
 def _eng1(ctx, r):
     return ()  # emitted by the engine
 

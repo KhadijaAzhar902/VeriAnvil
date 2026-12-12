@@ -187,7 +187,7 @@ def _regression_rows(rep: dict) -> list[dict]:
 @router.get("/regression/reports/{report_id}/report")
 def report_download(report_id: uuid.UUID, format: str = "json", db: Session = Depends(get_db)):
     r = _report_row(db, report_id)
-    return _respond(format, f"evalforge-regression-{str(r.id)[:8]}", {"id": str(r.id), "created_at": r.created_at.isoformat(), **r.result}, reports.regression_html, _regression_rows)
+    return _respond(format, f"verianvil-regression-{str(r.id)[:8]}", {"id": str(r.id), "created_at": r.created_at.isoformat(), **r.result}, reports.regression_html, _regression_rows)
 
 
 # ---- quality gates -----------------------------------------------------------------------------------------------------
@@ -325,7 +325,7 @@ def check_report(check_id: uuid.UUID, format: str = "json", db: Session = Depend
     if not c:
         raise HTTPException(404, "check not found")
     payload = {"id": str(c.id), "created_at": c.created_at.isoformat(), **c.result}
-    return _respond(format, f"evalforge-gate-{str(c.id)[:8]}", payload, reports.check_html,
+    return _respond(format, f"verianvil-gate-{str(c.id)[:8]}", payload, reports.check_html,
                     lambda p: [{"check": k["id"], "status": k["status"], "observed": k["observed"], "threshold": k["threshold"], "message": k["message"]} for k in p["checks"]])
 
 
@@ -348,8 +348,8 @@ def analytics_report(format: str = "json", section: str | None = None, f: analyt
         if section not in analytics.SECTIONS:
             raise HTTPException(422, f"csv needs section= one of {sorted(analytics.SECTIONS)}")
         rows = reports.section_rows(section, analytics.SECTIONS[section](db, f))
-        return Response(reports.to_csv(rows), media_type="text/csv; charset=utf-8", headers={"Content-Disposition": f'attachment; filename="evalforge-analytics-{section}.csv"'})
-    return _respond(format, "evalforge-analytics", analytics.summary(db, f), reports.analytics_html)
+        return Response(reports.to_csv(rows), media_type="text/csv; charset=utf-8", headers={"Content-Disposition": f'attachment; filename="verianvil-analytics-{section}.csv"'})
+    return _respond(format, "verianvil-analytics", analytics.summary(db, f), reports.analytics_html)
 
 
 @router.get("/analytics/{section}")

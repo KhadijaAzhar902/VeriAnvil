@@ -57,7 +57,7 @@ Read on 2026-12-12 from the vendors' own pages (no page showed a publication dat
 | LangSmith <https://www.langchain.com/pricing>, <https://www.langchain.com/langsmith/evaluation> | Developer $0/seat; Plus $39/seat/month; Enterprise custom; usage billed in LSUs | Offline/online evals, annotation queues, LLM judge, pytest/Vitest/GitHub thresholds | **Not stated** for datasets; judge calibration with human review. |
 | Langfuse <https://langfuse.com/pricing>, <https://langfuse.com/docs> | Hobby free; Core $29; Pro $199; Enterprise $2,499/month; usage-based overage | Datasets, experiments, LLM judge, code evaluators, annotation queues; open-source and self-hostable (licence not stated on pages read) | **Not stated** for datasets; judge calibration guidance. |
 
-**Conclusion (supported, scoped):** none of the three pages I read describe auditing a dataset's or verifier's *correctness*. These products are the commodity layer for run tracking, scoring, regression CI and trace analytics, which is what EvalForge Phases 4-5 re-implemented. I did not review their changelogs or private roadmaps.
+**Conclusion (supported, scoped):** none of the three pages I read describe auditing a dataset's or verifier's *correctness*. These products are the commodity layer for run tracking, scoring, regression CI and trace analytics, which is what VeriAnvil Phases 4-5 re-implemented. I did not review their changelogs or private roadmaps.
 
 ## 5. Services and companies in the adjacent market
 

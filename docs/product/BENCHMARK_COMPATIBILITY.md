@@ -12,7 +12,7 @@ property. **Estimate** means inferred.
 ## Short answer
 
 * The current Python auditor can run **0 of 89** Terminal-Bench 2 tasks (measured with the real importer).
-* The new shell-state auditor can also run **0 real tasks**. It works on EvalForge's synthetic fixtures only.
+* The new shell-state auditor can also run **0 real tasks**. It works on VeriAnvil's synthetic fixtures only.
 * Every Terminal-Bench 2 verifier installs or downloads something when it runs, so an offline sandbox cannot run them
   unchanged.
 * Function-level datasets (HumanEval, MBPP, BigCodeBench) are the closest fit: Python references and Python tests. They
@@ -85,7 +85,7 @@ Signals from verifier source. They are not exclusive unless marked.
 
 **Estimate:** at most 53 TB2 and 132 TB1 tasks have no service dependency and a reference script that does not obviously
 need the network. That is an upper bound on what a state-based auditor could handle *if* it could also use each task's
-own image, which EvalForge cannot do today.
+own image, which VeriAnvil cannot do today.
 
 ### Why the current tools cannot run TB2
 
@@ -94,7 +94,7 @@ own image, which EvalForge cannot do today.
 | `solve.sh` is not a single Python file write | 87 | measured (importer) |
 | Tests use `/app` or `/tests` paths | 77 | measured (importer) |
 | Verifier needs the network at test time | 89 | signal |
-| Task needs its own image; EvalForge builds none | 89 | by design |
+| Task needs its own image; VeriAnvil builds none | 89 | by design |
 
 ## Function-level datasets
 

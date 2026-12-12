@@ -1,3 +1,6 @@
+# Pinned so volumes and containers keep their names whatever the checkout directory is called.
+name: evalforge
+
 services:
   postgres:
     image: postgres:16-alpine

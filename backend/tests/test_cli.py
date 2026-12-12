@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -13,7 +14,7 @@ from tests.intel_cases import E, S
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "cli"))
-import evalforge_cli as cli  # noqa: E402
+import verianvil_cli as cli  # noqa: E402
 
 
 @pytest.fixture()
@@ -62,7 +63,7 @@ def test_json_output_file_and_github_summary(gate, tmp_path, monkeypatch):
     code, out, _ = run("--version-id", vid, "--run-id", weak, "--policy-file", p, "--json", "--output", str(outfile), "--github")
     data = json.loads(out[out.index("{"):])
     assert code == 1 and data["decision"] == "FAIL" and data["exit_code"] == 1 and json.loads(outfile.read_text())["decision"] == "FAIL"
-    assert "::error title=EvalForge evaluation.min_mean_score::" in out and "| evaluation.min_mean_score | FAIL |" in summary.read_text()
+    assert "::error title=VeriAnvil evaluation.min_mean_score::" in out and "| evaluation.min_mean_score | FAIL |" in summary.read_text()
     code, _, _ = run("--version-id", vid, "--run-id", weak, "--policy-file", p, "--no-record")
     assert code == 1
     code, out, _ = run("--version-id", vid, "--policy-file", p, "--run-id", good)
@@ -100,9 +101,9 @@ def test_usage_and_config_errors_exit_3(gate, tmp_path):
 def test_auth_failures_exit_5(gate, tmp_path, monkeypatch):
     env, run, vid, good, weak = gate
     p = pol(tmp_path, {"evaluation": {"min_mean_score": 0.5}})
-    monkeypatch.delenv("EVALFORGE_TOKEN", raising=False)
+    monkeypatch.delenv("VERIANVIL_TOKEN", raising=False)
     code, _, err = run("--version-id", vid, "--policy-file", p, token=None)
-    assert code == 5 and "EVALFORGE_TOKEN" in err
+    assert code == 5 and "VERIANVIL_TOKEN" in err
     code, _, err = run("--version-id", vid, "--policy-file", p, token="wrong")
     assert code == 5 and "401" in err
     from app.core.config import get_settings
@@ -114,12 +115,12 @@ def test_auth_failures_exit_5(gate, tmp_path, monkeypatch):
 def test_unavailable_exits_4_for_real_connection_failure(tmp_path):
     p = tmp_path / "p.json"
     p.write_text('{"static": {"max_critical_findings": 0}}')
-    r = subprocess.run([sys.executable, str(ROOT / "cli" / "evalforge_cli.py"), "check", "--api", "http://127.0.0.1:9", "--token", "t", "--version-id", "x", "--policy-file", str(p), "--timeout", "3"],
+    r = subprocess.run([sys.executable, str(ROOT / "cli" / "verianvil_cli.py"), "check", "--api", "http://127.0.0.1:9", "--token", "t", "--version-id", "x", "--policy-file", str(p), "--timeout", "3"],
                        capture_output=True, text=True, timeout=60)
-    assert r.returncode == 4 and "cannot reach the EvalForge API" in r.stderr
-    r = subprocess.run([sys.executable, str(ROOT / "cli" / "evalforge_cli.py"), "check"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 4 and "cannot reach the VeriAnvil API" in r.stderr
+    r = subprocess.run([sys.executable, str(ROOT / "cli" / "verianvil_cli.py"), "check"], capture_output=True, text=True, timeout=60)
     assert r.returncode == 3
-    h = subprocess.run([sys.executable, str(ROOT / "cli" / "evalforge_cli.py"), "check", "--help"], capture_output=True, text=True, timeout=60)
+    h = subprocess.run([sys.executable, str(ROOT / "cli" / "verianvil_cli.py"), "check", "--help"], capture_output=True, text=True, timeout=60)
     assert h.returncode == 0 and "Exit codes" in h.stdout and "INCONCLUSIVE" in h.stdout
 
 
@@ -132,10 +133,10 @@ def test_server_error_exits_4(monkeypatch, tmp_path):
 
 
 def test_github_actions_example_is_valid_and_matches_the_cli():
-    wf = yaml.safe_load((ROOT / "docs" / "examples" / "evalforge-quality-gate.yml").read_text())
+    wf = yaml.safe_load((ROOT / "docs" / "examples" / "verianvil-quality-gate.yml").read_text())
     steps = wf["jobs"]["gate"]["steps"]
-    run = next(s["run"] for s in steps if "evalforge_cli.py" in s.get("run", ""))
-    assert "EVALFORGE_TOKEN" in wf["jobs"]["gate"]["env"] and "secrets." in wf["jobs"]["gate"]["env"]["EVALFORGE_TOKEN"]
+    run = next(s["run"] for s in steps if "verianvil_cli.py" in s.get("run", ""))
+    assert "VERIANVIL_TOKEN" in wf["jobs"]["gate"]["env"] and "secrets." in wf["jobs"]["gate"]["env"]["VERIANVIL_TOKEN"]
     tokens = run.replace("\\\n", " ").split()
     flags = [t for t in tokens if t.startswith("--")]
     parser = cli._parser()
@@ -144,4 +145,13 @@ def test_github_actions_example_is_valid_and_matches_the_cli():
     assert flags and set(flags) <= known
     ns = sub.parse_args([t for t in tokens[tokens.index("check") + 1:]])
     assert ns.github and ns.policy == "standard" and ns.output == "gate-result.json"
-    assert not (ROOT / ".github" / "workflows" / "evalforge-quality-gate.yml").exists()  # shipped as an example only, not installed
+    assert not (ROOT / ".github" / "workflows" / "verianvil-quality-gate.yml").exists()  # shipped as an example only, not installed
+
+
+def test_legacy_script_name_and_environment_variables_still_work():
+    """CI scripts written before the rename call evalforge_cli.py with EVALFORGE_* variables."""
+    legacy = Path(__file__).resolve().parents[2] / "cli" / "evalforge_cli.py"
+    env = {"EVALFORGE_API": "http://127.0.0.1:9", "EVALFORGE_TOKEN": "x", "SYSTEMROOT": os.environ.get("SYSTEMROOT", "")}
+    r = subprocess.run([sys.executable, str(legacy), "check", "--benchmark", "b", "--version", "1", "--policy", "p"],
+                       capture_output=True, text=True, env=env, timeout=60)
+    assert r.returncode == 4 and "cannot reach the VeriAnvil API" in r.stderr

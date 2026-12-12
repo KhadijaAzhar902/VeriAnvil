@@ -1,6 +1,6 @@
 # Sandboxed execution & oracle validation (Phase 3)
 
-EvalForge can run the **reference solution** ("oracle") of a benchmark task against its tests, and run **known-incorrect
+VeriAnvil can run the **reference solution** ("oracle") of a benchmark task against its tests, and run **known-incorrect
 solutions** ("negative controls") against the same tests, inside locked-down Docker containers. The result is a runtime verdict
 **PASS / FAIL / INCONCLUSIVE** with evidence, stored *beside* (never merged into) the static QC verdict GO / REVIEW / NO-GO.
 

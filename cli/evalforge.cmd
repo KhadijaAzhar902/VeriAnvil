@@ -1,2 +1,2 @@
 @echo off
-python "%~dp0evalforge_cli.py" %*
+python "%~dp0verianvil_cli.py" %*

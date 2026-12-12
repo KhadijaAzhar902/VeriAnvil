@@ -6,7 +6,7 @@ Date: 2026-12-12. Companion documents: [BENCHMARK_COMPATIBILITY.md](BENCHMARK_CO
 
 ## Short answer
 
-* **Real benchmarks: EvalForge can audit none of the surveyed agent benchmarks today.**
+* **Real benchmarks: VeriAnvil can audit none of the surveyed agent benchmarks today.**
 * **Method: judging verifiers by the file states they accept works on small synthetic shell tasks,** without parsing the
   solution's language. It is not a new idea (see below).
 * **Recommendation: C**, narrow to Harbor-format terminal tasks before publication, behind a gate with a stop condition.
@@ -90,7 +90,7 @@ truth. It is not a finding that a market exists.
 4. Adjudicate every confirmed finding, and compare with the Terminal-Bench 2.1 repairs, which we did not write.
 
 **Continue** only if at least 5 confirmed findings hold up *and* oracle + nop misses them. **Otherwise take D** and keep
-EvalForge as an open portfolio or internal tool. The threshold is a judgement, set before seeing any real result.
+VeriAnvil as an open portfolio or internal tool. The threshold is a judgement, set before seeing any real result.
 
 **Estimated effort:** 5-8 engineer-weeks (VM isolation and task images 3-5, offline verifier dependencies 1-2, running
 and adjudicating 1-2). These are estimates.

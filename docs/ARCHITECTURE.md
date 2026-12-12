@@ -5,7 +5,7 @@ A modular monolith: one FastAPI service, one Celery worker image (same codebase)
 
 ```
 Browser -? Next.js :3000 -? FastAPI :8000 -? PostgreSQL
-                               ¦  +-? /metrics ?- Prometheus
+                               Â¦  +-? /metrics ?- Prometheus
                                +-? Redis ?- Celery worker -? (Phase 3) sandbox runner
 ```
 
@@ -71,4 +71,4 @@ Phase 1 ships none of this execution path: `POST /api/v1/runs` only records a `q
 
 - `app/intel/`: `versions.py` (fingerprint diff), `regression.py` (pure comparison over normalised datasets), `gates.py` (policies and decisions), `analytics.py`, `reports.py` (CSV/HTML); API in `app/api/intel.py`; migration 0005.
 - Datasets are built either from a run or from an immutable `eval_baselines.snapshot`; comparison code never touches the database.
-- `cli/evalforge_cli.py` is a stdlib-only client of `POST /quality/check`.
+- `cli/verianvil_cli.py` is a stdlib-only client of `POST /quality/check`.

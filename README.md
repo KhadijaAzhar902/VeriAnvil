@@ -1,6 +1,13 @@
-# EvalForge
+# VeriAnvil
 
-Distributed AI benchmarking and quality-control platform. **Status: Phase 5 - regression intelligence, analytics and quality gates.**
+**Test the tests. Trust the results.**
+
+AI benchmark integrity infrastructure: continuous, independent quality assurance for AI benchmarks, datasets and verifiers.
+It works alongside evaluation tools such as Harbor and does not replace them.
+
+**Status: prototype.** Not production ready; see the limits below.
+
+The platform underneath is at Phase 5 (regression intelligence, analytics and quality gates).
 Static QC (Phase 2) never executes uploaded code. Phase 3 adds Docker-sandboxed oracle / negative-control validation for allow-listed synthetic fixtures only (see docs/EXECUTION.md); Phase 4 evaluates models against those benchmarks (see docs/EVALUATION.md); everything is demonstrable with the deterministic mock provider.
 
 ## What works today
@@ -11,7 +18,7 @@ Static QC (Phase 2) never executes uploaded code. Phase 3 adds Docker-sandboxed 
 - Prototype verifier audit for Harbor-layout Python tasks: is the verifier too lenient, too strict or flaky? ([docs/AUDIT.md](docs/AUDIT.md), [first experiment](docs/product/EXPERIMENT_1.md)). It cannot yet audit any surveyed public agent benchmark ([second experiment](docs/product/EXPERIMENT_2.md)).
 
 ## Stack
-FastAPI · SQLAlchemy 2 + Alembic · PostgreSQL 16 · Celery + Redis 7 · Next.js 15 (TypeScript, Tailwind 4) · Prometheus · Docker Compose · pytest · GitHub Actions.
+FastAPI Â· SQLAlchemy 2 + Alembic Â· PostgreSQL 16 Â· Celery + Redis 7 Â· Next.js 15 (TypeScript, Tailwind 4) Â· Prometheus Â· Docker Compose Â· pytest Â· GitHub Actions.
 
 ## Quick start
 ```powershell

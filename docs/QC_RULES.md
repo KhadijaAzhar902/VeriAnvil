@@ -170,7 +170,7 @@ A dependency line does not match the PEP 508 name/operator/version form.
 
 A rule raised an unexpected exception; its results are missing, so the analysis is incomplete.
 
-**Remediation:** Report the rule id and package to the EvalForge maintainers; the verdict is held at REVIEW.
+**Remediation:** Report the rule id and package to the VeriAnvil maintainers; the verdict is held at REVIEW.
 
 ### `EF-ENG-002` — File too large to analyse
 

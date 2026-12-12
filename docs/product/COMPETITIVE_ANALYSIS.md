@@ -1,10 +1,10 @@
-# Competitive analysis: EvalForge v0.5.0 versus the field
+# Competitive analysis: VeriAnvil v0.5.0 versus the field
 
 Companion to [MARKET_RESEARCH.md](MARKET_RESEARCH.md) (evidence IDs E1-E13 refer to it). Date: 2026-12-12.
 
 Legend for competitor columns: **Y** = confirmed on a primary page; **P** = partial / indirect; **?** = not found in what I read (does *not* mean absent); **N** = the source states it is out of scope.
 
-## 1. What EvalForge actually implements (from the code at commit `2cfc89c`)
+## 1. What VeriAnvil actually implements (from the code at commit `2cfc89c`)
 
 Verified by reading `docs/QC_RULES.md`, `docs/MANIFEST.md`, `docs/EXECUTION.md` and the source tree (about 6,900 lines of Python in `backend/app`; 251 test functions plus parametrised cases; the 447-test suite passed on 2026-12-12).
 
@@ -22,7 +22,7 @@ Verified by reading `docs/QC_RULES.md`, `docs/MANIFEST.md`, `docs/EXECUTION.md` 
 
 ## 2. Capability matrix
 
-| Capability | EvalForge | Harbor / Terminal-Bench | ABA (E7) | BenchGuard (E8) | VerifierBench/V4V (E9) | Braintrust / LangSmith / Langfuse (E-§4) |
+| Capability | VeriAnvil | Harbor / Terminal-Bench | ABA (E7) | BenchGuard (E8) | VerifierBench/V4V (E9) | Braintrust / LangSmith / Langfuse (E-§4) |
 |---|---|---|---|---|---|---|
 | Static lint of task files | Y (53 rules) | Y (`harbor lint`, OSS) | Y (LLM-driven) | Y (LLM + deterministic) | ? | N/? |
 | LLM-driven cross-artifact audit (instruction vs tests vs solution) | **No** | P (`harbor check`, rubric review in TB CI) | Y | Y | ? | ? |
@@ -51,7 +51,7 @@ Verified by reading `docs/QC_RULES.md`, `docs/MANIFEST.md`, `docs/EXECUTION.md` 
 
 ## 4. Commoditised or low-differentiation
 
-* Model run tracking, scoring, dashboards, regression CI, analytics, LLM-judge scoring: provided by Braintrust, LangSmith and Langfuse (§4 of MARKET_RESEARCH) and by Harbor (running agents at scale). EvalForge Phases 4-5 re-implement this at a prototype level; a 193-star open repo with an overlapping "baseline regression gates for CI" pitch already uses our name.
+* Model run tracking, scoring, dashboards, regression CI, analytics, LLM-judge scoring: provided by Braintrust, LangSmith and Langfuse (§4 of MARKET_RESEARCH) and by Harbor (running agents at scale). VeriAnvil Phases 4-5 re-implement this at a prototype level; a 193-star open repo with an overlapping "baseline regression gates for CI" pitch already uses our name.
 * Oracle/nop validation, static lint, LLM rubric review, cheat trials, trajectory analysis: free in the Harbor/Terminal-Bench ecosystem for Harbor-format tasks (E11-E13).
 * LLM-driven static audits with cited evidence: open research implementations (ABA, MIT; BenchGuard, Apache-2.0); their papers report roughly $0.60 per task or less (E7, E8), which we have not verified by running them.
 
@@ -95,7 +95,7 @@ Keep, because they are reusable for auditing: fingerprints, version diff, gates/
 
 ## 9. Compatibility with Harbor and other public formats
 
-| Harbor element | EvalForge equivalent | Mapping feasibility |
+| Harbor element | VeriAnvil equivalent | Mapping feasibility |
 |---|---|---|
 | `instruction.md` | `tasks[].instructions` | Direct. |
 | `task.toml` `[verifier].timeout_sec`, `[agent].timeout_sec`, `[environment]` resources, `network_mode` | `environment.timeout_s/memory_mb/cpus/network`, `verifier.timeout_s` | Partial; Harbor has more modes (`allowlist`, multi-step, separate verifier environment, GPUs, MCP servers). Unmapped fields must surface as "not analysed" rather than be dropped silently. |

@@ -1,10 +1,10 @@
-# Trusted EvalForge sandbox runtime: Python 3.12 + pytest. Built from this repository ONLY.
+# Trusted VeriAnvil sandbox runtime: Python 3.12 + pytest. Built from this repository ONLY.
 # Benchmark packages can never supply or influence this image (no Dockerfiles from packages are ever built).
 FROM python:3.12.7-slim
 
 LABEL evalforge.runtime="py312-pytest-1" \
       org.opencontainers.image.title="evalforge-runtime-py312" \
-      org.opencontainers.image.description="Network-less pytest sandbox runtime for EvalForge"
+      org.opencontainers.image.description="Network-less pytest sandbox runtime for VeriAnvil"
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 

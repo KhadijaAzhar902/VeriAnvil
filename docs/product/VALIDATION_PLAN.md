@@ -50,11 +50,11 @@ Date: 2026-12-12. Purpose: decide, with measurements, whether execution-backed v
 
 | System | Configuration | Notes |
 |---|---|---|
-| S0 | Static lint only (`harbor lint`; EvalForge static rules) | No API cost |
+| S0 | Static lint only (`harbor lint`; VeriAnvil static rules) | No API cost |
 | S1 | S0 + oracle/nop execution | Mirrors the Terminal-Bench validation step (E13) |
 | S2 | ABA static mode | Requires LLM budget approval; record model and version |
 | S3 | BenchGuard definition-level | Same |
-| S4 | Proposed: S1 + verifier mutation + alternative-solution validation + repeat-run reproducibility + attacks (deterministic stages first; LLM stages optional and labelled) | EvalForge |
+| S4 | Proposed: S1 + verifier mutation + alternative-solution validation + repeat-run reproducibility + attacks (deterministic stages first; LLM stages optional and labelled) | VeriAnvil |
 | Union baseline U | Union of S0-S3 findings | Used for incremental-value measurement |
 
 If S2/S3 cannot be run, report results against S0/S1 only and say so; do not extrapolate from the papers' own numbers, because their corpora and definitions differ.
@@ -66,7 +66,7 @@ If S2/S3 cannot be run, report results against S0/S1 only and say so; do not ext
 * **False-positive rate** on clean control tasks = clean tasks with at least one confirmed finding / clean tasks; also findings-per-clean-task.
 * **Incremental findings** = ground-truth defects found by S4 and missed by U, divided by total ground-truth defects; also count of S4 true findings not in U with an independent human confirmation.
 * **Reproducibility** = fraction of confirmed findings whose evidence pack, executed from scratch in a fresh environment three times, reproduces the same finding every time. Also oracle-digest stability across 10 repeats for clean tasks.
-* **Reviewer time savings** (H3): within-subject time study on a fixed task set. Each reviewer audits one half of the tasks unaided and the other half with the EvalForge report (counterbalanced), with timing logged by the tool and a self-reported log. Metric = median minutes per task and agreement with the adjudicated labels. This requires reviewers; the user alone gives a pilot only, and the result is labelled as such.
+* **Reviewer time savings** (H3): within-subject time study on a fixed task set. Each reviewer audits one half of the tasks unaided and the other half with the VeriAnvil report (counterbalanced), with timing logged by the tool and a self-reported log. Metric = median minutes per task and agreement with the adjudicated labels. This requires reviewers; the user alone gives a pilot only, and the result is labelled as such.
 * **Cost per audited task** (H5) = compute (CPU-seconds x rate assumption stated) + LLM tokens x published price (only for approved runs) + reviewer minutes x an explicitly stated hourly rate (a parameter, not a fact).
 
 ## 6. Proposed success criteria (set before running; all revisable only with a recorded reason)

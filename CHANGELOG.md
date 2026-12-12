@@ -3,6 +3,9 @@
 All notable changes. Versions follow the phase that introduced them; the running version is reported by `GET /health/ready`.
 
 ## Unreleased - verifier audit prototype
+- Renamed EvalForge to VeriAnvil. Legacy identifiers are listed in docs/LEGACY_NAMES.md.
+- New design system with light, dark and system themes, a collapsible sidebar and a new logo.
+- The Compose project name is pinned so existing volumes survive a directory rename.
 - `python -m app.audit.state`: experimental audit for shell tasks that judges a verifier by the file states it accepts. Synthetic fixtures only; see docs/product/EXPERIMENT_2.md.
 - Static survey of public benchmarks (experiments/diff2/survey.py) and a correction to one Experiment 1 label.
 - The sandbox accepts extra tmpfs mounts from a fixed list.

@@ -7,7 +7,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=(".env", "../.env"), extra="ignore")
 
-    app_name: str = "EvalForge"
+    app_name: str = "VeriAnvil"
     app_version: str = "0.5.0"
     environment: str = "development"
     database_url: str = "postgresql+psycopg://evalforge:evalforge@127.0.0.1:5432/evalforge"

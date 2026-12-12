@@ -1,21 +1,21 @@
-# Example only - NOT installed. Copy to .github/workflows/ in a repository that can reach an EvalForge API.
-# EvalForge is local-only by default: run this on a self-hosted runner on the same network, or against a staging instance.
-name: EvalForge quality gate
+# Example only - NOT installed. Copy to .github/workflows/ in a repository that can reach an VeriAnvil API.
+# VeriAnvil is local-only by default: run this on a self-hosted runner on the same network, or against a staging instance.
+name: VeriAnvil quality gate
 on:
   pull_request:
     paths: ["benchmarks/**"]
   workflow_dispatch:
 jobs:
   gate:
-    runs-on: self-hosted            # must be able to reach EVALFORGE_API
+    runs-on: self-hosted            # must be able to reach VERIANVIL_API
     env:
-      EVALFORGE_API: ${{ vars.EVALFORGE_API }}          # e.g. http://evalforge.internal:8000
-      EVALFORGE_TOKEN: ${{ secrets.EVALFORGE_TOKEN }}   # the server's OPERATOR_TOKEN; never echo it
+      VERIANVIL_API: ${{ vars.VERIANVIL_API }}          # e.g. http://evalforge.internal:8000
+      VERIANVIL_TOKEN: ${{ secrets.VERIANVIL_TOKEN }}   # the server's OPERATOR_TOKEN; never echo it
     steps:
       - uses: actions/checkout@v4
       - name: Quality gate
         run: |
-          python3 cli/evalforge_cli.py check \
+          python3 cli/verianvil_cli.py check \
             --benchmark synthetic-eval-suite --version 1.0.0 \
             --policy standard --github --output gate-result.json
       - name: Upload decision

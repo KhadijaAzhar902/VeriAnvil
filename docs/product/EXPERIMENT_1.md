@@ -14,7 +14,7 @@ could run **none** of the 89 Terminal-Bench 2 tasks.
 * **Labels are provisional:** one author, no second reviewer. The same author wrote the corpus and the detector, so the
   planted defects and the detection methods are not independent. Treat the numbers as a check that the mechanisms work,
   not as accuracy on real data.
-* **Baselines:** Harbor 0.28.0 `lint`, `run -a oracle`, `run -a nop` (real runs, one trial each). EvalForge's existing static
+* **Baselines:** Harbor 0.28.0 `lint`, `run -a oracle`, `run -a nop` (real runs, one trial each). VeriAnvil's existing static
   rules, on the imported tasks.
 * **Not run:** `harbor check`, BenchGuard and ABA all need a paid model. They may well find several of the defects below.
 * **Host:** Windows 11, Docker VM with 8 CPUs and 7.7 GB, 4 jobs in parallel, no network in sandboxes, no paid API calls.
@@ -27,7 +27,7 @@ Scored per (task, defect class); 15 labelled defects.
 |---|---|---|---|---|---|
 | Harbor lint | 1 | 0 | 14 | 1.00 | 0.07 |
 | Harbor lint + oracle + nop | 3 | 2 | 12 | 0.60 | 0.20 |
-| EvalForge existing static rules | 6 | 8 | 9 | 0.43 | 0.40 |
+| VeriAnvil existing static rules | 6 | 8 | 9 | 0.43 | 0.40 |
 | Audit, confirmed findings | 9 | 1 | 6 | 0.90 | 0.60 |
 | Audit, confirmed + heuristic | 10 | 1 | 5 | 0.91 | 0.67 |
 | Audit without probe inputs, confirmed + heuristic | 10 | 3 | 5 | 0.77 | 0.67 |

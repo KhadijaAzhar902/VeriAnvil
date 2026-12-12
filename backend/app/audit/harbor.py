@@ -116,7 +116,7 @@ def load_task(root: Path) -> AuditTask:
         t.unmapped += [f"task.toml [{k}]" for k in cfg if k not in ("schema_version", "version", "task", "metadata", "verifier", "environment", "agent")]
         t.unmapped += [f"task.toml environment.{k}" for k in env if k not in ("cpus", "memory_mb", "build_timeout_sec")]
     if (root / "environment").is_dir():
-        t.unmapped.append("environment/ (not built; tasks run in EvalForge's fixed offline pytest image)")
+        t.unmapped.append("environment/ (not built; tasks run in VeriAnvil's fixed offline pytest image)")
     if (root / "steps").is_dir():
         t.blockers.append("multi-step tasks are not supported")
     _solution(t)
@@ -137,7 +137,7 @@ def load_task(root: Path) -> AuditTask:
     if any("/tests/" in s or "/app/" in s for s in t.tests.values()):
         t.blockers.append("tests use absolute container paths (/app, /tests) that this runner does not reproduce")
 
-    side = _read(root / "audit.json")  # optional EvalForge sidecar
+    side = _read(root / "audit.json")  # optional VeriAnvil sidecar
     if side:
         data = json.loads(side)
         t.probes, t.requirements = data.get("probes", []), data.get("requirements", [])
@@ -145,7 +145,7 @@ def load_task(root: Path) -> AuditTask:
 
 
 def to_evalforge_package(tasks: list[AuditTask]) -> tuple[dict, dict[str, bytes]]:
-    """Map imported tasks onto the EvalForge manifest so the existing static QC rules can run unchanged."""
+    """Map imported tasks onto the VeriAnvil manifest so the existing static QC rules can run unchanged."""
     files: dict[str, bytes] = {}
     out = []
     for t in tasks:
