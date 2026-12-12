@@ -26,7 +26,7 @@ docker compose exec backend python -m app.seed   # loads samples/*.zip through t
 | Metrics | http://localhost:8000/metrics |
 | Prometheus | http://localhost:9090 |
 
-`samples/` holds original synthetic packages (one valid, several deliberately defective, and `samples/malicious/*` which the API must reject). Regenerate them with `python -m tests.fixtures.build_samples ../samples`.
+`samples/` holds original synthetic packages (one valid, several deliberately defective). The hostile archives the API must reject are not committed; `python -m tests.fixtures.build_samples ../samples` writes them to `samples/malicious/` along with the other samples.
 
 Postgres and Redis are published on host ports 5433 / 6380 (127.0.0.1 only). Use `127.0.0.1`, not `localhost`, in host-side URLs: on Windows `localhost` can resolve to IPv6 and hang.
 

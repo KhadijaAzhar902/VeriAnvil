@@ -14,3 +14,12 @@ out/
 /data/
 backend/data/
 backups/
+experiments/diff1/results/raw_runs.json
+
+# generated or local-only
+samples/malicious/
+*.pem
+*.key
+*.sql
+*.dump
+.claude/settings.local.json
