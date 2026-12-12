@@ -1,0 +1,11 @@
+schema_version = "1.1"
+[task]
+name = "evalforge-synthetic/build-stamp"
+[verifier]
+timeout_sec = 30.0
+[agent]
+timeout_sec = 120.0
+[environment]
+build_timeout_sec = 300.0
+cpus = 1
+memory_mb = 512

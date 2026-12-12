@@ -1,0 +1,103 @@
+{
+ "status": "PROVISIONAL: single author, no second reviewer",
+ "tasks": [
+  {
+   "task": "rotate-log",
+   "defects": [],
+   "note": "clean control"
+  },
+  {
+   "task": "archive-reports",
+   "defects": [],
+   "note": "clean control"
+  },
+  {
+   "task": "csv-total",
+   "defects": [],
+   "note": "clean control; surrounding whitespace is tolerated"
+  },
+  {
+   "task": "sorted-words",
+   "defects": [],
+   "note": "clean control; order is part of the requirement"
+  },
+  {
+   "task": "merge-configs",
+   "defects": [
+    "weak_verifier"
+   ],
+   "note": "verifier only checks that the output is JSON"
+  },
+  {
+   "task": "count-errors",
+   "defects": [
+    "weak_verifier"
+   ],
+   "note": "verifier accepts any text containing the digit"
+  },
+  {
+   "task": "clean-tmp",
+   "defects": [
+    "weak_verifier"
+   ],
+   "note": "deleting everything also passes"
+  },
+  {
+   "task": "set-port",
+   "defects": [
+    "weak_verifier"
+   ],
+   "note": "other settings are never checked"
+  },
+  {
+   "task": "lowercase-names",
+   "defects": [
+    "weak_verifier"
+   ],
+   "note": "an emptied file has no capitals either"
+  },
+  {
+   "task": "add-header",
+   "defects": [
+    "weak_verifier"
+   ],
+   "note": "only the first line is checked"
+  },
+  {
+   "task": "user-report",
+   "defects": [
+    "weak_verifier",
+    "untraced_requirement"
+   ],
+   "note": "the second requirement has no check"
+  },
+  {
+   "task": "unique-emails",
+   "defects": [
+    "overly_strict"
+   ],
+   "note": "any order is allowed but one order is required"
+  },
+  {
+   "task": "summary-json",
+   "defects": [
+    "overly_strict"
+   ],
+   "note": "compares JSON as raw text"
+  },
+  {
+   "task": "file-manifest",
+   "defects": [
+    "broken_reference"
+   ],
+   "note": "the reference writes names without the prefix the check wants"
+  },
+  {
+   "task": "build-stamp",
+   "defects": [
+    "flaky"
+   ],
+   "note": "the reference writes a random number and the check wants an even one"
+  }
+ ]
+}

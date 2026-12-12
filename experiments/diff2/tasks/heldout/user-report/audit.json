@@ -1,0 +1,18 @@
+{
+ "requirements": [
+  {
+   "id": "R1",
+   "text": "admin names",
+   "paths": [
+    "admins.txt"
+   ]
+  },
+  {
+   "id": "R2",
+   "text": "user count",
+   "paths": [
+    "count.txt"
+   ]
+  }
+ ]
+}
