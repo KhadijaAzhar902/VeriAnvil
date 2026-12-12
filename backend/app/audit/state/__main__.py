@@ -11,13 +11,15 @@ from app.audit.__main__ import block_reason, task_dirs
 from app.audit.state import audit, load
 from app.execution.sandbox import DockerSandboxRunner
 
+ALLOWLIST = Path(__file__).with_name("trusted_tasks.json")
+
 
 def run_batch(root: Path, runner) -> dict:
     results, started = [], time.monotonic()
     for d in task_dirs(root):
         try:
             t = load(d)
-            reason = block_reason(d)
+            reason = block_reason(d, ALLOWLIST)
             if t.blockers or reason:
                 results.append({"task": t.name, "status": "not_executed", "blockers": t.blockers + ([reason] if reason else []),
                                 "findings": [], "jobs": 0, "inconclusive": []})

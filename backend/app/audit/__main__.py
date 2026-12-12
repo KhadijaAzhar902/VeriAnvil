@@ -26,11 +26,11 @@ def task_dirs(root: Path) -> list[Path]:
     return sorted(p for p in root.iterdir() if p.is_dir() and (p / "task.toml").is_file())
 
 
-def block_reason(root: Path) -> str | None:
+def block_reason(root: Path, allowlist: Path = ALLOWLIST) -> str | None:
     """Execution is allowed only for task trees whose hash is committed to the allowlist."""
     if not get_settings().exec_enabled:
         return "execution is disabled (EXEC_ENABLED=false)"
-    if tree_sha256(root) not in {e["sha256"] for e in json.loads(ALLOWLIST.read_text("utf-8"))["tasks"]}:
+    if tree_sha256(root) not in {e["sha256"] for e in json.loads(allowlist.read_text("utf-8"))["tasks"]}:
         return "task is not on the trusted allowlist; third-party code is not executed"
     return None
 
