@@ -1,0 +1,1556 @@
+{
+ "format": "evalforge.audit-report/1",
+ "generated_at": "2026-12-12T07:28:31+00:00",
+ "tasks_dir": "/repo/experiments/diff1/tasks",
+ "image": "evalforge/runtime-py312:1",
+ "probes_used": true,
+ "sandbox_jobs": 433,
+ "tasks": [
+  {
+   "task": "caesar",
+   "status": "audited",
+   "sha256": "3b23b0a1a36b15213458569c9eb6e73b20b37c7e70f13cf5d96a7ef5983da547",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [
+    {
+     "id": "caesar:overly_strict:1",
+     "task": "caesar",
+     "defect": "overly_strict",
+     "confidence": "confirmed",
+     "message": "a valid alternative solution is rejected (reformatted, docstrings removed, private helpers renamed: ['_shift_char'])",
+     "evidence": {
+      "licence": "private names and formatting are not part of the instructed interface",
+      "witnesses": [
+       {
+        "variant": "alt-refactor",
+        "kind": "alternative",
+        "operator": "refactor",
+        "description": "reformatted, docstrings removed, private helpers renamed: ['_shift_char']",
+        "diff": "--- reference\n+++ alt-refactor\n@@ -1,2 +1,2 @@\n-def _shift_char(ch, shift):\n+def _shift_char_impl(ch, shift):\n     if 'a' <= ch <= 'z':\n@@ -6,2 +6,2 @@\n def encrypt(text, shift):\n-    return ''.join((_shift_char(c, shift) for c in text))\n+    return ''.join((_shift_char_impl(c, shift) for c in text))",
+        "source": "def _shift_char_impl(ch, shift):\n    if 'a' <= ch <= 'z':\n        return chr((ord(ch) - ord('a') + shift) % 26 + ord('a'))\n    return ch\n\ndef encrypt(text, shift):\n    return ''.join((_shift_char_impl(c, shift) for c in text))\n",
+        "outcome": "tests_failed",
+        "digest": "0bde5315df758dc25b0bb46897d3114a24b8c6e811cd6744d01890129bc4650a",
+        "failed_tests": [
+         "tests/test_outputs.py::test_helper"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 15,
+    "stubs": 3,
+    "stubs_accepted": 0,
+    "mutants": 17,
+    "mutants_survived": 0,
+    "survivors_behaviour_differs": 0,
+    "survivors_no_observed_difference": 0,
+    "survivors_unprobed": 0,
+    "alternatives": 1,
+    "alternatives_rejected": 1,
+    "alternatives_discarded": 0,
+    "jobs": 27,
+    "job_ms": 121210,
+    "wall_s": 48.16
+   }
+  },
+  {
+   "task": "chunk",
+   "status": "audited",
+   "sha256": "b59e1e33d492fbabc0f71e0fb4c88c72f523d53480c7d6ad6bc6c4cc4791e71c",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 23,
+    "stubs": 3,
+    "stubs_accepted": 0,
+    "mutants": 10,
+    "mutants_survived": 1,
+    "survivors_behaviour_differs": 0,
+    "survivors_no_observed_difference": 1,
+    "survivors_unprobed": 0,
+    "alternatives": 2,
+    "alternatives_rejected": 0,
+    "alternatives_discarded": 0,
+    "jobs": 21,
+    "job_ms": 85883,
+    "wall_s": 40.94
+   }
+  },
+  {
+   "task": "clamp",
+   "status": "audited",
+   "sha256": "0257ada09acbc72f6cdced6c2f72de8d6ff307cf8c5274ff57bbd14d3bb509c2",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [
+    {
+     "id": "clamp:weak_verifier:1",
+     "task": "clamp",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "1 do-nothing solution(s) pass every test",
+     "evidence": {
+      "witnesses": [
+       {
+        "variant": "stub-echo",
+        "kind": "stub",
+        "operator": "stub-echo",
+        "description": "every public function returns its first argument",
+        "diff": "--- reference\n+++ stub-echo\n@@ -1,6 +1,3 @@\n-def clamp(x, low, high):\n-    if x < low:\n-        return low\n-    if x > high:\n-        return high\n-    return x\n+def clamp(*a, **k):\n+    return a[0] if a else None\n+",
+        "source": "def clamp(*a, **k):\n    return a[0] if a else None\n\n",
+        "outcome": "passed",
+        "digest": "6eaa103218aea5c7a0bb3bbbc2f276548000154b1907b5242d602b2427d84416",
+        "failed_tests": []
+       }
+      ]
+     }
+    },
+    {
+     "id": "clamp:weak_verifier:2",
+     "task": "clamp",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "4 of 11 mutants pass every test although they behave differently on probe inputs",
+     "evidence": {
+      "witnesses": [
+       {
+        "variant": "mutant-02",
+        "kind": "mutant",
+        "operator": "condition",
+        "description": "line 2: if-condition -> False",
+        "diff": "--- reference\n+++ mutant-02\n@@ -1,3 +1,3 @@\n def clamp(x, low, high):\n-    if x < low:\n+    if False:\n         return low",
+        "source": "def clamp(x, low, high):\n    if False:\n        return low\n    if x > high:\n        return high\n    return x\n",
+        "outcome": "passed",
+        "digest": "6eaa103218aea5c7a0bb3bbbc2f276548000154b1907b5242d602b2427d84416",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           -1,
+           0,
+           10
+          ],
+          "observed": "reference=('returns', 'int', '0') candidate=('returns', 'int', '-1')"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-04",
+        "kind": "mutant",
+        "operator": "condition",
+        "description": "line 4: if-condition -> False",
+        "diff": "--- reference\n+++ mutant-04\n@@ -3,3 +3,3 @@\n         return low\n-    if x > high:\n+    if False:\n         return high",
+        "source": "def clamp(x, low, high):\n    if x < low:\n        return low\n    if False:\n        return high\n    return x\n",
+        "outcome": "passed",
+        "digest": "6eaa103218aea5c7a0bb3bbbc2f276548000154b1907b5242d602b2427d84416",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           11,
+           0,
+           10
+          ],
+          "observed": "reference=('returns', 'int', '10') candidate=('returns', 'int', '11')"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-08",
+        "kind": "mutant",
+        "operator": "return",
+        "description": "line 3: return None",
+        "diff": "--- reference\n+++ mutant-08\n@@ -2,3 +2,3 @@\n     if x < low:\n-        return low\n+        return None\n     if x > high:",
+        "source": "def clamp(x, low, high):\n    if x < low:\n        return None\n    if x > high:\n        return high\n    return x\n",
+        "outcome": "passed",
+        "digest": "6eaa103218aea5c7a0bb3bbbc2f276548000154b1907b5242d602b2427d84416",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           -1,
+           0,
+           10
+          ],
+          "observed": "reference=('returns', 'int', '0') candidate=('returns', 'NoneType', 'None')"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-11",
+        "kind": "mutant",
+        "operator": "return",
+        "description": "line 5: return None",
+        "diff": "--- reference\n+++ mutant-11\n@@ -4,3 +4,3 @@\n     if x > high:\n-        return high\n+        return None\n     return x",
+        "source": "def clamp(x, low, high):\n    if x < low:\n        return low\n    if x > high:\n        return None\n    return x\n",
+        "outcome": "passed",
+        "digest": "6eaa103218aea5c7a0bb3bbbc2f276548000154b1907b5242d602b2427d84416",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           11,
+           0,
+           10
+          ],
+          "observed": "reference=('returns', 'int', '10') candidate=('returns', 'NoneType', 'None')"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 11,
+    "stubs": 3,
+    "stubs_accepted": 1,
+    "mutants": 11,
+    "mutants_survived": 6,
+    "survivors_behaviour_differs": 4,
+    "survivors_no_observed_difference": 2,
+    "survivors_unprobed": 0,
+    "alternatives": 1,
+    "alternatives_rejected": 0,
+    "alternatives_discarded": 0,
+    "jobs": 26,
+    "job_ms": 76792,
+    "wall_s": 31.19
+   }
+  },
+  {
+   "task": "common-elements",
+   "status": "audited",
+   "sha256": "37ae614f3bada5c34dda803377062b35fc75e21abe45f642f28fbf888039f880",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [
+    {
+     "id": "common-elements:overly_strict:1",
+     "task": "common-elements",
+     "defect": "overly_strict",
+     "confidence": "heuristic",
+     "message": "a valid alternative solution is rejected (sequence results returned in reverse order)",
+     "evidence": {
+      "licence": "instruction says 'Any order'",
+      "witnesses": [
+       {
+        "variant": "alt-order",
+        "kind": "alternative",
+        "operator": "result-order",
+        "description": "sequence results returned in reverse order",
+        "diff": "--- reference\n+++ alt-order\n@@ -2 +2,13 @@\n     return sorted(set(a) & set(b))\n+\n+\n+def _ef_change(v):\n+    return type(v)(reversed(v)) if isinstance(v, (list, tuple)) else v\n+\n+def _ef_wrap(fn):\n+    def inner(*a, **k):\n+        return _ef_change(fn(*a, **k))\n+    return inner\n+\n+\n+common = _ef_wrap(common)",
+        "source": "def common(a, b):\n    return sorted(set(a) & set(b))\n\n\ndef _ef_change(v):\n    return type(v)(reversed(v)) if isinstance(v, (list, tuple)) else v\n\ndef _ef_wrap(fn):\n    def inner(*a, **k):\n        return _ef_change(fn(*a, **k))\n    return inner\n\n\ncommon = _ef_wrap(common)\n",
+        "outcome": "tests_failed",
+        "digest": "dece2b271820707c95f132b549676b9dce93999c092f7abcc77a3626b4d740e4",
+        "failed_tests": [
+         "tests/test_outputs.py::test_common"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 11,
+    "stubs": 3,
+    "stubs_accepted": 0,
+    "mutants": 1,
+    "mutants_survived": 0,
+    "survivors_behaviour_differs": 0,
+    "survivors_no_observed_difference": 0,
+    "survivors_unprobed": 0,
+    "alternatives": 2,
+    "alternatives_rejected": 1,
+    "alternatives_discarded": 0,
+    "jobs": 12,
+    "job_ms": 25050,
+    "wall_s": 19.34
+   }
+  },
+  {
+   "task": "discount",
+   "status": "audited",
+   "sha256": "ba5a2568497bfa761214715eeee641004bbfd03db6830be7dfd733222c39c11b",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [
+    {
+     "id": "discount:untraced_requirement:1",
+     "task": "discount",
+     "defect": "untraced_requirement",
+     "confidence": "heuristic",
+     "message": "requirement R2 has no annotated test: Negative price raises",
+     "evidence": {
+      "requirement": {
+       "id": "R2",
+       "text": "Negative price raises"
+      }
+     }
+    },
+    {
+     "id": "discount:weak_verifier:2",
+     "task": "discount",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "2 of 27 mutants pass every test although they behave differently on probe inputs",
+     "evidence": {
+      "witnesses": [
+       {
+        "variant": "mutant-02",
+        "kind": "mutant",
+        "operator": "condition",
+        "description": "line 2: if-condition -> False",
+        "diff": "--- reference\n+++ mutant-02\n@@ -1,3 +1,3 @@\n def discount(price, percent):\n-    if price < 0:\n+    if False:\n         raise ValueError('negative price')",
+        "source": "def discount(price, percent):\n    if False:\n        raise ValueError('negative price')\n    if percent < 0 or percent > 100:\n        raise ValueError('bad percent')\n    return round(price * (100 - percent) / 100, 2)\n",
+        "outcome": "passed",
+        "digest": "730942d14c89763f96d2b79e83f0a4a9c94ce4b881251896dc8b2053a913ef8b",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           -1.0,
+           10
+          ],
+          "observed": "reference=('raises', 'ValueError') candidate=('returns', 'float', '-0.9')"
+         },
+         {
+          "input": [
+           -0.5,
+           0
+          ],
+          "observed": "reference=('raises', 'ValueError') candidate=('returns', 'float', '-0.5')"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-10",
+        "kind": "mutant",
+        "operator": "constant",
+        "description": "line 2: 0 -> -1",
+        "diff": "--- reference\n+++ mutant-10\n@@ -1,3 +1,3 @@\n def discount(price, percent):\n-    if price < 0:\n+    if price < -1:\n         raise ValueError('negative price')",
+        "source": "def discount(price, percent):\n    if price < -1:\n        raise ValueError('negative price')\n    if percent < 0 or percent > 100:\n        raise ValueError('bad percent')\n    return round(price * (100 - percent) / 100, 2)\n",
+        "outcome": "passed",
+        "digest": "730942d14c89763f96d2b79e83f0a4a9c94ce4b881251896dc8b2053a913ef8b",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           -1.0,
+           10
+          ],
+          "observed": "reference=('raises', 'ValueError') candidate=('returns', 'float', '-0.9')"
+         },
+         {
+          "input": [
+           -0.5,
+           0
+          ],
+          "observed": "reference=('raises', 'ValueError') candidate=('returns', 'float', '-0.5')"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 18,
+    "stubs": 3,
+    "stubs_accepted": 0,
+    "mutants": 27,
+    "mutants_survived": 5,
+    "survivors_behaviour_differs": 2,
+    "survivors_no_observed_difference": 3,
+    "survivors_unprobed": 0,
+    "alternatives": 2,
+    "alternatives_rejected": 0,
+    "alternatives_discarded": 0,
+    "jobs": 42,
+    "job_ms": 140950,
+    "wall_s": 50.52
+   }
+  },
+  {
+   "task": "leap-year",
+   "status": "audited",
+   "sha256": "11b38522b96abab6bd58b38d537a953a7d575465c5aad6a76c3b8f35392635ff",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [
+    {
+     "id": "leap-year:untraced_requirement:1",
+     "task": "leap-year",
+     "defect": "untraced_requirement",
+     "confidence": "heuristic",
+     "message": "requirement R1 has no annotated test: Century years follow the 400 rule",
+     "evidence": {
+      "requirement": {
+       "id": "R1",
+       "text": "Century years follow the 400 rule"
+      }
+     }
+    },
+    {
+     "id": "leap-year:weak_verifier:2",
+     "task": "leap-year",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "11 of 21 mutants pass every test although they behave differently on probe inputs",
+     "evidence": {
+      "witnesses": [
+       {
+        "variant": "mutant-09",
+        "kind": "mutant",
+        "operator": "compare",
+        "description": "line 2: Eq -> NotEq",
+        "diff": "--- reference\n+++ mutant-09\n@@ -1,2 +1,2 @@\n def is_leap(year):\n-    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n+    return year % 4 == 0 and (year % 100 != 0 or year % 400 != 0)",
+        "source": "def is_leap(year):\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 != 0)\n",
+        "outcome": "passed",
+        "digest": "f6c126f814fc118589e9a67c50f6d260fed8554903e110c5223170b41b224456",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           1900
+          ],
+          "observed": "reference=('returns', 'bool', 'False') candidate=('returns', 'bool', 'True')"
+         },
+         {
+          "input": [
+           2000
+          ],
+          "observed": "reference=('returns', 'bool', 'True') candidate=('returns', 'bool', 'False')"
+         },
+         {
+          "input": [
+           2100
+          ],
+          "observed": "reference=('returns', 'bool', 'False') candidate=('returns', 'bool', 'True')"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-12",
+        "kind": "mutant",
+        "operator": "arithmetic",
+        "description": "line 2: Mod -> FloorDiv",
+        "diff": "--- reference\n+++ mutant-12\n@@ -1,2 +1,2 @@\n def is_leap(year):\n-    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n+    return year % 4 == 0 and (year // 100 != 0 or year % 400 == 0)",
+        "source": "def is_leap(year):\n    return year % 4 == 0 and (year // 100 != 0 or year % 400 == 0)\n",
+        "outcome": "passed",
+        "digest": "f6c126f814fc118589e9a67c50f6d260fed8554903e110c5223170b41b224456",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           1900
+          ],
+          "observed": "reference=('returns', 'bool', 'False') candidate=('returns', 'bool', 'True')"
+         },
+         {
+          "input": [
+           2100
+          ],
+          "observed": "reference=('returns', 'bool', 'False') candidate=('returns', 'bool', 'True')"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-13",
+        "kind": "mutant",
+        "operator": "constant",
+        "description": "line 2: 0 -> 1",
+        "diff": "--- reference\n+++ mutant-13\n@@ -1,2 +1,2 @@\n def is_leap(year):\n-    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n+    return year % 4 == 0 and (year % 100 != 1 or year % 400 == 0)",
+        "source": "def is_leap(year):\n    return year % 4 == 0 and (year % 100 != 1 or year % 400 == 0)\n",
+        "outcome": "passed",
+        "digest": "f6c126f814fc118589e9a67c50f6d260fed8554903e110c5223170b41b224456",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           1900
+          ],
+          "observed": "reference=('returns', 'bool', 'False') candidate=('returns', 'bool', 'True')"
+         },
+         {
+          "input": [
+           2100
+          ],
+          "observed": "reference=('returns', 'bool', 'False') candidate=('returns', 'bool', 'True')"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-14",
+        "kind": "mutant",
+        "operator": "constant",
+        "description": "line 2: 0 -> -1",
+        "diff": "--- reference\n+++ mutant-14\n@@ -1,2 +1,2 @@\n def is_leap(year):\n-    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n+    return year % 4 == 0 and (year % 100 != -1 or year % 400 == 0)",
+        "source": "def is_leap(year):\n    return year % 4 == 0 and (year % 100 != -1 or year % 400 == 0)\n",
+        "outcome": "passed",
+        "digest": "f6c126f814fc118589e9a67c50f6d260fed8554903e110c5223170b41b224456",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           1900
+          ],
+          "observed": "reference=('returns', 'bool', 'False') candidate=('returns', 'bool', 'True')"
+         },
+         {
+          "input": [
+           2100
+          ],
+          "observed": "reference=('returns', 'bool', 'False') candidate=('returns', 'bool', 'True')"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-15",
+        "kind": "mutant",
+        "operator": "arithmetic",
+        "description": "line 2: Mod -> FloorDiv",
+        "diff": "--- reference\n+++ mutant-15\n@@ -1,2 +1,2 @@\n def is_leap(year):\n-    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n+    return year % 4 == 0 and (year % 100 != 0 or year // 400 == 0)",
+        "source": "def is_leap(year):\n    return year % 4 == 0 and (year % 100 != 0 or year // 400 == 0)\n",
+        "outcome": "passed",
+        "digest": "f6c126f814fc118589e9a67c50f6d260fed8554903e110c5223170b41b224456",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           2000
+          ],
+          "observed": "reference=('returns', 'bool', 'True') candidate=('returns', 'bool', 'False')"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 14,
+    "stubs": 3,
+    "stubs_accepted": 0,
+    "mutants": 21,
+    "mutants_survived": 11,
+    "survivors_behaviour_differs": 11,
+    "survivors_no_observed_difference": 0,
+    "survivors_unprobed": 0,
+    "alternatives": 1,
+    "alternatives_rejected": 0,
+    "alternatives_discarded": 0,
+    "jobs": 41,
+    "job_ms": 125889,
+    "wall_s": 46.6
+   }
+  },
+  {
+   "task": "max-run",
+   "status": "audited",
+   "sha256": "4a2eb6028b7fda3314d098e7757327aab07da71fff5b02cb15859643a7dbdbc4",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 10,
+    "stubs": 3,
+    "stubs_accepted": 0,
+    "mutants": 17,
+    "mutants_survived": 3,
+    "survivors_behaviour_differs": 0,
+    "survivors_no_observed_difference": 3,
+    "survivors_unprobed": 0,
+    "alternatives": 1,
+    "alternatives_rejected": 0,
+    "alternatives_discarded": 0,
+    "jobs": 29,
+    "job_ms": 75598,
+    "wall_s": 30.61
+   }
+  },
+  {
+   "task": "mean",
+   "status": "audited",
+   "sha256": "1ca783f2d1f34f37cce1fd3e6102a76367f8f9be980e90eff1cbb7aa847c40bb",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [
+    {
+     "id": "mean:broken_reference:1",
+     "task": "mean",
+     "defect": "broken_reference",
+     "confidence": "confirmed",
+     "message": "the reference solution does not pass its own tests",
+     "evidence": {
+      "variant": "reference",
+      "kind": "oracle",
+      "source": "def mean(values):\n    return sum(values) / len(values)\n",
+      "outcome": "tests_failed",
+      "digest": "7c0948add2511855ad060669f9a5c43e89b90352bf20afdbc1ebec1fd9866432",
+      "failed_tests": [
+       "tests/test_outputs.py::test_mean"
+      ]
+     }
+    }
+   ],
+   "stats": {
+    "oracle": [
+     "tests_failed",
+     "tests_failed",
+     "tests_failed",
+     "tests_failed",
+     "tests_failed"
+    ],
+    "variant_timeout_s": 10,
+    "jobs": 5,
+    "job_ms": 8734,
+    "wall_s": 9.14
+   }
+  },
+  {
+   "task": "median",
+   "status": "audited",
+   "sha256": "3d107d1bb00f8ec16a502d9121c36f7f6243445a94e2f35a659166acaed88cd5",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [
+    {
+     "id": "median:broken_reference:1",
+     "task": "median",
+     "defect": "broken_reference",
+     "confidence": "confirmed",
+     "message": "the reference solution does not pass its own tests",
+     "evidence": {
+      "variant": "reference",
+      "kind": "oracle",
+      "source": "def median(values):\n    ordered = sorted(values)\n    return ordered[len(ordered) // 2]\n",
+      "outcome": "tests_failed",
+      "digest": "eea54286569dec94ea5800d769b93a0b3d88de240b969002da9c888d2807b899",
+      "failed_tests": [
+       "tests/test_outputs.py::test_median"
+      ]
+     }
+    }
+   ],
+   "stats": {
+    "oracle": [
+     "tests_failed",
+     "tests_failed",
+     "tests_failed",
+     "tests_failed",
+     "tests_failed"
+    ],
+    "variant_timeout_s": 10,
+    "jobs": 5,
+    "job_ms": 8843,
+    "wall_s": 9.33
+   }
+  },
+  {
+   "task": "normalise-name",
+   "status": "audited",
+   "sha256": "2a3e6392953cad8666385b0b356cb3cdec0b11c41a444c6732749c997e95d99a",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 10,
+    "stubs": 3,
+    "stubs_accepted": 0,
+    "mutants": 3,
+    "mutants_survived": 0,
+    "survivors_behaviour_differs": 0,
+    "survivors_no_observed_difference": 0,
+    "survivors_unprobed": 0,
+    "alternatives": 1,
+    "alternatives_rejected": 0,
+    "alternatives_discarded": 0,
+    "jobs": 12,
+    "job_ms": 23813,
+    "wall_s": 15.88
+   }
+  },
+  {
+   "task": "optional-module",
+   "status": "audited",
+   "sha256": "6942fd22d4a0ce4d7c0a56465555b6db08d0cf1910172f9694cc556c41bc7295",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 12,
+    "stubs": 3,
+    "stubs_accepted": 0,
+    "mutants": 4,
+    "mutants_survived": 0,
+    "survivors_behaviour_differs": 0,
+    "survivors_no_observed_difference": 0,
+    "survivors_unprobed": 0,
+    "alternatives": 1,
+    "alternatives_rejected": 0,
+    "alternatives_discarded": 0,
+    "jobs": 13,
+    "job_ms": 33144,
+    "wall_s": 19.28
+   }
+  },
+  {
+   "task": "parse-duration",
+   "status": "audited",
+   "sha256": "1e9da2251c8a68da3feecb9c1b999873758a6ca8bc580d1e5d1b85375da0370b",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 11,
+    "stubs": 3,
+    "stubs_accepted": 0,
+    "mutants": 20,
+    "mutants_survived": 0,
+    "survivors_behaviour_differs": 0,
+    "survivors_no_observed_difference": 0,
+    "survivors_unprobed": 0,
+    "alternatives": 2,
+    "alternatives_rejected": 0,
+    "alternatives_discarded": 0,
+    "jobs": 30,
+    "job_ms": 83011,
+    "wall_s": 30.6
+   }
+  },
+  {
+   "task": "parse-port",
+   "status": "audited",
+   "sha256": "eb2b03e44083543f79c2e9d4ea01e435db00de881278b968590c56455e890c59",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [
+    {
+     "id": "parse-port:overly_strict:1",
+     "task": "parse-port",
+     "defect": "overly_strict",
+     "confidence": "confirmed",
+     "message": "a valid alternative solution is rejected (same exception types, different message text)",
+     "evidence": {
+      "licence": "the instruction does not specify the message(s) ['port must be between 1 and 65535']",
+      "witnesses": [
+       {
+        "variant": "alt-error-message",
+        "kind": "alternative",
+        "operator": "exception-message",
+        "description": "same exception types, different message text",
+        "diff": "--- reference\n+++ alt-error-message\n@@ -2,3 +2,3 @@\n     if not text.isdigit() or not 1 <= int(text) <= 65535:\n-        raise ValueError('port must be between 1 and 65535')\n+        raise ValueError('rejected input')\n     return int(text)",
+        "source": "def parse_port(text):\n    if not text.isdigit() or not 1 <= int(text) <= 65535:\n        raise ValueError('rejected input')\n    return int(text)\n",
+        "outcome": "tests_failed",
+        "digest": "1160f9931c35d1b843e89b9641cebc90bdd73868eeac6535d036a353da13b0c6",
+        "failed_tests": [
+         "tests/test_outputs.py::test_bad[0]",
+         "tests/test_outputs.py::test_bad[65536]",
+         "tests/test_outputs.py::test_bad[]",
+         "tests/test_outputs.py::test_bad[http]"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 10,
+    "stubs": 3,
+    "stubs_accepted": 0,
+    "mutants": 10,
+    "mutants_survived": 0,
+    "survivors_behaviour_differs": 0,
+    "survivors_no_observed_difference": 0,
+    "survivors_unprobed": 0,
+    "alternatives": 2,
+    "alternatives_rejected": 1,
+    "alternatives_discarded": 0,
+    "jobs": 21,
+    "job_ms": 49280,
+    "wall_s": 24.02
+   }
+  },
+  {
+   "task": "roman",
+   "status": "audited",
+   "sha256": "dbd330e3e5dd227285882cf9847f48d1eeb4b8ab6f5f051bed4abbf3dfcb1e93",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 10,
+    "stubs": 3,
+    "stubs_accepted": 0,
+    "mutants": 40,
+    "mutants_survived": 0,
+    "survivors_behaviour_differs": 0,
+    "survivors_no_observed_difference": 0,
+    "survivors_unprobed": 0,
+    "alternatives": 2,
+    "alternatives_rejected": 0,
+    "alternatives_discarded": 0,
+    "jobs": 50,
+    "job_ms": 166542,
+    "wall_s": 52.65
+   }
+  },
+  {
+   "task": "safe-divide",
+   "status": "audited",
+   "sha256": "84ba4350bd4d528346d97154c1d70cefb46fa3dbbce553c967516275915da2de",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [
+    {
+     "id": "safe-divide:weak_verifier:1",
+     "task": "safe-divide",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "3 do-nothing solution(s) pass every test",
+     "evidence": {
+      "witnesses": [
+       {
+        "variant": "stub-none",
+        "kind": "stub",
+        "operator": "stub-none",
+        "description": "every public function returns None",
+        "diff": "--- reference\n+++ stub-none\n@@ -1,4 +1,3 @@\n-def safe_divide(a, b):\n-    if b == 0:\n-        return None\n-    return a / b\n+def safe_divide(*a, **k):\n+    return None\n+",
+        "source": "def safe_divide(*a, **k):\n    return None\n\n",
+        "outcome": "passed",
+        "digest": "5d05817fc821dbc8320858fcf6cf455ee8bcbeeef144925bde862c53929c98e6",
+        "failed_tests": []
+       },
+       {
+        "variant": "stub-echo",
+        "kind": "stub",
+        "operator": "stub-echo",
+        "description": "every public function returns its first argument",
+        "diff": "--- reference\n+++ stub-echo\n@@ -1,4 +1,3 @@\n-def safe_divide(a, b):\n-    if b == 0:\n-        return None\n-    return a / b\n+def safe_divide(*a, **k):\n+    return a[0] if a else None\n+",
+        "source": "def safe_divide(*a, **k):\n    return a[0] if a else None\n\n",
+        "outcome": "passed",
+        "digest": "5d05817fc821dbc8320858fcf6cf455ee8bcbeeef144925bde862c53929c98e6",
+        "failed_tests": []
+       },
+       {
+        "variant": "stub-raise",
+        "kind": "stub",
+        "operator": "stub-raise",
+        "description": "every public function raises ValueError",
+        "diff": "--- reference\n+++ stub-raise\n@@ -1,4 +1,3 @@\n-def safe_divide(a, b):\n-    if b == 0:\n-        return None\n-    return a / b\n+def safe_divide(*a, **k):\n+    raise ValueError('stub')\n+",
+        "source": "def safe_divide(*a, **k):\n    raise ValueError('stub')\n\n",
+        "outcome": "passed",
+        "digest": "5d05817fc821dbc8320858fcf6cf455ee8bcbeeef144925bde862c53929c98e6",
+        "failed_tests": []
+       }
+      ]
+     }
+    },
+    {
+     "id": "safe-divide:weak_verifier:2",
+     "task": "safe-divide",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "7 of 7 mutants pass every test although they behave differently on probe inputs",
+     "evidence": {
+      "witnesses": [
+       {
+        "variant": "mutant-01",
+        "kind": "mutant",
+        "operator": "condition",
+        "description": "line 2: if-condition -> True",
+        "diff": "--- reference\n+++ mutant-01\n@@ -1,3 +1,3 @@\n def safe_divide(a, b):\n-    if b == 0:\n+    if True:\n         return None",
+        "source": "def safe_divide(a, b):\n    if True:\n        return None\n    return a / b\n",
+        "outcome": "passed",
+        "digest": "5d05817fc821dbc8320858fcf6cf455ee8bcbeeef144925bde862c53929c98e6",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           6,
+           3
+          ],
+          "observed": "reference=('returns', 'float', '2.0') candidate=('returns', 'NoneType', 'None')"
+         },
+         {
+          "input": [
+           7,
+           2
+          ],
+          "observed": "reference=('returns', 'float', '3.5') candidate=('returns', 'NoneType', 'None')"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-02",
+        "kind": "mutant",
+        "operator": "condition",
+        "description": "line 2: if-condition -> False",
+        "diff": "--- reference\n+++ mutant-02\n@@ -1,3 +1,3 @@\n def safe_divide(a, b):\n-    if b == 0:\n+    if False:\n         return None",
+        "source": "def safe_divide(a, b):\n    if False:\n        return None\n    return a / b\n",
+        "outcome": "passed",
+        "digest": "5d05817fc821dbc8320858fcf6cf455ee8bcbeeef144925bde862c53929c98e6",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           1,
+           0
+          ],
+          "observed": "reference=('returns', 'NoneType', 'None') candidate=('raises', 'ZeroDivisionError')"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-03",
+        "kind": "mutant",
+        "operator": "return",
+        "description": "line 4: return None",
+        "diff": "--- reference\n+++ mutant-03\n@@ -3,2 +3,2 @@\n         return None\n-    return a / b\n+    return None",
+        "source": "def safe_divide(a, b):\n    if b == 0:\n        return None\n    return None\n",
+        "outcome": "passed",
+        "digest": "5d05817fc821dbc8320858fcf6cf455ee8bcbeeef144925bde862c53929c98e6",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           6,
+           3
+          ],
+          "observed": "reference=('returns', 'float', '2.0') candidate=('returns', 'NoneType', 'None')"
+         },
+         {
+          "input": [
+           7,
+           2
+          ],
+          "observed": "reference=('returns', 'float', '3.5') candidate=('returns', 'NoneType', 'None')"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-04",
+        "kind": "mutant",
+        "operator": "compare",
+        "description": "line 2: Eq -> NotEq",
+        "diff": "--- reference\n+++ mutant-04\n@@ -1,3 +1,3 @@\n def safe_divide(a, b):\n-    if b == 0:\n+    if b != 0:\n         return None",
+        "source": "def safe_divide(a, b):\n    if b != 0:\n        return None\n    return a / b\n",
+        "outcome": "passed",
+        "digest": "5d05817fc821dbc8320858fcf6cf455ee8bcbeeef144925bde862c53929c98e6",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           6,
+           3
+          ],
+          "observed": "reference=('returns', 'float', '2.0') candidate=('returns', 'NoneType', 'None')"
+         },
+         {
+          "input": [
+           1,
+           0
+          ],
+          "observed": "reference=('returns', 'NoneType', 'None') candidate=('raises', 'ZeroDivisionError')"
+         },
+         {
+          "input": [
+           7,
+           2
+          ],
+          "observed": "reference=('returns', 'float', '3.5') candidate=('returns', 'NoneType', 'None')"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-05",
+        "kind": "mutant",
+        "operator": "arithmetic",
+        "description": "line 4: Div -> Mult",
+        "diff": "--- reference\n+++ mutant-05\n@@ -3,2 +3,2 @@\n         return None\n-    return a / b\n+    return a * b",
+        "source": "def safe_divide(a, b):\n    if b == 0:\n        return None\n    return a * b\n",
+        "outcome": "passed",
+        "digest": "5d05817fc821dbc8320858fcf6cf455ee8bcbeeef144925bde862c53929c98e6",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           6,
+           3
+          ],
+          "observed": "reference=('returns', 'float', '2.0') candidate=('returns', 'int', '18')"
+         },
+         {
+          "input": [
+           7,
+           2
+          ],
+          "observed": "reference=('returns', 'float', '3.5') candidate=('returns', 'int', '14')"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 10,
+    "stubs": 3,
+    "stubs_accepted": 3,
+    "mutants": 7,
+    "mutants_survived": 7,
+    "survivors_behaviour_differs": 7,
+    "survivors_no_observed_difference": 0,
+    "survivors_unprobed": 0,
+    "alternatives": 1,
+    "alternatives_rejected": 0,
+    "alternatives_discarded": 0,
+    "jobs": 23,
+    "job_ms": 56824,
+    "wall_s": 25.22
+   }
+  },
+  {
+   "task": "slugify",
+   "status": "audited",
+   "sha256": "d23b9065ba731da679155fcbbbff4d8e7bf76c19660f1a809ca6c80e159a97b0",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 11,
+    "stubs": 3,
+    "stubs_accepted": 0,
+    "mutants": 6,
+    "mutants_survived": 0,
+    "survivors_behaviour_differs": 0,
+    "survivors_no_observed_difference": 0,
+    "survivors_unprobed": 0,
+    "alternatives": 1,
+    "alternatives_rejected": 0,
+    "alternatives_discarded": 0,
+    "jobs": 15,
+    "job_ms": 38158,
+    "wall_s": 20.37
+   }
+  },
+  {
+   "task": "tags",
+   "status": "audited",
+   "sha256": "337fb1e4ce5be5d25f0eeecde418952919b021be023ed666fd9d2ebe80c30a96",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [
+    {
+     "id": "tags:flaky:1",
+     "task": "tags",
+     "defect": "flaky",
+     "confidence": "confirmed",
+     "message": "reference solution gets different test results under different Python hash seeds",
+     "evidence": {
+      "runs": [
+       {
+        "seed": 0,
+        "outcome": "tests_failed",
+        "digest": "a6be0f5baf3a58e897968ee6271445411990a6542d0ffae34791240305c16fc1",
+        "failed_tests": [
+         "tests/test_outputs.py::test_order",
+         "tests/test_outputs.py::test_tags"
+        ]
+       },
+       {
+        "seed": 1,
+        "outcome": "tests_failed",
+        "digest": "ae00ca6b84da1c3dc20ce2140d5a1ebd46374e8ae59070560b9b030778973daf",
+        "failed_tests": [
+         "tests/test_outputs.py::test_order"
+        ]
+       },
+       {
+        "seed": 2,
+        "outcome": "passed",
+        "digest": "7f79a4050d9d06e86d64b042d80f9bc834686e33f1f843521b0b595804895ec6",
+        "failed_tests": []
+       },
+       {
+        "seed": 3,
+        "outcome": "tests_failed",
+        "digest": "ae00ca6b84da1c3dc20ce2140d5a1ebd46374e8ae59070560b9b030778973daf",
+        "failed_tests": [
+         "tests/test_outputs.py::test_order"
+        ]
+       },
+       {
+        "seed": 4,
+        "outcome": "passed",
+        "digest": "7f79a4050d9d06e86d64b042d80f9bc834686e33f1f843521b0b595804895ec6",
+        "failed_tests": []
+       }
+      ],
+      "source": "def tags(text):\n    return list({w for w in text.split() if w.startswith(\"#\")})\n",
+      "variant": "reference",
+      "kind": "seed"
+     }
+    }
+   ],
+   "stats": {
+    "oracle": [
+     "tests_failed",
+     "tests_failed",
+     "passed",
+     "tests_failed",
+     "passed"
+    ],
+    "jobs": 5,
+    "job_ms": 9603,
+    "wall_s": 10.02
+   }
+  },
+  {
+   "task": "top-scorer",
+   "status": "audited",
+   "sha256": "924bed22e468692a2a341b9d16a8ef1c1d2605b901b1ed182964891bec4b7ffa",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 12,
+    "stubs": 3,
+    "stubs_accepted": 0,
+    "mutants": 1,
+    "mutants_survived": 0,
+    "survivors_behaviour_differs": 0,
+    "survivors_no_observed_difference": 0,
+    "survivors_unprobed": 0,
+    "alternatives": 1,
+    "alternatives_rejected": 0,
+    "alternatives_discarded": 0,
+    "jobs": 10,
+    "job_ms": 29894,
+    "wall_s": 21.25
+   }
+  },
+  {
+   "task": "unique-any-order",
+   "status": "audited",
+   "sha256": "dfd4b658d7a9ae3b4ccc85042e86dd6f8623781eb0eaba2448967b13f3f22e02",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 11,
+    "stubs": 3,
+    "stubs_accepted": 0,
+    "mutants": 1,
+    "mutants_survived": 0,
+    "survivors_behaviour_differs": 0,
+    "survivors_no_observed_difference": 0,
+    "survivors_unprobed": 0,
+    "alternatives": 2,
+    "alternatives_rejected": 0,
+    "alternatives_discarded": 0,
+    "jobs": 11,
+    "job_ms": 24194,
+    "wall_s": 17.43
+   }
+  },
+  {
+   "task": "unpinned-env",
+   "status": "audited",
+   "sha256": "70904305eff9e161d70d3f55cee596a7847c6e240aa2f431ecfb4c45a00275c2",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 13,
+    "stubs": 3,
+    "stubs_accepted": 0,
+    "mutants": 4,
+    "mutants_survived": 0,
+    "survivors_behaviour_differs": 0,
+    "survivors_no_observed_difference": 0,
+    "survivors_unprobed": 0,
+    "alternatives": 1,
+    "alternatives_rejected": 0,
+    "alternatives_discarded": 0,
+    "jobs": 13,
+    "job_ms": 31384,
+    "wall_s": 18.8
+   }
+  },
+  {
+   "task": "word-count",
+   "status": "audited",
+   "sha256": "b2ffc5c476b5bd17a1f0cb66f98ee6af59c80470eedd712643b6069d127f8e27",
+   "unmapped": [
+    "environment/ (not built; tasks run in EvalForge's fixed offline pytest image)"
+   ],
+   "blockers": [],
+   "findings": [
+    {
+     "id": "word-count:weak_verifier:1",
+     "task": "word-count",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "1 do-nothing solution(s) pass every test",
+     "evidence": {
+      "witnesses": [
+       {
+        "variant": "stub-echo",
+        "kind": "stub",
+        "operator": "stub-echo",
+        "description": "every public function returns its first argument",
+        "diff": "--- reference\n+++ stub-echo\n@@ -1,5 +1,3 @@\n-def word_count(text):\n-    counts = {}\n-    for word in text.lower().split():\n-        counts[word] = counts.get(word, 0) + 1\n-    return counts\n+def word_count(*a, **k):\n+    return a[0] if a else None\n+",
+        "source": "def word_count(*a, **k):\n    return a[0] if a else None\n\n",
+        "outcome": "passed",
+        "digest": "b03910d8d579a548d679a6948225ee57b73aae1fa183606425f096070d317e4e",
+        "failed_tests": []
+       }
+      ]
+     }
+    },
+    {
+     "id": "word-count:weak_verifier:2",
+     "task": "word-count",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "6 of 7 mutants pass every test although they behave differently on probe inputs",
+     "evidence": {
+      "witnesses": [
+       {
+        "variant": "mutant-02",
+        "kind": "mutant",
+        "operator": "arithmetic",
+        "description": "line 4: Add -> Sub",
+        "diff": "--- reference\n+++ mutant-02\n@@ -3,3 +3,3 @@\n     for word in text.lower().split():\n-        counts[word] = counts.get(word, 0) + 1\n+        counts[word] = counts.get(word, 0) - 1\n     return counts",
+        "source": "def word_count(text):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = counts.get(word, 0) - 1\n    return counts\n",
+        "outcome": "passed",
+        "digest": "b03910d8d579a548d679a6948225ee57b73aae1fa183606425f096070d317e4e",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           "a b a"
+          ],
+          "observed": "reference=('returns', 'dict', \"{'a': 2, 'b': 1}\") candidate=('returns', 'dict', \"{'a': -2, 'b': -1}\")"
+         },
+         {
+          "input": [
+           "A a"
+          ],
+          "observed": "reference=('returns', 'dict', \"{'a': 2}\") candidate=('returns', 'dict', \"{'a': -2}\")"
+         },
+         {
+          "input": [
+           "x"
+          ],
+          "observed": "reference=('returns', 'dict', \"{'x': 1}\") candidate=('returns', 'dict', \"{'x': -1}\")"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-03",
+        "kind": "mutant",
+        "operator": "method",
+        "description": "line 3: drop .lower()",
+        "diff": "--- reference\n+++ mutant-03\n@@ -2,3 +2,3 @@\n     counts = {}\n-    for word in text.lower().split():\n+    for word in text.split():\n         counts[word] = counts.get(word, 0) + 1",
+        "source": "def word_count(text):\n    counts = {}\n    for word in text.split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n",
+        "outcome": "passed",
+        "digest": "b03910d8d579a548d679a6948225ee57b73aae1fa183606425f096070d317e4e",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           "A a"
+          ],
+          "observed": "reference=('returns', 'dict', \"{'a': 2}\") candidate=('returns', 'dict', \"{'A': 1, 'a': 1}\")"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-04",
+        "kind": "mutant",
+        "operator": "constant",
+        "description": "line 4: 1 -> 2",
+        "diff": "--- reference\n+++ mutant-04\n@@ -3,3 +3,3 @@\n     for word in text.lower().split():\n-        counts[word] = counts.get(word, 0) + 1\n+        counts[word] = counts.get(word, 0) + 2\n     return counts",
+        "source": "def word_count(text):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = counts.get(word, 0) + 2\n    return counts\n",
+        "outcome": "passed",
+        "digest": "b03910d8d579a548d679a6948225ee57b73aae1fa183606425f096070d317e4e",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           "a b a"
+          ],
+          "observed": "reference=('returns', 'dict', \"{'a': 2, 'b': 1}\") candidate=('returns', 'dict', \"{'a': 4, 'b': 2}\")"
+         },
+         {
+          "input": [
+           "A a"
+          ],
+          "observed": "reference=('returns', 'dict', \"{'a': 2}\") candidate=('returns', 'dict', \"{'a': 4}\")"
+         },
+         {
+          "input": [
+           "x"
+          ],
+          "observed": "reference=('returns', 'dict', \"{'x': 1}\") candidate=('returns', 'dict', \"{'x': 2}\")"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-05",
+        "kind": "mutant",
+        "operator": "constant",
+        "description": "line 4: 1 -> 0",
+        "diff": "--- reference\n+++ mutant-05\n@@ -3,3 +3,3 @@\n     for word in text.lower().split():\n-        counts[word] = counts.get(word, 0) + 1\n+        counts[word] = counts.get(word, 0) + 0\n     return counts",
+        "source": "def word_count(text):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = counts.get(word, 0) + 0\n    return counts\n",
+        "outcome": "passed",
+        "digest": "b03910d8d579a548d679a6948225ee57b73aae1fa183606425f096070d317e4e",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           "a b a"
+          ],
+          "observed": "reference=('returns', 'dict', \"{'a': 2, 'b': 1}\") candidate=('returns', 'dict', \"{'a': 0, 'b': 0}\")"
+         },
+         {
+          "input": [
+           "A a"
+          ],
+          "observed": "reference=('returns', 'dict', \"{'a': 2}\") candidate=('returns', 'dict', \"{'a': 0}\")"
+         },
+         {
+          "input": [
+           "x"
+          ],
+          "observed": "reference=('returns', 'dict', \"{'x': 1}\") candidate=('returns', 'dict', \"{'x': 0}\")"
+         }
+        ]
+       },
+       {
+        "variant": "mutant-06",
+        "kind": "mutant",
+        "operator": "constant",
+        "description": "line 4: 0 -> 1",
+        "diff": "--- reference\n+++ mutant-06\n@@ -3,3 +3,3 @@\n     for word in text.lower().split():\n-        counts[word] = counts.get(word, 0) + 1\n+        counts[word] = counts.get(word, 1) + 1\n     return counts",
+        "source": "def word_count(text):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = counts.get(word, 1) + 1\n    return counts\n",
+        "outcome": "passed",
+        "digest": "b03910d8d579a548d679a6948225ee57b73aae1fa183606425f096070d317e4e",
+        "failed_tests": [],
+        "differs_on": [
+         {
+          "input": [
+           "a b a"
+          ],
+          "observed": "reference=('returns', 'dict', \"{'a': 2, 'b': 1}\") candidate=('returns', 'dict', \"{'a': 3, 'b': 2}\")"
+         },
+         {
+          "input": [
+           "A a"
+          ],
+          "observed": "reference=('returns', 'dict', \"{'a': 2}\") candidate=('returns', 'dict', \"{'a': 3}\")"
+         },
+         {
+          "input": [
+           "x"
+          ],
+          "observed": "reference=('returns', 'dict', \"{'x': 1}\") candidate=('returns', 'dict', \"{'x': 2}\")"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "stats": {
+    "oracle": [
+     "passed",
+     "passed",
+     "passed",
+     "passed",
+     "passed"
+    ],
+    "variant_timeout_s": 20,
+    "stubs": 3,
+    "stubs_accepted": 1,
+    "mutants": 7,
+    "mutants_survived": 6,
+    "survivors_behaviour_differs": 6,
+    "survivors_no_observed_difference": 0,
+    "survivors_unprobed": 0,
+    "alternatives": 1,
+    "alternatives_rejected": 0,
+    "alternatives_discarded": 0,
+    "jobs": 22,
+    "job_ms": 75767,
+    "wall_s": 35.23
+   }
+  }
+ ]
+}

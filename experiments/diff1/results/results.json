@@ -1,0 +1,860 @@
+{
+ "generated_at": "2026-12-12T07:28:31+00:00",
+ "labels_status": "provisional",
+ "host": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10"
+ },
+ "tasks": 21,
+ "defect_labels": 15,
+ "scores": {
+  "evalforge_static_qc (existing Phase 2)": {
+   "tp": 6,
+   "fp": 8,
+   "fn": 9,
+   "precision": 0.429,
+   "recall": 0.4,
+   "clean_tasks_flagged": [
+    "roman"
+   ],
+   "false_positives": [
+    "common-elements:weak_verifier",
+    "mean:weak_verifier",
+    "median:weak_verifier",
+    "normalise-name:weak_verifier",
+    "roman:weak_verifier",
+    "tags:weak_verifier",
+    "top-scorer:weak_verifier",
+    "unpinned-env:weak_verifier"
+   ],
+   "missed": [
+    "caesar:overly_strict",
+    "common-elements:overly_strict",
+    "mean:overly_strict",
+    "median:broken_reference",
+    "normalise-name:underspecified",
+    "parse-port:overly_strict",
+    "tags:flaky",
+    "top-scorer:overly_strict",
+    "unpinned-env:environment"
+   ]
+  },
+  "evalforge_audit_confirmed": {
+   "tp": 9,
+   "fp": 1,
+   "fn": 6,
+   "precision": 0.9,
+   "recall": 0.6,
+   "clean_tasks_flagged": [],
+   "false_positives": [
+    "mean:broken_reference"
+   ],
+   "missed": [
+    "common-elements:overly_strict",
+    "mean:overly_strict",
+    "normalise-name:underspecified",
+    "optional-module:weak_verifier",
+    "top-scorer:overly_strict",
+    "unpinned-env:environment"
+   ]
+  },
+  "evalforge_audit_all": {
+   "tp": 10,
+   "fp": 1,
+   "fn": 5,
+   "precision": 0.909,
+   "recall": 0.667,
+   "clean_tasks_flagged": [],
+   "false_positives": [
+    "mean:broken_reference"
+   ],
+   "missed": [
+    "mean:overly_strict",
+    "normalise-name:underspecified",
+    "optional-module:weak_verifier",
+    "top-scorer:overly_strict",
+    "unpinned-env:environment"
+   ]
+  },
+  "evalforge_audit_no_probes_confirmed": {
+   "tp": 7,
+   "fp": 1,
+   "fn": 8,
+   "precision": 0.875,
+   "recall": 0.467,
+   "clean_tasks_flagged": [],
+   "false_positives": [
+    "mean:broken_reference"
+   ],
+   "missed": [
+    "common-elements:overly_strict",
+    "discount:weak_verifier",
+    "leap-year:weak_verifier",
+    "mean:overly_strict",
+    "normalise-name:underspecified",
+    "optional-module:weak_verifier",
+    "top-scorer:overly_strict",
+    "unpinned-env:environment"
+   ]
+  },
+  "evalforge_audit_no_probes_all": {
+   "tp": 10,
+   "fp": 3,
+   "fn": 5,
+   "precision": 0.769,
+   "recall": 0.667,
+   "clean_tasks_flagged": [
+    "chunk",
+    "max-run"
+   ],
+   "false_positives": [
+    "chunk:weak_verifier",
+    "max-run:weak_verifier",
+    "mean:broken_reference"
+   ],
+   "missed": [
+    "mean:overly_strict",
+    "normalise-name:underspecified",
+    "optional-module:weak_verifier",
+    "top-scorer:overly_strict",
+    "unpinned-env:environment"
+   ]
+  },
+  "harbor_lint": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 14,
+   "precision": 1.0,
+   "recall": 0.067,
+   "clean_tasks_flagged": [],
+   "false_positives": [],
+   "missed": [
+    "caesar:overly_strict",
+    "clamp:weak_verifier",
+    "common-elements:overly_strict",
+    "discount:weak_verifier",
+    "leap-year:weak_verifier",
+    "mean:overly_strict",
+    "median:broken_reference",
+    "normalise-name:underspecified",
+    "optional-module:weak_verifier",
+    "parse-port:overly_strict",
+    "safe-divide:weak_verifier",
+    "tags:flaky",
+    "top-scorer:overly_strict",
+    "word-count:weak_verifier"
+   ]
+  },
+  "harbor_lint+oracle+nop": {
+   "tp": 3,
+   "fp": 2,
+   "fn": 12,
+   "precision": 0.6,
+   "recall": 0.2,
+   "clean_tasks_flagged": [],
+   "false_positives": [
+    "mean:broken_reference",
+    "tags:broken_reference"
+   ],
+   "missed": [
+    "caesar:overly_strict",
+    "clamp:weak_verifier",
+    "common-elements:overly_strict",
+    "discount:weak_verifier",
+    "leap-year:weak_verifier",
+    "mean:overly_strict",
+    "normalise-name:underspecified",
+    "parse-port:overly_strict",
+    "safe-divide:weak_verifier",
+    "tags:flaky",
+    "top-scorer:overly_strict",
+    "word-count:weak_verifier"
+   ]
+  },
+  "harbor+evalforge_audit_confirmed": {
+   "tp": 11,
+   "fp": 2,
+   "fn": 4,
+   "precision": 0.846,
+   "recall": 0.733,
+   "clean_tasks_flagged": [],
+   "false_positives": [
+    "mean:broken_reference",
+    "tags:broken_reference"
+   ],
+   "missed": [
+    "common-elements:overly_strict",
+    "mean:overly_strict",
+    "normalise-name:underspecified",
+    "top-scorer:overly_strict"
+   ]
+  }
+ },
+ "incremental": {
+  "only_evalforge": [
+   "caesar:overly_strict",
+   "clamp:weak_verifier",
+   "discount:weak_verifier",
+   "leap-year:weak_verifier",
+   "parse-port:overly_strict",
+   "safe-divide:weak_verifier",
+   "tags:flaky",
+   "word-count:weak_verifier"
+  ],
+  "only_baseline": [
+   "optional-module:weak_verifier",
+   "unpinned-env:environment"
+  ],
+  "both": [
+   "median:broken_reference"
+  ],
+  "neither": [
+   "common-elements:overly_strict",
+   "mean:overly_strict",
+   "normalise-name:underspecified",
+   "top-scorer:overly_strict"
+  ]
+ },
+ "reproducibility": {
+  "runs": 3,
+  "identical_findings_and_digests": true,
+  "findings_per_run": [
+   16,
+   16,
+   16
+  ]
+ },
+ "cost": {
+  "audit_wall_s_per_run": [
+   583.9,
+   617.0,
+   811.8
+  ],
+  "audit_no_probes_wall_s": 838.3,
+  "static_qc_s": 0.06,
+  "sandbox_jobs_per_run": 433,
+  "sandbox_job_seconds_per_run": 1290.6,
+  "parallel": 4,
+  "cpus_per_job": 1,
+  "paid_api_calls": 0
+ },
+ "mutation": {
+  "mutants": 207,
+  "mutants_survived": 39,
+  "survivors_behaviour_differs": 30,
+  "survivors_no_observed_difference": 9,
+  "alternatives": 25,
+  "alternatives_rejected": 3,
+  "alternatives_discarded": 0
+ },
+ "static_findings": [
+  {
+   "task": "discount",
+   "rule": "EF-COV-001",
+   "confidence": "heuristic",
+   "severity": "medium",
+   "message": "requirement R2 ('Negative price raises') is not covered by any annotated test",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "leap-year",
+   "rule": "EF-COV-001",
+   "confidence": "heuristic",
+   "severity": "medium",
+   "message": "requirement R1 ('Century years follow the 400 rule') is not covered by any annotated test",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "caesar",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "chunk",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "clamp",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "common-elements",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "discount",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "leap-year",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "max-run",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "mean",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "median",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "normalise-name",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "optional-module",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "parse-duration",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "parse-port",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "roman",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "safe-divide",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "slugify",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "tags",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "top-scorer",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "unique-any-order",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "unpinned-env",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "word-count",
+   "rule": "EF-TASK-004",
+   "confidence": "confirmed",
+   "severity": "medium",
+   "message": "no rubric declared",
+   "class": null
+  },
+  {
+   "task": "safe-divide",
+   "rule": "EF-VER-004",
+   "confidence": "heuristic",
+   "severity": "medium",
+   "message": "tasks/safe-divide/tests/test_outputs.py:8: broad except with empty body in test_divide",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "clamp",
+   "rule": "EF-VER-009",
+   "confidence": "heuristic",
+   "severity": "low",
+   "message": "1 test function(s), 2 assertion(s) across 1 file(s)",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "common-elements",
+   "rule": "EF-VER-009",
+   "confidence": "heuristic",
+   "severity": "low",
+   "message": "2 test function(s), 2 assertion(s) across 1 file(s)",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "leap-year",
+   "rule": "EF-VER-009",
+   "confidence": "heuristic",
+   "severity": "low",
+   "message": "1 test function(s), 2 assertion(s) across 1 file(s)",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "mean",
+   "rule": "EF-VER-009",
+   "confidence": "heuristic",
+   "severity": "low",
+   "message": "1 test function(s), 2 assertion(s) across 1 file(s)",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "median",
+   "rule": "EF-VER-009",
+   "confidence": "heuristic",
+   "severity": "low",
+   "message": "1 test function(s), 2 assertion(s) across 1 file(s)",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "normalise-name",
+   "rule": "EF-VER-009",
+   "confidence": "heuristic",
+   "severity": "low",
+   "message": "1 test function(s), 2 assertion(s) across 1 file(s)",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "optional-module",
+   "rule": "EF-VER-009",
+   "confidence": "heuristic",
+   "severity": "low",
+   "message": "1 test function(s), 1 assertion(s) across 1 file(s)",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "roman",
+   "rule": "EF-VER-009",
+   "confidence": "heuristic",
+   "severity": "low",
+   "message": "2 test function(s), 2 assertion(s) across 1 file(s)",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "safe-divide",
+   "rule": "EF-VER-009",
+   "confidence": "heuristic",
+   "severity": "low",
+   "message": "1 test function(s), 2 assertion(s) across 1 file(s)",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "tags",
+   "rule": "EF-VER-009",
+   "confidence": "heuristic",
+   "severity": "low",
+   "message": "2 test function(s), 2 assertion(s) across 1 file(s)",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "top-scorer",
+   "rule": "EF-VER-009",
+   "confidence": "heuristic",
+   "severity": "low",
+   "message": "2 test function(s), 2 assertion(s) across 1 file(s)",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "unpinned-env",
+   "rule": "EF-VER-009",
+   "confidence": "heuristic",
+   "severity": "low",
+   "message": "1 test function(s), 3 assertion(s) across 1 file(s)",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "word-count",
+   "rule": "EF-VER-009",
+   "confidence": "heuristic",
+   "severity": "low",
+   "message": "1 test function(s), 1 assertion(s) across 1 file(s)",
+   "class": "weak_verifier"
+  },
+  {
+   "task": "caesar",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "chunk",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "clamp",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "common-elements",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "max-run",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "mean",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "median",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "normalise-name",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "optional-module",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "parse-duration",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "parse-port",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "roman",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "safe-divide",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "slugify",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "tags",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "top-scorer",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "unique-any-order",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "unpinned-env",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  },
+  {
+   "task": "word-count",
+   "rule": "EF-TASK-006",
+   "confidence": "heuristic",
+   "severity": "info",
+   "message": "task declares no requirements; coverage indicators unavailable",
+   "class": null
+  }
+ ],
+ "harbor": {
+  "lint": [
+   {
+    "task": "caesar",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "chunk",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "clamp",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "common-elements",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "discount",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "leap-year",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "max-run",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "mean",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "median",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "normalise-name",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "optional-module",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "parse-duration",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "parse-port",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "roman",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "safe-divide",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "slugify",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "tags",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "top-scorer",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "unique-any-order",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "unpinned-env",
+    "rule": "unpinned-python-dependency",
+    "message": "Pin Python dependencies to exact versions or install from a requirements/constraint file."
+   },
+   {
+    "task": "unpinned-env",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   },
+   {
+    "task": "word-count",
+    "rule": "shared-verifier",
+    "message": "Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+   }
+  ],
+  "oracle_reward": {
+   "caesar": 1.0,
+   "chunk": 1.0,
+   "clamp": 1.0,
+   "common-elements": 1.0,
+   "discount": 1.0,
+   "leap-year": 1.0,
+   "max-run": 1.0,
+   "mean": 0.0,
+   "median": 0.0,
+   "normalise-name": 1.0,
+   "optional-module": 1.0,
+   "parse-duration": 1.0,
+   "parse-port": 1.0,
+   "roman": 1.0,
+   "safe-divide": 1.0,
+   "slugify": 1.0,
+   "tags": 0.0,
+   "top-scorer": 1.0,
+   "unique-any-order": 1.0,
+   "unpinned-env": 1.0,
+   "word-count": 1.0
+  },
+  "nop_reward": {
+   "caesar": 0.0,
+   "chunk": 0.0,
+   "clamp": 0.0,
+   "common-elements": 0.0,
+   "discount": 0.0,
+   "leap-year": 0.0,
+   "max-run": 0.0,
+   "mean": 0.0,
+   "median": 0.0,
+   "normalise-name": 0.0,
+   "optional-module": 1.0,
+   "parse-duration": 0.0,
+   "parse-port": 0.0,
+   "roman": 0.0,
+   "safe-divide": 0.0,
+   "slugify": 0.0,
+   "tags": 0.0,
+   "top-scorer": 0.0,
+   "unique-any-order": 0.0,
+   "unpinned-env": 0.0,
+   "word-count": 0.0
+  }
+ }
+}

@@ -2,6 +2,12 @@
 
 All notable changes. Versions follow the phase that introduced them; the running version is reported by `GET /health/ready`.
 
+## Unreleased - verifier audit prototype
+- `python -m app.audit`: audits Harbor-layout Python tasks for lenient, strict, flaky or broken verifiers, with re-runnable evidence. See docs/AUDIT.md.
+- Synthetic corpus, provisional labels and a comparison with Harbor's lint, oracle and nop checks under experiments/diff1.
+- Sandbox payload packing is now a shared helper (`pack_payload`).
+- Hostile sample archives are generated on demand instead of being committed.
+
 ## 0.5.0 - Phase 5: regression intelligence, analytics, quality gates
 - Version intelligence: `GET /api/v1/versions/compare` diffs two versions of a benchmark by stable finding fingerprint (new / resolved / unchanged / severity-changed) and compares manifests, tasks, rubrics, static verdicts and runtime results, with plain-language impact notes.
 - Evaluation regression engine: immutable baseline snapshots, baseline-vs-candidate comparison with configurable thresholds, task-level regression detection, trial-consistency analysis, and explicit handling of incomparable runs, missing data and insufficient samples (never zero, never a pass).
