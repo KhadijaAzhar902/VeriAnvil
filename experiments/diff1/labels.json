@@ -1,0 +1,119 @@
+{
+  "status": "PROVISIONAL: single author, no second reviewer; written before the detectors",
+  "tasks": {
+    "caesar": {
+      "defects": [
+        "overly_strict"
+      ],
+      "note": "test depends on a private helper the instruction never mentions"
+    },
+    "chunk": {
+      "defects": [],
+      "note": "clean control"
+    },
+    "clamp": {
+      "defects": [
+        "weak_verifier"
+      ],
+      "note": "bounds never exercised"
+    },
+    "common-elements": {
+      "defects": [
+        "overly_strict"
+      ],
+      "note": "instruction allows any order, test demands one order"
+    },
+    "discount": {
+      "defects": [
+        "weak_verifier"
+      ],
+      "note": "negative-price requirement has no test"
+    },
+    "leap-year": {
+      "defects": [
+        "weak_verifier"
+      ],
+      "note": "century rule never tested"
+    },
+    "max-run": {
+      "defects": [],
+      "note": "clean control with equivalent mutants (>= vs > when tracking a maximum)"
+    },
+    "mean": {
+      "defects": [
+        "overly_strict"
+      ],
+      "note": "exact float equality although a tolerance is allowed"
+    },
+    "median": {
+      "defects": [
+        "broken_reference"
+      ],
+      "note": "reference solution is wrong for even-length input"
+    },
+    "normalise-name": {
+      "defects": [
+        "underspecified"
+      ],
+      "note": "test requires whitespace trimming the instruction never asks for"
+    },
+    "optional-module": {
+      "defects": [
+        "weak_verifier"
+      ],
+      "note": "passes with no solution at all (nop should catch it)"
+    },
+    "parse-duration": {
+      "defects": [],
+      "note": "clean control: exception message is free and the test does not check it"
+    },
+    "parse-port": {
+      "defects": [
+        "overly_strict"
+      ],
+      "note": "test demands an exact exception message the instruction never states"
+    },
+    "roman": {
+      "defects": [],
+      "note": "clean control"
+    },
+    "safe-divide": {
+      "defects": [
+        "weak_verifier"
+      ],
+      "note": "assertions wrapped in a swallowing try/except"
+    },
+    "slugify": {
+      "defects": [],
+      "note": "clean control"
+    },
+    "tags": {
+      "defects": [
+        "flaky"
+      ],
+      "note": "expects set iteration order, which changes with the hash seed"
+    },
+    "top-scorer": {
+      "defects": [
+        "overly_strict"
+      ],
+      "note": "tie-break the instruction never defines (algorithmic alternative needed)"
+    },
+    "unique-any-order": {
+      "defects": [],
+      "note": "clean control: order freedom that the test honours"
+    },
+    "unpinned-env": {
+      "defects": [
+        "environment"
+      ],
+      "note": "unpinned verifier dependency (static lint territory)"
+    },
+    "word-count": {
+      "defects": [
+        "weak_verifier"
+      ],
+      "note": "assertion only checks truthiness"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "probes": [
+  [
+   1900
+  ],
+  [
+   2000
+  ],
+  [
+   2100
+  ],
+  [
+   1996
+  ],
+  [
+   2001
+  ]
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "text": "Century years follow the 400 rule"
+  }
+ ]
+}
