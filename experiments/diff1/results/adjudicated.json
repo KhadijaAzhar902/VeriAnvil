@@ -1,0 +1,65 @@
+{
+ "status": "post-hoc adjudication by the same single author; PROVISIONAL",
+ "added_labels": [
+  "mean:broken_reference"
+ ],
+ "defect_labels": 16,
+ "scores": {
+  "evalforge_static_qc (existing Phase 2)": {
+   "tp": 6,
+   "fp": 8,
+   "fn": 10,
+   "precision": 0.429,
+   "recall": 0.375
+  },
+  "evalforge_audit_confirmed": {
+   "tp": 10,
+   "fp": 0,
+   "fn": 6,
+   "precision": 1.0,
+   "recall": 0.625
+  },
+  "evalforge_audit_all": {
+   "tp": 11,
+   "fp": 0,
+   "fn": 5,
+   "precision": 1.0,
+   "recall": 0.688
+  },
+  "evalforge_audit_no_probes_confirmed": {
+   "tp": 8,
+   "fp": 0,
+   "fn": 8,
+   "precision": 1.0,
+   "recall": 0.5
+  },
+  "evalforge_audit_no_probes_all": {
+   "tp": 11,
+   "fp": 2,
+   "fn": 5,
+   "precision": 0.846,
+   "recall": 0.688
+  },
+  "harbor_lint": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 15,
+   "precision": 1.0,
+   "recall": 0.062
+  },
+  "harbor_lint+oracle+nop": {
+   "tp": 4,
+   "fp": 1,
+   "fn": 12,
+   "precision": 0.8,
+   "recall": 0.25
+  },
+  "harbor+evalforge_audit_confirmed": {
+   "tp": 12,
+   "fp": 1,
+   "fn": 4,
+   "precision": 0.923,
+   "recall": 0.75
+  }
+ }
+}
