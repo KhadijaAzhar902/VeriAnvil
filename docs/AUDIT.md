@@ -46,3 +46,9 @@ bundled synthetic corpus. Containers are not a sufficient boundary for hostile c
 * No check with the solution removed entirely (Harbor's `nop`), so a test that silently skips on `ImportError` is missed.
 * Alternative solutions that need a different algorithm are not generated.
 * Python only; no environment or dependency linting (use `harbor lint` for that).
+
+## Shell tasks (experimental)
+
+`python -m app.audit.state TASKS_DIR --out report.json`, run from `backend/`, judges a shell-task verifier by the file
+states it accepts. It runs only the synthetic fixtures in `app/audit/state/trusted_tasks.json` and is not safe for
+untrusted tasks. Scope and limits: [ADAPTER_ARCHITECTURE.md](product/ADAPTER_ARCHITECTURE.md).

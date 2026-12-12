@@ -3,6 +3,9 @@
 All notable changes. Versions follow the phase that introduced them; the running version is reported by `GET /health/ready`.
 
 ## Unreleased - verifier audit prototype
+- `python -m app.audit.state`: experimental audit for shell tasks that judges a verifier by the file states it accepts. Synthetic fixtures only; see docs/product/EXPERIMENT_2.md.
+- Static survey of public benchmarks (experiments/diff2/survey.py) and a correction to one Experiment 1 label.
+- The sandbox accepts extra tmpfs mounts from a fixed list.
 - `python -m app.audit`: audits Harbor-layout Python tasks for lenient, strict, flaky or broken verifiers, with re-runnable evidence. See docs/AUDIT.md.
 - Synthetic corpus, provisional labels and a comparison with Harbor's lint, oracle and nop checks under experiments/diff1.
 - Sandbox payload packing is now a shared helper (`pack_payload`).

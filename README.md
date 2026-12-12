@@ -8,7 +8,7 @@ Static QC (Phase 2) never executes uploaded code. Phase 3 adds Docker-sandboxed 
 - A 53-rule static QC engine producing structured, evidence-carrying findings (confirmed defects vs heuristic warnings) and a deterministic GO / REVIEW / NO-GO verdict ([docs/QC_RULES.md](docs/QC_RULES.md)).
 - Asynchronous QC through Celery with idempotent runs, bounded retries and persistent history.
 - Web UI: drag-and-drop upload with validation feedback, version history, live run progress, findings explorer, downloadable JSON report, rule catalogue.
-- Prototype verifier audit for Harbor-layout Python tasks: is the verifier too lenient, too strict or flaky? ([docs/AUDIT.md](docs/AUDIT.md), [first experiment](docs/product/EXPERIMENT_1.md)).
+- Prototype verifier audit for Harbor-layout Python tasks: is the verifier too lenient, too strict or flaky? ([docs/AUDIT.md](docs/AUDIT.md), [first experiment](docs/product/EXPERIMENT_1.md)). It cannot yet audit any surveyed public agent benchmark ([second experiment](docs/product/EXPERIMENT_2.md)).
 
 ## Stack
 FastAPI · SQLAlchemy 2 + Alembic · PostgreSQL 16 · Celery + Redis 7 · Next.js 15 (TypeScript, Tailwind 4) · Prometheus · Docker Compose · pytest · GitHub Actions.

@@ -2,6 +2,22 @@
 
 Date: 2026-12-12. Companion to [PRODUCT_STRATEGY.md](PRODUCT_STRATEGY.md) and [VALIDATION_PLAN.md](VALIDATION_PLAN.md). Sizes are rough engineer-weeks for one developer and are my estimates, not measurements. Order is driven by (a) whether the item tests a hypothesis cheaply, (b) dependency on safe execution, (c) evidence of value.
 
+## Update after Experiment 2 (2026-12-12): proposed, awaiting review
+
+See [EXPERIMENT_2.md](EXPERIMENT_2.md). Proposed focus: Harbor-format terminal tasks, audited by authors before
+publishing. Estimates, not measurements.
+
+| Order | Item | Weeks | Condition |
+|---|---|---|---|
+| G1 | Approve running Terminal-Bench tasks in a disposable isolated VM | - | your decision |
+| G2 | Use each task's own image, verifiers offline, verdict read outside the container | 4-8 | G1 |
+| G3 | Run on offline-capable TB 2.0 tasks, adjudicate, compare with the 2.1 repairs | 1-2 | G2 |
+| Gate | At least 5 confirmed, adjudicated defects that oracle + nop misses; otherwise stop the pivot | - | G3 |
+| Later | Format-aware damage; drop the newline check; per-language code mutation | 1-4 | gate passed |
+
+Phase A and B below predate both experiments. Where they differ from this table, this table wins. Function-level format
+adapters and further benchmark formats are on hold.
+
 ## Recommendation recap: PIVOT (narrow) to verifier-centric dataset auditing, gated by the experiments below
 
 Continue only if the gate in VALIDATION_PLAN §9 is met.
