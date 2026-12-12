@@ -18,6 +18,7 @@ class JobSpec:
     disk_mb: int
     max_log_bytes: int
     payload: bytes = b""  # length-prefixed tar is built by the runner from this tar
+    scratch_dirs: tuple[str, ...] = ()  # extra writable tmpfs mounts; only names in sandbox.SCRATCH_ALLOWED
 
     def public(self) -> dict[str, Any]:
         d = asdict(self)

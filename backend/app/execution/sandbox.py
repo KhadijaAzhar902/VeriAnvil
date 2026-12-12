@@ -22,14 +22,19 @@ LABEL = "evalforge.sandbox"
 UID = 10001
 
 
+SCRATCH_ALLOWED = frozenset({"/app", "/logs", "/solution", "/tests"})
+
+
 def build_container_config(spec: JobSpec) -> dict[str, Any]:
     """Pure function: the exact kwargs for containers.create(). Unit-tested; the effective config is also read back from the daemon."""
     tm = f"rw,nosuid,nodev,noexec,size={spec.disk_mb}m,uid={UID},gid={UID},mode=0700"
+    if extra := set(spec.scratch_dirs) - SCRATCH_ALLOWED:
+        raise ValueError(f"scratch directory not allowed: {sorted(extra)}")
     return dict(
         image=spec.image, command=None, user=f"{UID}:{UID}", working_dir="/work", network_mode="none", network_disabled=True,
         read_only=True, cap_drop=["ALL"], security_opt=["no-new-privileges:true"], privileged=False,
         mem_limit=f"{spec.memory_mb}m", memswap_limit=f"{spec.memory_mb}m", nano_cpus=int(spec.cpus * 1_000_000_000),
-        pids_limit=spec.pids, tmpfs={"/work": tm, "/tmp": f"rw,nosuid,nodev,noexec,size=16m,uid={UID},gid={UID},mode=0700"},
+        pids_limit=spec.pids, tmpfs={**{d: tm for d in spec.scratch_dirs}, "/work": tm, "/tmp": f"rw,nosuid,nodev,noexec,size=16m,uid={UID},gid={UID},mode=0700"},
         ulimits=[{"Name": "nofile", "Soft": 256, "Hard": 256}, {"Name": "core", "Soft": 0, "Hard": 0},
                  {"Name": "fsize", "Soft": spec.disk_mb * 1024 * 1024, "Hard": spec.disk_mb * 1024 * 1024}],
         init=True, ipc_mode="private", shm_size="8m", oom_score_adj=500, stdin_open=True, tty=False, detach=True,

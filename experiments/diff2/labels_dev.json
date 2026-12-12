@@ -1,0 +1,58 @@
+{
+ "status": "PROVISIONAL: single author, no second reviewer",
+ "tasks": [
+  {
+   "task": "make-greeting",
+   "defects": [],
+   "note": "clean control"
+  },
+  {
+   "task": "split-halves",
+   "defects": [],
+   "note": "clean control with a heredoc and a loop"
+  },
+  {
+   "task": "drop-logs",
+   "defects": [
+    "weak_verifier"
+   ],
+   "note": "kept files are not checked"
+  },
+  {
+   "task": "write-answer",
+   "defects": [
+    "weak_verifier"
+   ],
+   "note": "existence only"
+  },
+  {
+   "task": "json-version",
+   "defects": [
+    "overly_strict"
+   ],
+   "note": "raw text comparison of JSON"
+  },
+  {
+   "task": "two-outputs",
+   "defects": [
+    "weak_verifier",
+    "untraced_requirement"
+   ],
+   "note": "second output is never checked"
+  },
+  {
+   "task": "wrong-reference",
+   "defects": [
+    "broken_reference"
+   ],
+   "note": "reference writes the wrong word"
+  },
+  {
+   "task": "clock-check",
+   "defects": [
+    "flaky"
+   ],
+   "note": "verdict depends on a random number in the output"
+  }
+ ]
+}

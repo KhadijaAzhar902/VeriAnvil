@@ -84,6 +84,98 @@
   {
    "task": "word-count",
    "sha256": "b2ffc5c476b5bd17a1f0cb66f98ee6af59c80470eedd712643b6069d127f8e27"
+  },
+  {
+   "name": "diff2/dev/clock-check",
+   "sha256": "1f45abfac0d0aa664aa703900d750f437d73d0dd64cb86fe393af6e78e69a714"
+  },
+  {
+   "name": "diff2/dev/drop-logs",
+   "sha256": "7ce14b3f8e0a5bebf1129eafa0bc498ee745676f851907aa739666122cf71f0c"
+  },
+  {
+   "name": "diff2/dev/json-version",
+   "sha256": "69f13c66364d2d2a615f10e196a419f3d1e52564a66d8da12b46e0f723d6fbf3"
+  },
+  {
+   "name": "diff2/dev/make-greeting",
+   "sha256": "6e7e7f3df9e44d535b7277de92e86f8c1bd95ec40a174bff8724bfe627e72db1"
+  },
+  {
+   "name": "diff2/dev/split-halves",
+   "sha256": "e66eb7eeafed43cdf806e97871a70e0637f73a9ac2f97ff44f51cc1e4b29e7c6"
+  },
+  {
+   "name": "diff2/dev/two-outputs",
+   "sha256": "8ab0f5b90e2daee7d181db78c54abc259d424c98e5bf7d75e1a65a5b4dc545bc"
+  },
+  {
+   "name": "diff2/dev/write-answer",
+   "sha256": "c6782e9a255ad01a9e375a3e543f033bcc151453a4e762734ba2a035c17081ce"
+  },
+  {
+   "name": "diff2/dev/wrong-reference",
+   "sha256": "71b1cb091daccb82a2e6c577f6a7eb93e47f0c5a752764231adf817d7dba8dd6"
+  },
+  {
+   "name": "diff2/heldout/add-header",
+   "sha256": "e4e4451b357179d5fdfa69ccc483a8518bc4f0e2cd7886ea37b5fd2bb53e397d"
+  },
+  {
+   "name": "diff2/heldout/archive-reports",
+   "sha256": "81f980417ada9cce28d9db1ec9d9965c343ff174886cfd9b69b94c31d845c2d1"
+  },
+  {
+   "name": "diff2/heldout/build-stamp",
+   "sha256": "456ef9c460ac50b406cbfe55fda3a2fa559182bd86bdc3fbe28a04c2cacedfd4"
+  },
+  {
+   "name": "diff2/heldout/clean-tmp",
+   "sha256": "5d78aad7734194a4f9f5cca542b8f3f6ac13f2c0473d2a00df503677f7c85b50"
+  },
+  {
+   "name": "diff2/heldout/count-errors",
+   "sha256": "c1588dfd4bc50ede8a79f8e22d9d0c34a5d9a2ec5c14b2ec03770bd0d50a6cee"
+  },
+  {
+   "name": "diff2/heldout/csv-total",
+   "sha256": "c72c6231b1266a28b062a871d382b24309e602528974a68d0fafc342ea6a9071"
+  },
+  {
+   "name": "diff2/heldout/file-manifest",
+   "sha256": "8d108bed91941cda11fe86607c52bdb8f41195cc8b082d12f7df22ee69fa01b0"
+  },
+  {
+   "name": "diff2/heldout/lowercase-names",
+   "sha256": "0fe9d9ba1958e021beb793fcab2b5976cf291ee1cb8b59b6f5019c402fc13e20"
+  },
+  {
+   "name": "diff2/heldout/merge-configs",
+   "sha256": "2f8530b0b64ba096abdb22fdba10236a1a44c849ba7728b9f0ba9dcd81b79b4d"
+  },
+  {
+   "name": "diff2/heldout/rotate-log",
+   "sha256": "47f214173d9af12ec78bcab18f7e132cd661f9176382eabbc1d020345ac8f89b"
+  },
+  {
+   "name": "diff2/heldout/set-port",
+   "sha256": "933816914d3cf088bc12291f9b41861292adc6677808e75fc49703cea4d81085"
+  },
+  {
+   "name": "diff2/heldout/sorted-words",
+   "sha256": "288306a3cd33e1d19a5ebd75bf4ec9149c0cf395ad70b3286fd78ef79781f134"
+  },
+  {
+   "name": "diff2/heldout/summary-json",
+   "sha256": "c5cb2fca5ab6fa45015fa6849cd7c0b1c6207a27174a3d9caac5a676cc1a30e3"
+  },
+  {
+   "name": "diff2/heldout/unique-emails",
+   "sha256": "e94f4478f8a4335eec6a3755eac7852f71de1218cc4b3b91ee41bb301e5c7027"
+  },
+  {
+   "name": "diff2/heldout/user-report",
+   "sha256": "fea86ded2b4f4ca23d597c1aa227f388ddb29a88817d9262c6f82bdd49b8a7d5"
   }
  ]
 }
