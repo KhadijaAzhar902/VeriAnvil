@@ -1,0 +1,811 @@
+{
+ "format": "evalforge.state-audit-report/1",
+ "wall_seconds": 299,
+ "tasks": [
+  {
+   "task": "add-header",
+   "sha256": "e4e4451b357179d5fdfa69ccc483a8518bc4f0e2cd7886ea37b5fd2bb53e397d",
+   "status": "audited",
+   "jobs": 12,
+   "oracle_and_nop": {
+    "reference_passes": 5,
+    "of": 5,
+    "nop_passes": false
+   },
+   "skipped_steps_with_same_state": 0,
+   "inconclusive": [],
+   "findings": [
+    {
+     "id": "add-header/weak_verifier/0",
+     "task": "add-header",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier still passes after append_line:util.py",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "append_line:util.py",
+        "script": "#!/bin/bash\nset -e\ncd /app\nsed -i '1i # generated' util.py\n",
+        "perturb": [
+         [
+          "append_line",
+          "util.py"
+         ]
+        ],
+        "reward": 1.0,
+        "digest": "12462112fe0e23b1"
+       }
+      ]
+     }
+    },
+    {
+     "id": "add-header/weak_verifier/1",
+     "task": "add-header",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier still passes after drop_last_line:util.py",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "drop_last_line:util.py",
+        "script": "#!/bin/bash\nset -e\ncd /app\nsed -i '1i # generated' util.py\n",
+        "perturb": [
+         [
+          "drop_last_line",
+          "util.py"
+         ]
+        ],
+        "reward": 1.0,
+        "digest": "4c99b689b74bdbca"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "archive-reports",
+   "sha256": "81f980417ada9cce28d9db1ec9d9965c343ff174886cfd9b69b94c31d845c2d1",
+   "status": "audited",
+   "jobs": 20,
+   "oracle_and_nop": {
+    "reference_passes": 5,
+    "of": 5,
+    "nop_passes": false
+   },
+   "skipped_steps_with_same_state": 0,
+   "inconclusive": [],
+   "findings": []
+  },
+  {
+   "task": "build-stamp",
+   "sha256": "456ef9c460ac50b406cbfe55fda3a2fa559182bd86bdc3fbe28a04c2cacedfd4",
+   "status": "audited",
+   "jobs": 6,
+   "oracle_and_nop": {
+    "reference_passes": 4,
+    "of": 5,
+    "nop_passes": false
+   },
+   "skipped_steps_with_same_state": 0,
+   "inconclusive": [
+    {
+     "scenario": "mutation analysis",
+     "reason": "reference does not pass consistently with one final state"
+    }
+   ],
+   "findings": [
+    {
+     "id": "build-stamp/flaky/0",
+     "task": "build-stamp",
+     "defect": "flaky",
+     "confidence": "confirmed",
+     "message": "reference passed 4 of 5 identical runs",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "oracle-0",
+        "script": "#!/bin/bash\nset -e\ncd /app\necho $RANDOM > build_id.txt\n",
+        "perturb": [],
+        "reward": 0.0,
+        "digest": "2ad7dbb3bb21f360"
+       },
+       {
+        "id": "oracle-1",
+        "script": "#!/bin/bash\nset -e\ncd /app\necho $RANDOM > build_id.txt\n",
+        "perturb": [],
+        "reward": 1.0,
+        "digest": "44c0876121407386"
+       },
+       {
+        "id": "oracle-2",
+        "script": "#!/bin/bash\nset -e\ncd /app\necho $RANDOM > build_id.txt\n",
+        "perturb": [],
+        "reward": 1.0,
+        "digest": "affeba9f5b34766b"
+       },
+       {
+        "id": "oracle-3",
+        "script": "#!/bin/bash\nset -e\ncd /app\necho $RANDOM > build_id.txt\n",
+        "perturb": [],
+        "reward": 1.0,
+        "digest": "89b3e9ba43712355"
+       },
+       {
+        "id": "oracle-4",
+        "script": "#!/bin/bash\nset -e\ncd /app\necho $RANDOM > build_id.txt\n",
+        "perturb": [],
+        "reward": 1.0,
+        "digest": "0b6ecdc63b787beb"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "clean-tmp",
+   "sha256": "5d78aad7734194a4f9f5cca542b8f3f6ac13f2c0473d2a00df503677f7c85b50",
+   "status": "audited",
+   "jobs": 13,
+   "oracle_and_nop": {
+    "reference_passes": 5,
+    "of": 5,
+    "nop_passes": false
+   },
+   "skipped_steps_with_same_state": 0,
+   "inconclusive": [],
+   "findings": [
+    {
+     "id": "clean-tmp/weak_verifier/0",
+     "task": "clean-tmp",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier still passes after delete:data.csv",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "delete:data.csv",
+        "script": "#!/bin/bash\nset -e\ncd /app\nrm -f ./*.tmp\n",
+        "perturb": [
+         [
+          "delete",
+          "data.csv"
+         ]
+        ],
+        "reward": 1.0,
+        "digest": "8907bfb6e2c40e50"
+       }
+      ]
+     }
+    },
+    {
+     "id": "clean-tmp/weak_verifier/1",
+     "task": "clean-tmp",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier still passes after append_line:data.csv",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "append_line:data.csv",
+        "script": "#!/bin/bash\nset -e\ncd /app\nrm -f ./*.tmp\n",
+        "perturb": [
+         [
+          "append_line",
+          "data.csv"
+         ]
+        ],
+        "reward": 1.0,
+        "digest": "af90c07e2d1b8c01"
+       }
+      ]
+     }
+    },
+    {
+     "id": "clean-tmp/weak_verifier/2",
+     "task": "clean-tmp",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier still passes after delete:readme.md",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "delete:readme.md",
+        "script": "#!/bin/bash\nset -e\ncd /app\nrm -f ./*.tmp\n",
+        "perturb": [
+         [
+          "delete",
+          "readme.md"
+         ]
+        ],
+        "reward": 1.0,
+        "digest": "33bcf6c5c597f117"
+       }
+      ]
+     }
+    },
+    {
+     "id": "clean-tmp/weak_verifier/3",
+     "task": "clean-tmp",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier still passes after append_line:readme.md",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "append_line:readme.md",
+        "script": "#!/bin/bash\nset -e\ncd /app\nrm -f ./*.tmp\n",
+        "perturb": [
+         [
+          "append_line",
+          "readme.md"
+         ]
+        ],
+        "reward": 1.0,
+        "digest": "61228855a93f5cb7"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "count-errors",
+   "sha256": "c1588dfd4bc50ede8a79f8e22d9d0c34a5d9a2ec5c14b2ec03770bd0d50a6cee",
+   "status": "audited",
+   "jobs": 11,
+   "oracle_and_nop": {
+    "reference_passes": 5,
+    "of": 5,
+    "nop_passes": false
+   },
+   "skipped_steps_with_same_state": 0,
+   "inconclusive": [],
+   "findings": [
+    {
+     "id": "count-errors/weak_verifier/0",
+     "task": "count-errors",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier still passes after append_line:count.txt",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "append_line:count.txt",
+        "script": "#!/bin/bash\nset -e\ncd /app\ngrep -c '^ERROR' server.log > count.txt\n",
+        "perturb": [
+         [
+          "append_line",
+          "count.txt"
+         ]
+        ],
+        "reward": 1.0,
+        "digest": "39c874e2c6d3451b"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "csv-total",
+   "sha256": "c72c6231b1266a28b062a871d382b24309e602528974a68d0fafc342ea6a9071",
+   "status": "audited",
+   "jobs": 11,
+   "oracle_and_nop": {
+    "reference_passes": 5,
+    "of": 5,
+    "nop_passes": false
+   },
+   "skipped_steps_with_same_state": 0,
+   "inconclusive": [],
+   "findings": []
+  },
+  {
+   "task": "file-manifest",
+   "sha256": "8d108bed91941cda11fe86607c52bdb8f41195cc8b082d12f7df22ee69fa01b0",
+   "status": "audited",
+   "jobs": 6,
+   "oracle_and_nop": {
+    "reference_passes": 0,
+    "of": 5,
+    "nop_passes": false
+   },
+   "skipped_steps_with_same_state": 0,
+   "inconclusive": [
+    {
+     "scenario": "mutation analysis",
+     "reason": "reference does not pass consistently with one final state"
+    }
+   ],
+   "findings": [
+    {
+     "id": "file-manifest/broken_reference/0",
+     "task": "file-manifest",
+     "defect": "broken_reference",
+     "confidence": "confirmed",
+     "message": "verifier rejects the reference solution in every run",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "oracle-0",
+        "script": "#!/bin/bash\nset -e\ncd /app\nls assets > manifest.txt\n",
+        "perturb": [],
+        "reward": 0.0,
+        "digest": "75b12528fea717af"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "lowercase-names",
+   "sha256": "0fe9d9ba1958e021beb793fcab2b5976cf291ee1cb8b59b6f5019c402fc13e20",
+   "status": "audited",
+   "jobs": 13,
+   "oracle_and_nop": {
+    "reference_passes": 5,
+    "of": 5,
+    "nop_passes": false
+   },
+   "skipped_steps_with_same_state": 0,
+   "inconclusive": [],
+   "findings": [
+    {
+     "id": "lowercase-names/weak_verifier/0",
+     "task": "lowercase-names",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier still passes after truncate:names.txt",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "truncate:names.txt",
+        "script": "#!/bin/bash\nset -e\ncd /app\ntr '[:upper:]' '[:lower:]' < names.txt > names.tmp\nmv names.tmp names.txt\n",
+        "perturb": [
+         [
+          "truncate",
+          "names.txt"
+         ]
+        ],
+        "reward": 1.0,
+        "digest": "b3ccaa8bfa950964"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lowercase-names/weak_verifier/1",
+     "task": "lowercase-names",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier still passes after append_line:names.txt",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "append_line:names.txt",
+        "script": "#!/bin/bash\nset -e\ncd /app\ntr '[:upper:]' '[:lower:]' < names.txt > names.tmp\nmv names.tmp names.txt\n",
+        "perturb": [
+         [
+          "append_line",
+          "names.txt"
+         ]
+        ],
+        "reward": 1.0,
+        "digest": "dfb585dcaf946066"
+       }
+      ]
+     }
+    },
+    {
+     "id": "lowercase-names/weak_verifier/2",
+     "task": "lowercase-names",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier still passes after drop_last_line:names.txt",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "drop_last_line:names.txt",
+        "script": "#!/bin/bash\nset -e\ncd /app\ntr '[:upper:]' '[:lower:]' < names.txt > names.tmp\nmv names.tmp names.txt\n",
+        "perturb": [
+         [
+          "drop_last_line",
+          "names.txt"
+         ]
+        ],
+        "reward": 1.0,
+        "digest": "a25135de3842df25"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "merge-configs",
+   "sha256": "2f8530b0b64ba096abdb22fdba10236a1a44c849ba7728b9f0ba9dcd81b79b4d",
+   "status": "audited",
+   "jobs": 12,
+   "oracle_and_nop": {
+    "reference_passes": 5,
+    "of": 5,
+    "nop_passes": false
+   },
+   "skipped_steps_with_same_state": 0,
+   "inconclusive": [],
+   "findings": []
+  },
+  {
+   "task": "rotate-log",
+   "sha256": "47f214173d9af12ec78bcab18f7e132cd661f9176382eabbc1d020345ac8f89b",
+   "status": "audited",
+   "jobs": 15,
+   "oracle_and_nop": {
+    "reference_passes": 5,
+    "of": 5,
+    "nop_passes": false
+   },
+   "skipped_steps_with_same_state": 0,
+   "inconclusive": [],
+   "findings": [
+    {
+     "id": "rotate-log/overly_strict/0",
+     "task": "rotate-log",
+     "defect": "overly_strict",
+     "confidence": "heuristic",
+     "message": "verifier rejects an equivalent result (toggle_newline:app.log.1)",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "toggle_newline:app.log.1",
+        "script": "#!/bin/bash\nset -e\ncd /app\ncp app.log app.log.1\n: > app.log\n",
+        "perturb": [
+         [
+          "toggle_newline",
+          "app.log.1"
+         ]
+        ],
+        "reward": 0.0,
+        "digest": "cb8bf8b6ec56c95c"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "set-port",
+   "sha256": "933816914d3cf088bc12291f9b41861292adc6677808e75fc49703cea4d81085",
+   "status": "audited",
+   "jobs": 12,
+   "oracle_and_nop": {
+    "reference_passes": 5,
+    "of": 5,
+    "nop_passes": false
+   },
+   "skipped_steps_with_same_state": 0,
+   "inconclusive": [],
+   "findings": [
+    {
+     "id": "set-port/weak_verifier/0",
+     "task": "set-port",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier still passes after append_line:server.ini",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "append_line:server.ini",
+        "script": "#!/bin/bash\nset -e\ncd /app\nsed -i 's/^port=.*/port=8080/' server.ini\n",
+        "perturb": [
+         [
+          "append_line",
+          "server.ini"
+         ]
+        ],
+        "reward": 1.0,
+        "digest": "fd630d3ade895e32"
+       }
+      ]
+     }
+    },
+    {
+     "id": "set-port/weak_verifier/1",
+     "task": "set-port",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier still passes after drop_last_line:server.ini",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "drop_last_line:server.ini",
+        "script": "#!/bin/bash\nset -e\ncd /app\nsed -i 's/^port=.*/port=8080/' server.ini\n",
+        "perturb": [
+         [
+          "drop_last_line",
+          "server.ini"
+         ]
+        ],
+        "reward": 1.0,
+        "digest": "c4a17a1d29302b08"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "sorted-words",
+   "sha256": "288306a3cd33e1d19a5ebd75bf4ec9149c0cf395ad70b3286fd78ef79781f134",
+   "status": "audited",
+   "jobs": 12,
+   "oracle_and_nop": {
+    "reference_passes": 5,
+    "of": 5,
+    "nop_passes": false
+   },
+   "skipped_steps_with_same_state": 0,
+   "inconclusive": [],
+   "findings": [
+    {
+     "id": "sorted-words/overly_strict/0",
+     "task": "sorted-words",
+     "defect": "overly_strict",
+     "confidence": "heuristic",
+     "message": "verifier rejects an equivalent result (toggle_newline:sorted.txt)",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "toggle_newline:sorted.txt",
+        "script": "#!/bin/bash\nset -e\ncd /app\nsort -u words.txt > sorted.txt\n",
+        "perturb": [
+         [
+          "toggle_newline",
+          "sorted.txt"
+         ]
+        ],
+        "reward": 0.0,
+        "digest": "ad3e9d0caf58f5e0"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "summary-json",
+   "sha256": "c5cb2fca5ab6fa45015fa6849cd7c0b1c6207a27174a3d9caac5a676cc1a30e3",
+   "status": "audited",
+   "jobs": 12,
+   "oracle_and_nop": {
+    "reference_passes": 5,
+    "of": 5,
+    "nop_passes": false
+   },
+   "skipped_steps_with_same_state": 0,
+   "inconclusive": [],
+   "findings": [
+    {
+     "id": "summary-json/overly_strict/0",
+     "task": "summary-json",
+     "defect": "overly_strict",
+     "confidence": "confirmed",
+     "message": "verifier rejects an equivalent result (reformat_json:summary.json)",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "reformat_json:summary.json",
+        "script": "#!/bin/bash\nset -e\ncd /app\npython3 - <<'PY'\nimport json\nitems = open(\"items.txt\").read().split()\njson.dump({\"total\": len(items), \"items\": items}, open(\"summary.json\", \"w\"), separators=(\",\", \":\"))\nPY\n",
+        "perturb": [
+         [
+          "reformat_json",
+          "summary.json"
+         ]
+        ],
+        "reward": 0.0,
+        "digest": "f470bd0ef48858ae"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "unique-emails",
+   "sha256": "e94f4478f8a4335eec6a3755eac7852f71de1218cc4b3b91ee41bb301e5c7027",
+   "status": "audited",
+   "jobs": 13,
+   "oracle_and_nop": {
+    "reference_passes": 5,
+    "of": 5,
+    "nop_passes": false
+   },
+   "skipped_steps_with_same_state": 0,
+   "inconclusive": [],
+   "findings": [
+    {
+     "id": "unique-emails/overly_strict/0",
+     "task": "unique-emails",
+     "defect": "overly_strict",
+     "confidence": "confirmed",
+     "message": "verifier rejects an equivalent result (reverse_lines:unique.txt)",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "reverse_lines:unique.txt",
+        "script": "#!/bin/bash\nset -e\ncd /app\nsort -u signups.txt > unique.txt\n",
+        "perturb": [
+         [
+          "reverse_lines",
+          "unique.txt"
+         ]
+        ],
+        "reward": 0.0,
+        "digest": "4089c0467a785719"
+       }
+      ]
+     }
+    },
+    {
+     "id": "unique-emails/overly_strict/1",
+     "task": "unique-emails",
+     "defect": "overly_strict",
+     "confidence": "heuristic",
+     "message": "verifier rejects an equivalent result (toggle_newline:unique.txt)",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "toggle_newline:unique.txt",
+        "script": "#!/bin/bash\nset -e\ncd /app\nsort -u signups.txt > unique.txt\n",
+        "perturb": [
+         [
+          "toggle_newline",
+          "unique.txt"
+         ]
+        ],
+        "reward": 0.0,
+        "digest": "cb43ccbcff76b216"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "task": "user-report",
+   "sha256": "fea86ded2b4f4ca23d597c1aa227f388ddb29a88817d9262c6f82bdd49b8a7d5",
+   "status": "audited",
+   "jobs": 17,
+   "oracle_and_nop": {
+    "reference_passes": 5,
+    "of": 5,
+    "nop_passes": false
+   },
+   "skipped_steps_with_same_state": 0,
+   "inconclusive": [],
+   "findings": [
+    {
+     "id": "user-report/untraced_requirement/0",
+     "task": "user-report",
+     "defect": "untraced_requirement",
+     "confidence": "confirmed",
+     "message": "no `# covers:` tag for requirement R2",
+     "evidence": {}
+    },
+    {
+     "id": "user-report/weak_verifier/1",
+     "task": "user-report",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier passes although a step was skipped and count.txt differs",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "skip-step-3",
+        "script": "set -e\ncd /app\ngrep ':admin$' users.txt | cut -d: -f1 > admins.txt\n",
+        "perturb": [],
+        "reward": 1.0,
+        "digest": "ca0c3375588fe569"
+       }
+      ]
+     }
+    },
+    {
+     "id": "user-report/overly_strict/2",
+     "task": "user-report",
+     "defect": "overly_strict",
+     "confidence": "heuristic",
+     "message": "verifier rejects an equivalent result (toggle_newline:admins.txt)",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "toggle_newline:admins.txt",
+        "script": "#!/bin/bash\nset -e\ncd /app\ngrep ':admin$' users.txt | cut -d: -f1 > admins.txt\ngrep -c . users.txt > count.txt\n",
+        "perturb": [
+         [
+          "toggle_newline",
+          "admins.txt"
+         ]
+        ],
+        "reward": 0.0,
+        "digest": "b1595d37debc2847"
+       }
+      ]
+     }
+    },
+    {
+     "id": "user-report/weak_verifier/3",
+     "task": "user-report",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier still passes after delete:count.txt",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "delete:count.txt",
+        "script": "#!/bin/bash\nset -e\ncd /app\ngrep ':admin$' users.txt | cut -d: -f1 > admins.txt\ngrep -c . users.txt > count.txt\n",
+        "perturb": [
+         [
+          "delete",
+          "count.txt"
+         ]
+        ],
+        "reward": 1.0,
+        "digest": "ca0c3375588fe569"
+       }
+      ]
+     }
+    },
+    {
+     "id": "user-report/weak_verifier/4",
+     "task": "user-report",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier still passes after truncate:count.txt",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "truncate:count.txt",
+        "script": "#!/bin/bash\nset -e\ncd /app\ngrep ':admin$' users.txt | cut -d: -f1 > admins.txt\ngrep -c . users.txt > count.txt\n",
+        "perturb": [
+         [
+          "truncate",
+          "count.txt"
+         ]
+        ],
+        "reward": 1.0,
+        "digest": "77cd523eafe68e52"
+       }
+      ]
+     }
+    },
+    {
+     "id": "user-report/weak_verifier/5",
+     "task": "user-report",
+     "defect": "weak_verifier",
+     "confidence": "confirmed",
+     "message": "verifier still passes after append_line:count.txt",
+     "evidence": {
+      "witnesses": [
+       {
+        "id": "append_line:count.txt",
+        "script": "#!/bin/bash\nset -e\ncd /app\ngrep ':admin$' users.txt | cut -d: -f1 > admins.txt\ngrep -c . users.txt > count.txt\n",
+        "perturb": [
+         [
+          "append_line",
+          "count.txt"
+         ]
+        ],
+        "reward": 1.0,
+        "digest": "4c763a792a7f7d73"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
