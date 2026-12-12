@@ -89,6 +89,11 @@ def build_payload(zip_path: Path, plan: TaskPlan, control_path: str | None, repe
         "timeout_s": plan.timeout_s, "test_paths": plan.tests, "pythonpath": [sol_dir, ""], "workdir": "ws",
         "env": {"EVALFORGE_REPEAT_INDEX": str(repeat_index)}, "max_log_bytes": max_log_bytes,
     }
+    return pack_payload(job, want)
+
+
+def pack_payload(job: dict, files: dict[str, bytes]) -> bytes:
+    """Deterministic TAR of job.json plus workspace files, as the trusted in-image entrypoint expects."""
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w", format=tarfile.PAX_FORMAT) as tf:
         def put(name: str, data: bytes) -> None:
@@ -96,8 +101,8 @@ def build_payload(zip_path: Path, plan: TaskPlan, control_path: str | None, repe
             ti.size, ti.mode, ti.mtime, ti.uid, ti.gid = len(data), 0o644, 0, 0, 0
             tf.addfile(ti, io.BytesIO(data))
         put("job.json", json.dumps(job).encode())
-        for name in sorted(want):
-            put(f"ws/{name}", want[name])
+        for name in sorted(files):
+            put(f"ws/{name}", files[name])
     data = buf.getvalue()
     if len(data) > MAX_PAYLOAD_BYTES:
         raise IntegrityError("sandbox payload exceeds size limit")
