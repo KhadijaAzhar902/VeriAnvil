@@ -127,6 +127,7 @@ def make_zip(files: dict[str, str | bytes]) -> bytes:
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in sorted(files.items()):
             zi = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))  # fixed timestamp => deterministic bytes
+            zi.create_system = 0  # else bytes and allowlisted hashes differ by OS
             zi.compress_type = zipfile.ZIP_DEFLATED
             zi.external_attr = 0o100644 << 16
             z.writestr(zi, data)
@@ -261,6 +262,7 @@ def _zip_with(entries: list[tuple[zipfile.ZipInfo, bytes]]) -> bytes:
 
 def _zi(name: str, mode: int = 0o100644, compress=zipfile.ZIP_DEFLATED) -> zipfile.ZipInfo:
     zi = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+    zi.create_system = 0  # else bytes and allowlisted hashes differ by OS
     zi.external_attr = mode << 16
     zi.compress_type = compress
     return zi

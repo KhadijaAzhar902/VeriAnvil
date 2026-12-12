@@ -37,6 +37,7 @@ def make_zip(files: dict[str, str | bytes]) -> bytes:
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
         for name, data in sorted(files.items()):
             zi = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            zi.create_system = 0  # else bytes and allowlisted hashes differ by OS
             zi.compress_type = zipfile.ZIP_STORED
             zi.external_attr = 0o100644 << 16
             z.writestr(zi, data)
