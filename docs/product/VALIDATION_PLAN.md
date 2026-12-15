@@ -1,5 +1,7 @@
 # Experimental validation plan
 
+> **Context:** a research note written during an early commercial-validation phase. Statements about competitors and markets reflect sources read at the time and are not product claims. The project is now open source; see [PROJECT_CLOSURE.md](PROJECT_CLOSURE.md) for what the experiments did and did not show.
+
 Date: 2026-12-12. Purpose: decide, with measurements, whether execution-backed verifier auditing adds value beyond existing tools. **No experiment below has been run.** All thresholds are proposed starting points, set before seeing results; change them only with a recorded reason.
 
 ## 1. Rules of engagement

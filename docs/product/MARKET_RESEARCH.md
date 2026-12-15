@@ -1,5 +1,7 @@
 # Market research: independent benchmark quality assurance
 
+> **Context:** a research note written during an early commercial-validation phase. Statements about competitors and markets reflect sources read at the time and are not product claims. The project is now open source; see [PROJECT_CLOSURE.md](PROJECT_CLOSURE.md) for what the experiments did and did not show.
+
 Research date: 2026-12-12. Scope: market and technical research only; no code was changed, no company was contacted, no paid API was called.
 
 ## 0. How to read this document

@@ -1,5 +1,7 @@
 # Competitive analysis: VeriAnvil v0.5.0 versus the field
 
+> **Context:** a research note written during an early commercial-validation phase. Statements about competitors and markets reflect sources read at the time and are not product claims. The project is now open source; see [PROJECT_CLOSURE.md](PROJECT_CLOSURE.md) for what the experiments did and did not show.
+
 Companion to [MARKET_RESEARCH.md](MARKET_RESEARCH.md) (evidence IDs E1-E13 refer to it). Date: 2026-12-12.
 
 Legend for competitor columns: **Y** = confirmed on a primary page; **P** = partial / indirect; **?** = not found in what I read (does *not* mean absent); **N** = the source states it is out of scope.

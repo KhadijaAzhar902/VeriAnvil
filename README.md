@@ -2,21 +2,49 @@
 
 **Test the tests. Trust the results.**
 
-AI benchmark integrity infrastructure: continuous, independent quality assurance for AI benchmarks, datasets and verifiers.
-It works alongside evaluation tools such as Harbor and does not replace them.
+An open-source research prototype for **AI benchmark integrity**: checking whether benchmark tasks, verifiers and rubrics are sound before anyone trusts the scores. It works alongside evaluation tools such as Harbor and does not replace them.
 
-**Status: prototype.** Not production ready; see the limits below.
+> **Status: prototype, not production ready.** Read the research findings below before relying on any claim.
 
-The platform underneath is at Phase 5 (regression intelligence, analytics and quality gates).
-Static QC (Phase 2) never executes uploaded code. Phase 3 adds Docker-sandboxed oracle / negative-control validation for allow-listed synthetic fixtures only (see docs/EXECUTION.md); Phase 4 evaluates models against those benchmarks (see docs/EVALUATION.md); everything is demonstrable with the deterministic mock provider.
+![Overview, light theme](docs/screenshots/overview-light-desktop.png)
+![Evaluation, dark theme](docs/screenshots/evaluation-dark-desktop.png)
 
-## What works today
-- Secure ZIP ingestion with a versioned manifest schema, checksums and immutable benchmark versions ([docs/INGESTION.md](docs/INGESTION.md), [docs/MANIFEST.md](docs/MANIFEST.md)).
-- A 53-rule static QC engine producing structured, evidence-carrying findings (confirmed defects vs heuristic warnings) and a deterministic GO / REVIEW / NO-GO verdict ([docs/QC_RULES.md](docs/QC_RULES.md)).
-- Asynchronous QC through Celery with idempotent runs, bounded retries and persistent history.
-- Web UI: drag-and-drop upload with validation feedback, version history, live run progress, findings explorer, downloadable JSON report, rule catalogue.
-- Prototype verifier audit for Harbor-layout Python tasks: is the verifier too lenient, too strict or flaky? ([docs/AUDIT.md](docs/AUDIT.md), [first experiment](docs/product/EXPERIMENT_1.md)). It cannot yet audit any surveyed public agent benchmark ([second experiment](docs/product/EXPERIMENT_2.md)).
-- Real-task study on Terminal-Bench 4.0 and 4.1 ([EXPERIMENT_3](docs/product/EXPERIMENT_3.md), [3B](docs/product/EXPERIMENT_3B.md)): the targeted probes reproduced 8 verifier gaps that the maintainers had **already fixed** (known-defect reproduction), and found **0 new defects**. The standalone-product thesis is closed ([closure and reopen conditions](docs/product/PROJECT_CLOSURE.md)). Nothing here claims defect discovery.
+The interface has Light, Dark and System themes. A read-only public demo is designed but not deployed yet ([docs/DEMO.md](docs/DEMO.md)).
+
+## What it does today
+- **Ingestion:** secure ZIP upload with a versioned manifest, checksums and immutable benchmark versions ([docs/INGESTION.md](docs/INGESTION.md), [docs/MANIFEST.md](docs/MANIFEST.md)). Uploaded packages are never executed.
+- **Static QC:** 53 rules producing evidence-carrying findings (confirmed defects versus heuristic warnings) and a deterministic GO / REVIEW / NO-GO verdict ([docs/QC_RULES.md](docs/QC_RULES.md)).
+- **Verifier audit prototype:** perturbs oracle output and checks whether the verifier is too lenient, too strict or flaky, for Harbor-layout tasks ([docs/AUDIT.md](docs/AUDIT.md)).
+- **Sandboxed execution** of allow-listed synthetic fixtures only, **LLM evaluation** with a deterministic mock provider, **regression intelligence** and quality gates ([docs/EXECUTION.md](docs/EXECUTION.md), [docs/EVALUATION.md](docs/EVALUATION.md), [docs/REGRESSION.md](docs/REGRESSION.md)).
+- **Web UI and CLI** over a FastAPI backend; metrics for Prometheus.
+
+## Research findings (honest summary)
+Three experiments tested whether this could find real defects in public benchmarks.
+
+| Experiment | Result |
+|---|---|
+| 1. Synthetic Python tasks | Works on author-written fixtures. The numbers overstate real accuracy (same author). [Report](docs/product/EXPERIMENT_1.md) |
+| 2. Public benchmark compatibility | Could not run any surveyed public agent benchmark as built. [Report](docs/product/EXPERIMENT_2.md) |
+| 3 and 3B. Real Terminal-Bench 4.0 vs 4.1 tasks, in an isolated VM | 3 of 6 task pairs ran end to end; 3 were inconclusive for infrastructure reasons. Generic mutation found **0 real defects** in 12 survivors. Eight targeted probes **reproduced 8 verifier gaps that the maintainers had already fixed** (known-defect reproduction). **0 new defects were discovered.** [3](docs/product/EXPERIMENT_3.md), [3B](docs/product/EXPERIMENT_3B.md), [closure](docs/product/PROJECT_CLOSURE.md) |
+
+What this does **not** show: that the tool finds defects that maintainers have not found. The probes were designed after reading fix history, by one author, on a small sample. No commercial or competitive claim is made. Reusable parts (a sealed-VM executor, a two-verifier judge, the probe families) are listed in the closure document.
+
+## Architecture
+```mermaid
+flowchart LR
+  U[Browser] --> W[Next.js UI :3000]
+  W --> A[FastAPI :8000]
+  A --> P[(PostgreSQL)]
+  A --> R[(Redis)]
+  R --> QC[QC worker]
+  R --> EX[Exec worker]
+  R --> EV[Eval worker]
+  QC --> P
+  EX --> S[Network-less Docker sandbox\nallow-listed fixtures only]
+  EV --> M[Mock / optional LLM provider\nbillable calls off by default]
+  A --> PR[Prometheus /metrics]
+```
+Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Isolation for third-party experiments: [docs/product/EXECUTION_SECURITY.md](docs/product/EXECUTION_SECURITY.md).
 
 ## Stack
 FastAPI · SQLAlchemy 2 + Alembic · PostgreSQL 16 · Celery + Redis 7 · Next.js 15 (TypeScript, Tailwind 4) · Prometheus · Docker Compose · pytest · GitHub Actions.
@@ -83,3 +111,9 @@ Details: [docs/EVALUATION.md](docs/EVALUATION.md). New service: `eval-worker` (q
 Version diff by stable finding fingerprints, immutable evaluation baselines, regression detection with explicit handling of incomparable / missing / insufficient data, quality gates (PASS / FAIL / INCONCLUSIVE), the `evalforge check` CLI for CI, analytics with JSON / CSV / HTML reports.
 UI: `/regression`, `/regression/versions`, `/gates`, `/analytics`. Details and CLI exit codes: [docs/REGRESSION.md](docs/REGRESSION.md); changes: [CHANGELOG.md](CHANGELOG.md).
 Security: generated code runs in the sandbox only for predefined mock outputs (`MODEL_CODE_EXEC_PROVIDERS=mock`). CORS origins are configured with `CORS_ORIGINS` (default: `localhost` and `127.0.0.1` on port 3000).
+
+## Licence
+This project is not affiliated with Harbor or Terminal-Bench. No licence file has been added yet. Until one is, the default is "all rights reserved". Apache-2.0 is recommended; see [docs/PUBLICATION_AUDIT.md](docs/PUBLICATION_AUDIT.md). The synthetic samples are original. Third-party material is limited to short, attributed excerpts of Apache-2.0 Terminal-Bench code in `experiments/diff3/results/`.
+
+## Contributing and security
+[CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)

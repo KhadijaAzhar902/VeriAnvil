@@ -1,5 +1,7 @@
 # Product strategy: independent benchmark quality assurance
 
+> **Context:** a research note written during an early commercial-validation phase. Statements about competitors and markets reflect sources read at the time and are not product claims. The project is now open source; see [PROJECT_CLOSURE.md](PROJECT_CLOSURE.md) for what the experiments did and did not show.
+
 > **Current name and positioning (2026-12-12).** VeriAnvil: *Test the tests. Trust the results.* AI benchmark integrity
 > infrastructure; continuous, independent quality assurance for AI benchmarks, datasets and verifiers. Focus: verifier
 > quality assurance for Harbor-compatible benchmarks. It integrates with existing evaluation tools and does not replace them.

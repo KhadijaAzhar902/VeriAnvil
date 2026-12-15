@@ -22,4 +22,4 @@ samples/malicious/
 *.key
 *.sql
 *.dump
-.claude/settings.local.json
+.claude/

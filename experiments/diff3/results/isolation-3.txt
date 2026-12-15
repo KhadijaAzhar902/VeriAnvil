@@ -1,6 +1,6 @@
 ok  host loopback 10.0.2.2:445 (SMB): blocked (want blocked)
 ok  host loopback 10.0.2.2:5433: blocked (want blocked)
-ok  host LAN address 192.168.100.117:445: blocked (want blocked)
+ok  host LAN address <host-lan-ip>:445: blocked (want blocked)
 ok  cloud metadata 169.254.169.254:80: blocked (want blocked)
 ok  host over IPv6 fec0::2:445: blocked (want blocked)
 ok  internet 1.1.1.1:443: blocked (want blocked)
