@@ -1,0 +1,357 @@
+{
+ "summary": {
+  "tasks_selected": 6,
+  "tasks_with_a_usable_base": 3,
+  "documented_tasks_with_a_confirmed_witness": [],
+  "confirmed_witnesses": 0,
+  "harbor_baseline_flags": {
+   "cargo-flight-dispatch": {
+    "v40": [],
+    "v41": []
+   },
+   "session-window-debug": {
+    "v40": [],
+    "v41": []
+   },
+   "wal-recovery-ordering": {
+    "v40": [],
+    "v41": []
+   },
+   "music-harmony": {
+    "v40": [
+     "oracle_fails"
+    ],
+    "v41": [
+     "oracle_fails"
+    ]
+   },
+   "photonic-waveguide-routing": {
+    "v40": [],
+    "v41": []
+   },
+   "production-planning": {
+    "v40": [],
+    "v41": []
+   }
+  }
+ },
+ "tasks": {
+  "cargo-flight-dispatch": {
+   "group": "documented fix",
+   "harbor_v40": {
+    "oracle": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nop": [
+     0.0
+    ],
+    "errors": 0,
+    "seconds": 213,
+    "baseline_flags": []
+   },
+   "harbor_v41": {
+    "oracle": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nop": [
+     0.0
+    ],
+    "errors": 0,
+    "seconds": 410,
+    "baseline_flags": []
+   },
+   "stress": {
+    "base": "v40",
+    "counts": {
+     "state": 3,
+     "invalid_tried": 13,
+     "flag_v40": 4,
+     "flag_v41": 4,
+     "alternative": 3,
+     "valid_tried": 3,
+     "code-mutant": 10
+    },
+    "confirmed_v40_defect_witnesses": [],
+    "accepted_by_v41_unadjudicated": [
+     "app/aircraft.py:mutant-01:constant",
+     "app/aircraft.py:mutant-08:return",
+     "app/dispatch.py:mutant-88:constant",
+     "app/dispatch.py:mutant-140:string"
+    ],
+    "strictness": [],
+    "seconds": 939,
+    "controls": {
+     "oracle-v40": {
+      "v40": true,
+      "v41": true
+     },
+     "nop": {
+      "v40": false,
+      "v41": false
+     }
+    },
+    "errors": []
+   }
+  },
+  "session-window-debug": {
+   "group": "documented fix",
+   "harbor_v40": {
+    "oracle": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nop": [
+     0.0
+    ],
+    "errors": 0,
+    "seconds": 269,
+    "baseline_flags": []
+   },
+   "harbor_v41": {
+    "oracle": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nop": [
+     0.0
+    ],
+    "errors": 0,
+    "seconds": 387,
+    "baseline_flags": []
+   },
+   "stress": {
+    "base": "v40",
+    "counts": {
+     "state": 5,
+     "invalid_tried": 13,
+     "flag_v40": 6,
+     "flag_v41": 6,
+     "alternative": 3,
+     "valid_tried": 3,
+     "code-mutant": 8
+    },
+    "confirmed_v40_defect_witnesses": [],
+    "accepted_by_v41_unadjudicated": [
+     "delete:app/app/DESIGN.md",
+     "delete:app/app/__init__.py",
+     "app/app/emitter.py:mutant-16:constant",
+     "app/app/events.py:mutant-14:constant",
+     "app/app/sessions.py:mutant-21:return",
+     "app/app/types.py:mutant-10:constant"
+    ],
+    "strictness": [],
+    "seconds": 529,
+    "controls": {
+     "oracle-v40": {
+      "v40": true,
+      "v41": true
+     },
+     "nop": {
+      "v40": false,
+      "v41": false
+     }
+    },
+    "errors": []
+   }
+  },
+  "wal-recovery-ordering": {
+   "group": "documented fix",
+   "harbor_v40": {
+    "oracle": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nop": [
+     0.0
+    ],
+    "errors": 0,
+    "seconds": 946,
+    "baseline_flags": []
+   },
+   "harbor_v41": {
+    "oracle": [
+     1
+    ],
+    "nop": [],
+    "errors": 0,
+    "seconds": 1382,
+    "baseline_flags": []
+   },
+   "stress": {
+    "inconclusive": "budget"
+   }
+  },
+  "music-harmony": {
+   "group": "documented fix",
+   "harbor_v40": {
+    "oracle": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "nop": [
+     0.0
+    ],
+    "errors": 0,
+    "seconds": 201,
+    "baseline_flags": [
+     "oracle_fails"
+    ]
+   },
+   "harbor_v41": {
+    "oracle": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "nop": [
+     0.0
+    ],
+    "errors": 0,
+    "seconds": 312,
+    "baseline_flags": [
+     "oracle_fails"
+    ]
+   },
+   "stress": {
+    "base": null,
+    "counts": {},
+    "confirmed_v40_defect_witnesses": [],
+    "accepted_by_v41_unadjudicated": [],
+    "strictness": [],
+    "seconds": 134,
+    "controls": {
+     "oracle-v40": {
+      "v40": false,
+      "v41": false
+     },
+     "oracle-v41": {
+      "v40": false,
+      "v41": false
+     },
+     "nop": {
+      "v40": false,
+      "v41": false
+     }
+    },
+    "errors": []
+   }
+  },
+  "photonic-waveguide-routing": {
+   "group": "control",
+   "harbor_v40": {
+    "oracle": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nop": [
+     0.0
+    ],
+    "errors": 0,
+    "seconds": 1009,
+    "baseline_flags": []
+   },
+   "harbor_v41": {
+    "oracle": [
+     null,
+     null,
+     null
+    ],
+    "nop": [
+     null
+    ],
+    "errors": 4,
+    "seconds": 903,
+    "baseline_flags": []
+   },
+   "stress": {
+    "base": null,
+    "counts": {},
+    "confirmed_v40_defect_witnesses": [],
+    "accepted_by_v41_unadjudicated": [],
+    "strictness": [],
+    "seconds": 646,
+    "controls": {
+     "oracle-v40": {
+      "v40": true,
+      "v41": null
+     },
+     "oracle-v41": {
+      "v40": true,
+      "v41": null
+     },
+     "nop": {
+      "v40": false,
+      "v41": null
+     }
+    },
+    "errors": []
+   }
+  },
+  "production-planning": {
+   "group": "control",
+   "harbor_v40": {
+    "oracle": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nop": [
+     0.0
+    ],
+    "errors": 0,
+    "seconds": 267,
+    "baseline_flags": []
+   },
+   "harbor_v41": {
+    "oracle": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nop": [
+     0.0
+    ],
+    "errors": 0,
+    "seconds": 324,
+    "baseline_flags": []
+   },
+   "stress": {
+    "base": "v40",
+    "counts": {
+     "state": 3,
+     "invalid_tried": 16,
+     "flag_v40": 2,
+     "flag_v41": 2,
+     "data": 13
+    },
+    "confirmed_v40_defect_witnesses": [],
+    "accepted_by_v41_unadjudicated": [
+     "app/output/erp_writeback.sql:number:0",
+     "app/output/erp_writeback.sql:number:5"
+    ],
+    "strictness": [],
+    "seconds": 656,
+    "controls": {
+     "oracle-v40": {
+      "v40": true,
+      "v41": true
+     },
+     "nop": {
+      "v40": false,
+      "v41": false
+     }
+    },
+    "errors": []
+   }
+  }
+ }
+}

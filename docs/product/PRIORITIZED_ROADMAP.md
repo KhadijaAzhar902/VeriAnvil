@@ -2,6 +2,18 @@
 
 Date: 2026-12-12. Companion to [PRODUCT_STRATEGY.md](PRODUCT_STRATEGY.md) and [VALIDATION_PLAN.md](VALIDATION_PLAN.md). Sizes are rough engineer-weeks for one developer and are my estimates, not measurements. Order is driven by (a) whether the item tests a hypothesis cheaply, (b) dependency on safe execution, (c) evidence of value.
 
+## Update after Experiment 3 (2026-12-15): proposed, awaiting review
+
+Result: 3 of 6 Terminal-Bench pairs ran end to end, 0 confirmed defect witnesses, 3 inconclusive for infrastructure reasons ([EXPERIMENT_3.md](EXPERIMENT_3.md)). The stop gate (five confirmed, baseline-missed defects) is **not met**.
+
+Next, in order, and stop if the gate still fails:
+1. Fix the blockers: CPU model for the VM, pre-stage solve-time dependencies in the prep phase, per-task budgets with a longer limit for slow verifiers (about 1 day).
+2. Hand-adjudicate the 12 surviving candidates (about half a day, needs a reviewer other than the tool author).
+3. Add perturbations aimed at instruction-to-verifier mismatch, the largest class in the public audit (57 percent of defects there), then re-run the six pairs once.
+4. Gate: at least five independently confirmed defects missed by oracle plus nop. If not met, take option D.
+
+Frozen until then: dashboards, hosted offering, any new benchmark adapters.
+
 ## Update after Experiment 2 (2026-12-12): proposed, awaiting review
 
 See [EXPERIMENT_2.md](EXPERIMENT_2.md). Proposed focus: Harbor-format terminal tasks, audited by authors before

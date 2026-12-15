@@ -16,7 +16,9 @@ CONTROLS = ("photonic-waveguide-routing", "production-planning")
 
 
 def main(results: Path) -> None:
-    baseline = json.loads((results / "baseline.json").read_text("utf-8"))
+    raw = json.loads((results / "baseline.json").read_text("utf-8"))
+    # interrupted attempts stay in baseline.json and attempts.md; scoring uses the latest row per run key
+    baseline = list({(r["task"], r["version"], r["agent"], r["attempt"]): r for r in raw}.values())
     tasks: dict = {}
     for name in (*DOCUMENTED, *CONTROLS):
         row: dict = {"group": "documented fix" if name in DOCUMENTED else "control"}
@@ -32,6 +34,10 @@ def main(results: Path) -> None:
         path = results / f"stress-{name}.json"
         if path.exists():
             s = json.loads(path.read_text("utf-8"))
+            if "candidates" not in s:  # budget marker written by batch.sh
+                row["stress"] = {"inconclusive": s.get("inconclusive", "no candidates")}
+                tasks[name] = row
+                continue
             n: Counter = Counter()
             confirmed, open_41, strict = [], [], []
             for c in s["candidates"]:
@@ -58,7 +64,7 @@ def main(results: Path) -> None:
                              "controls": {k: {v: x[v]["accepted"] for v in ("v40", "v41")} for k, x in s["controls"].items()},
                              "errors": s["errors"]}
         tasks[name] = row
-    done = [t for t in tasks.values() if "stress" in t]
+    done = [t for t in tasks.values() if "stress" in t and "base" in t["stress"]]
     summary = {
         "tasks_selected": len(tasks),
         "tasks_with_a_usable_base": sum(t["stress"]["base"] is not None for t in done),

@@ -1,0 +1,59 @@
+{
+ "task": "music-harmony",
+ "base": null,
+ "controls": {
+  "oracle-v40": {
+   "artifacts": [],
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 3.5,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 38.6,
+    "tail": ""
+   }
+  },
+  "oracle-v41": {
+   "artifacts": [],
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 3.6,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 29.9,
+    "tail": ""
+   }
+  },
+  "nop": {
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 1.8,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 16.7,
+    "tail": ""
+   }
+  }
+ },
+ "candidates": [],
+ "errors": [],
+ "seconds": 134
+}

@@ -297,5 +297,309 @@
   "error": null,
   "seconds": 1382,
   "trial": "/home/runner/jobs/v41-wal-recovery-ordering-oracle-0/wal-recovery-ordering__bJAV98t"
+ },
+ {
+  "task": "music-harmony",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 0,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 61,
+  "trial": "/home/runner/jobs/v40-music-harmony-oracle-0/music-harmony__q5WbPxc"
+ },
+ {
+  "task": "music-harmony",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 1,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 50,
+  "trial": "/home/runner/jobs/v40-music-harmony-oracle-1/music-harmony__sPuQdcH"
+ },
+ {
+  "task": "music-harmony",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 2,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 48,
+  "trial": "/home/runner/jobs/v40-music-harmony-oracle-2/music-harmony__TrgxViz"
+ },
+ {
+  "task": "music-harmony",
+  "version": "v40",
+  "agent": "nop",
+  "attempt": 0,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 42,
+  "trial": "/home/runner/jobs/v40-music-harmony-nop-0/music-harmony__MCMtc5T"
+ },
+ {
+  "task": "music-harmony",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 0,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 82,
+  "trial": "/home/runner/jobs/v41-music-harmony-oracle-0/music-harmony__fLbcdLV"
+ },
+ {
+  "task": "music-harmony",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 1,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 83,
+  "trial": "/home/runner/jobs/v41-music-harmony-oracle-1/music-harmony__RW3MbGD"
+ },
+ {
+  "task": "music-harmony",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 2,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 72,
+  "trial": "/home/runner/jobs/v41-music-harmony-oracle-2/music-harmony__TJYzFgZ"
+ },
+ {
+  "task": "music-harmony",
+  "version": "v41",
+  "agent": "nop",
+  "attempt": 0,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 75,
+  "trial": "/home/runner/jobs/v41-music-harmony-nop-0/music-harmony__bBPtVsX"
+ },
+ {
+  "task": "photonic-waveguide-routing",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 0,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 283,
+  "trial": "/home/runner/jobs/v40-photonic-waveguide-routing-oracle-0/photonic-waveguide-routing__VoLcsEN"
+ },
+ {
+  "task": "photonic-waveguide-routing",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 1,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 302,
+  "trial": "/home/runner/jobs/v40-photonic-waveguide-routing-oracle-1/photonic-waveguide-routing__4FqRJ2Q"
+ },
+ {
+  "task": "photonic-waveguide-routing",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 2,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 362,
+  "trial": "/home/runner/jobs/v40-photonic-waveguide-routing-oracle-2/photonic-waveguide-routing__baKMxbW"
+ },
+ {
+  "task": "photonic-waveguide-routing",
+  "version": "v40",
+  "agent": "nop",
+  "attempt": 0,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 62,
+  "trial": "/home/runner/jobs/v40-photonic-waveguide-routing-nop-0/photonic-waveguide-routing__uhKfo6v"
+ },
+ {
+  "task": "photonic-waveguide-routing",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 0,
+  "reward": null,
+  "rewards": null,
+  "error": "No reward file found at /home/runner/jobs/v41-photonic-waveguide-routing-oracle-0/photonic-waveguide-routing__R5RunkK/verifier/reward.txt or /home/runner/jobs/v41-photonic-waveguide-routing-oracle-0/photonic-waveguide-routing__R5RunkK/verifier/reward.json",
+  "seconds": 333,
+  "trial": "/home/runner/jobs/v41-photonic-waveguide-routing-oracle-0/photonic-waveguide-routing__R5RunkK"
+ },
+ {
+  "task": "photonic-waveguide-routing",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 1,
+  "reward": null,
+  "rewards": null,
+  "error": "No reward file found at /home/runner/jobs/v41-photonic-waveguide-routing-oracle-1/photonic-waveguide-routing__ypgn7n9/verifier/reward.txt or /home/runner/jobs/v41-photonic-waveguide-routing-oracle-1/photonic-waveguide-routing__ypgn7n9/verifier/reward.json",
+  "seconds": 298,
+  "trial": "/home/runner/jobs/v41-photonic-waveguide-routing-oracle-1/photonic-waveguide-routing__ypgn7n9"
+ },
+ {
+  "task": "photonic-waveguide-routing",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 2,
+  "reward": null,
+  "rewards": null,
+  "error": "No reward file found at /home/runner/jobs/v41-photonic-waveguide-routing-oracle-2/photonic-waveguide-routing__KEkjHSh/verifier/reward.txt or /home/runner/jobs/v41-photonic-waveguide-routing-oracle-2/photonic-waveguide-routing__KEkjHSh/verifier/reward.json",
+  "seconds": 219,
+  "trial": "/home/runner/jobs/v41-photonic-waveguide-routing-oracle-2/photonic-waveguide-routing__KEkjHSh"
+ },
+ {
+  "task": "photonic-waveguide-routing",
+  "version": "v41",
+  "agent": "nop",
+  "attempt": 0,
+  "reward": null,
+  "rewards": null,
+  "error": "No reward file found at /home/runner/jobs/v41-photonic-waveguide-routing-nop-0/photonic-waveguide-routing__4Di3MYx/verifier/reward.txt or /home/runner/jobs/v41-photonic-waveguide-routing-nop-0/photonic-waveguide-routing__4Di3MYx/verifier/reward.json",
+  "seconds": 53,
+  "trial": "/home/runner/jobs/v41-photonic-waveguide-routing-nop-0/photonic-waveguide-routing__4Di3MYx"
+ },
+ {
+  "task": "production-planning",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 0,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 86,
+  "trial": "/home/runner/jobs/v40-production-planning-oracle-0/production-planning__AiTBeve"
+ },
+ {
+  "task": "production-planning",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 1,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 69,
+  "trial": "/home/runner/jobs/v40-production-planning-oracle-1/production-planning__b6DGKW4"
+ },
+ {
+  "task": "production-planning",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 2,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 73,
+  "trial": "/home/runner/jobs/v40-production-planning-oracle-2/production-planning__wNpsAJE"
+ },
+ {
+  "task": "production-planning",
+  "version": "v40",
+  "agent": "nop",
+  "attempt": 0,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 39,
+  "trial": "/home/runner/jobs/v40-production-planning-nop-0/production-planning__BAuv8Cc"
+ },
+ {
+  "task": "production-planning",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 0,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 79,
+  "trial": "/home/runner/jobs/v41-production-planning-oracle-0/production-planning__4w97ir3"
+ },
+ {
+  "task": "production-planning",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 1,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 86,
+  "trial": "/home/runner/jobs/v41-production-planning-oracle-1/production-planning__edbievP"
+ },
+ {
+  "task": "production-planning",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 2,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 100,
+  "trial": "/home/runner/jobs/v41-production-planning-oracle-2/production-planning__7vJRzMo"
+ },
+ {
+  "task": "production-planning",
+  "version": "v41",
+  "agent": "nop",
+  "attempt": 0,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 59,
+  "trial": "/home/runner/jobs/v41-production-planning-nop-0/production-planning__TnTN6eF"
  }
 ]

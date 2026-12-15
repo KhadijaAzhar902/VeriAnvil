@@ -1,0 +1,63 @@
+{
+ "task": "photonic-waveguide-routing",
+ "base": null,
+ "controls": {
+  "oracle-v40": {
+   "artifacts": [
+    "/app/routing_result_1.json"
+   ],
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 140.9,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": null,
+    "reward": null,
+    "exit": 1,
+    "seconds": 22.4,
+    "tail": "es/numpy/__config__.py\", line 4, in <module>\n    from numpy._core._multiarray_umath import (\n    ...<3 lines>...\n    )\n  File \"/usr/local/lib/python3.13/site-packages/numpy/_core/__init__.py\", line 24, in <module>\n    from . import multiarray\n  File \"/usr/local/lib/python3.13/site-packages/numpy/_core/multiarray.py\", line 11, in <module>\n    from . import _multiarray_umath, overrides\nRuntimeError: NumPy was built with baseline optimizations: \n(X86_V2) but your machine doesn't support:\n(X86_V2).\n"
+   }
+  },
+  "oracle-v41": {
+   "artifacts": [
+    "/app/routing_result_1.json"
+   ],
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 132.2,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": null,
+    "reward": null,
+    "exit": 1,
+    "seconds": 15.2,
+    "tail": "es/numpy/__config__.py\", line 4, in <module>\n    from numpy._core._multiarray_umath import (\n    ...<3 lines>...\n    )\n  File \"/usr/local/lib/python3.13/site-packages/numpy/_core/__init__.py\", line 24, in <module>\n    from . import multiarray\n  File \"/usr/local/lib/python3.13/site-packages/numpy/_core/multiarray.py\", line 11, in <module>\n    from . import _multiarray_umath, overrides\nRuntimeError: NumPy was built with baseline optimizations: \n(X86_V2) but your machine doesn't support:\n(X86_V2).\n"
+   }
+  },
+  "nop": {
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 1,
+    "seconds": 2.0,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": null,
+    "reward": null,
+    "exit": 1,
+    "seconds": 12.6,
+    "tail": "es/numpy/__config__.py\", line 4, in <module>\n    from numpy._core._multiarray_umath import (\n    ...<3 lines>...\n    )\n  File \"/usr/local/lib/python3.13/site-packages/numpy/_core/__init__.py\", line 24, in <module>\n    from . import multiarray\n  File \"/usr/local/lib/python3.13/site-packages/numpy/_core/multiarray.py\", line 11, in <module>\n    from . import _multiarray_umath, overrides\nRuntimeError: NumPy was built with baseline optimizations: \n(X86_V2) but your machine doesn't support:\n(X86_V2).\n"
+   }
+  }
+ },
+ "candidates": [],
+ "errors": [],
+ "seconds": 646
+}

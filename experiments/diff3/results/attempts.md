@@ -8,3 +8,9 @@ Every attempt is listed, including interrupted ones. Defect scoring uses the lat
 | 10:14-10:22 | session-window-debug | stress | complete | |
 | 10:22-~10:50 | wal-recovery-ordering | Harbor baseline | INTERRUPTED (v40 oracle 0 = 1.0, 834 s; oracle 1 in progress) | QEMU process disappeared on the host; guest disk intact. Infrastructure, not a benchmark defect |
 | 14:42-15:32 | wal-recovery-ordering | Harbor baseline (rerun, 3000 s budget) | INCONCLUSIVE, budget exceeded | v41 oracle run takes ~1380 s each, so 8 runs do not fit; v40 pair done |
+| 15:32-16:23 | wal-recovery-ordering | stress | recorded inconclusive marker (budget) | follows the baseline overrun |
+| 16:23 | music-harmony | baseline + stress | complete but INCONCLUSIVE | oracle solve.sh needs network (pip); sealed mode |
+| 16:23-17:05 | photonic-waveguide-routing | baseline + stress | complete but INCONCLUSIVE for v4.1 | VM CPU lacks x86-64-v2 (numpy); 4 Harbor errors |
+| 17:05-17:26 | production-planning | baseline + stress | complete | |
+
+Note: the QEMU process death between 10:22 and 14:42 left partial wal rows in baseline.json; score.py keeps the latest row per run key.

@@ -1,0 +1,351 @@
+{
+ "task": "production-planning",
+ "base": "v40",
+ "controls": {
+  "oracle-v40": {
+   "artifacts": [
+    "/app/output/erp_writeback.sql",
+    "/app/output/mes_writeback.sql",
+    "/app/output/wms_writeback.sql"
+   ],
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 14.7,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 26.0,
+    "tail": ""
+   }
+  },
+  "nop": {
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 5.4,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 10.9,
+    "tail": ""
+   }
+  }
+ },
+ "candidates": [
+  {
+   "id": "delete:app/output/erp_writeback.sql",
+   "kind": "state",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 5.3,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 14.0,
+    "tail": ""
+   }
+  },
+  {
+   "id": "delete:app/output/mes_writeback.sql",
+   "kind": "state",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 9.4,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 22.5,
+    "tail": ""
+   }
+  },
+  {
+   "id": "delete:app/output/wms_writeback.sql",
+   "kind": "state",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 9.6,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 19.2,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/output/erp_writeback.sql:drop-statement:0",
+   "kind": "data",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 6.0,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 15.8,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/output/erp_writeback.sql:drop-statement:2",
+   "kind": "data",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 13.8,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 24.5,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/output/erp_writeback.sql:drop-statement:4",
+   "kind": "data",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 9.9,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 19.5,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/output/erp_writeback.sql:drop-statement:6",
+   "kind": "data",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 13.2,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 29.9,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/output/erp_writeback.sql:drop-statement:9",
+   "kind": "data",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 16.3,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 40.9,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/output/erp_writeback.sql:drop-statement:11",
+   "kind": "data",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 14.8,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 29.4,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/output/erp_writeback.sql:number:0",
+   "kind": "data",
+   "expected": "fail",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 13.5,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 28.6,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/output/erp_writeback.sql:number:3",
+   "kind": "data",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 12.3,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 28.8,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/output/erp_writeback.sql:number:5",
+   "kind": "data",
+   "expected": "fail",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 9.4,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 21.3,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/output/erp_writeback.sql:number:7",
+   "kind": "data",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 10.4,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 21.1,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/output/mes_writeback.sql:drop-statement:2",
+   "kind": "data",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 9.8,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 21.6,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/output/mes_writeback.sql:drop-statement:4",
+   "kind": "data",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 10.0,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 19.6,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/output/mes_writeback.sql:drop-statement:6",
+   "kind": "data",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 14.7,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 29.6,
+    "tail": ""
+   }
+  }
+ ],
+ "errors": [],
+ "seconds": 656
+}

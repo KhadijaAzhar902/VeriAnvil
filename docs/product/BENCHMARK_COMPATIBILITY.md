@@ -139,3 +139,18 @@ with 66 tasks. Neither was read here, so the TB numbers above may not reflect th
 
 Also not surveyed: SWE-bench full, SWE-bench-Live, SWE-Gym, AppWorld, LiveCodeBench (licence unclear), Aider polyglot and SWE-Lancer (no
 licence found), and the content of most Harbor registry datasets.
+
+## Measured compatibility: Terminal-Bench 4.0 / 4.1 (Experiment 3, 2026-12-15)
+
+Source: `harbor-framework/terminal-bench`, Apache-2.0. v4.0.0 commit 452bf305, v4.1.0 commit 4070d6ce. Harbor 0.28.0. Images built per task from the task Dockerfiles inside a disposable VM.
+
+| Task | Images | Sealed run | Harbor oracle/nop | VeriAnvil audit | Blocker |
+|---|---|---|---|---|---|
+| cargo-flight-dispatch | built | yes | ok | ran | none |
+| session-window-debug | built | yes | ok | ran | none |
+| production-planning | built | yes | ok | ran | none |
+| wal-recovery-ordering | built | partly | 4.0 ok, 4.1 too slow | no | verifier about 23 min per run |
+| music-harmony | built | no | oracle fails | no | solve.sh needs network (`pip install`) |
+| photonic-waveguide-routing | built | 4.0 only | 4.1 verifier cannot start | no | VM CPU lacks x86-64-v2 |
+
+Verdict: separate-verifier Terminal-Bench tasks are runnable with Harbor in a sealed VM when images are pre-built and dependencies are staged. 3 of 6 ran end to end; the other 3 are infrastructure-inconclusive, not defects.
