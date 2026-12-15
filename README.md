@@ -16,6 +16,7 @@ Static QC (Phase 2) never executes uploaded code. Phase 3 adds Docker-sandboxed 
 - Asynchronous QC through Celery with idempotent runs, bounded retries and persistent history.
 - Web UI: drag-and-drop upload with validation feedback, version history, live run progress, findings explorer, downloadable JSON report, rule catalogue.
 - Prototype verifier audit for Harbor-layout Python tasks: is the verifier too lenient, too strict or flaky? ([docs/AUDIT.md](docs/AUDIT.md), [first experiment](docs/product/EXPERIMENT_1.md)). It cannot yet audit any surveyed public agent benchmark ([second experiment](docs/product/EXPERIMENT_2.md)).
+- Real-task study on Terminal-Bench 4.0 and 4.1 ([EXPERIMENT_3](docs/product/EXPERIMENT_3.md), [3B](docs/product/EXPERIMENT_3B.md)): the targeted probes reproduced 8 verifier gaps that the maintainers had **already fixed** (known-defect reproduction), and found **0 new defects**. The standalone-product thesis is closed ([closure and reopen conditions](docs/product/PROJECT_CLOSURE.md)). Nothing here claims defect discovery.
 
 ## Stack
 FastAPI · SQLAlchemy 2 + Alembic · PostgreSQL 16 · Celery + Redis 7 · Next.js 15 (TypeScript, Tailwind 4) · Prometheus · Docker Compose · pytest · GitHub Actions.

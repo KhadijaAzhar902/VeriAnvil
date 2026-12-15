@@ -11,6 +11,7 @@ What this means for the plan:
 - Keep: the isolated execution method (sealed VM, probes), the eight-probe set, and the read-set, hard-coded-output and scan-scope probe families as internal tooling or as a module of a general harness.
 - Optional, only if you choose to spend on it: one prospective test (probes generated without reading fix history, on tasks outside this sample, adjudicated by a second person). If it yields five confirmed new defects, reopen as GO.
 - Still frozen: dashboards, hosted offering, new benchmark adapters. Outreach and interviews remain later.
+- Terminology: the eight probe results are **known-defect reproductions** (fixes already shipped in 4.1), not new discoveries. New confirmed findings: 0. Closure and reopen conditions: [PROJECT_CLOSURE.md](PROJECT_CLOSURE.md). Accepted by you on 2026-12-15; milestone closed.
 - Repo hygiene: the GitHub repo was found public on 2026-12-15 and was made private before the push; history was checked for credentials (none found; one synthetic AWS example key in a test fixture).
 
 ## Update after Experiment 2 (2026-12-12): proposed, awaiting review
