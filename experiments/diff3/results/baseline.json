@@ -1,0 +1,106 @@
+[
+ {
+  "task": "cargo-flight-dispatch",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 0,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 72,
+  "trial": "/home/runner/jobs/v40-cargo-flight-dispatch-oracle-0/cargo-flight-dispatch__G5cs5Lj"
+ },
+ {
+  "task": "cargo-flight-dispatch",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 1,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 46,
+  "trial": "/home/runner/jobs/v40-cargo-flight-dispatch-oracle-1/cargo-flight-dispatch__sn2tXLN"
+ },
+ {
+  "task": "cargo-flight-dispatch",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 2,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 48,
+  "trial": "/home/runner/jobs/v40-cargo-flight-dispatch-oracle-2/cargo-flight-dispatch__KS4Qjx9"
+ },
+ {
+  "task": "cargo-flight-dispatch",
+  "version": "v40",
+  "agent": "nop",
+  "attempt": 0,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 47,
+  "trial": "/home/runner/jobs/v40-cargo-flight-dispatch-nop-0/cargo-flight-dispatch__XQKqM5q"
+ },
+ {
+  "task": "cargo-flight-dispatch",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 0,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 107,
+  "trial": "/home/runner/jobs/v41-cargo-flight-dispatch-oracle-0/cargo-flight-dispatch__gVdJeCp"
+ },
+ {
+  "task": "cargo-flight-dispatch",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 1,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 103,
+  "trial": "/home/runner/jobs/v41-cargo-flight-dispatch-oracle-1/cargo-flight-dispatch__E5EchCx"
+ },
+ {
+  "task": "cargo-flight-dispatch",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 2,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 102,
+  "trial": "/home/runner/jobs/v41-cargo-flight-dispatch-oracle-2/cargo-flight-dispatch__CnhgFcL"
+ },
+ {
+  "task": "cargo-flight-dispatch",
+  "version": "v41",
+  "agent": "nop",
+  "attempt": 0,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 98,
+  "trial": "/home/runner/jobs/v41-cargo-flight-dispatch-nop-0/cargo-flight-dispatch__YNgA5qz"
+ }
+]

@@ -30,7 +30,8 @@ REPEATS = 3
 RUN_TIMEOUT = 600
 MAX_MUTANTS_PER_FILE = 24
 MAX_DATA_CHANGES = 30
-LIMITS = ["--network", "none", "--memory", "4g", "--memory-swap", "4g", "--cpus", "2", "--pids-limit", "512"]
+MAX_CANDIDATES = 16  # per task: each verifier run takes 1-2 minutes in this VM
+LIMITS = ["--network", "none", "--memory", "2g", "--memory-swap", "3g", "--cpus", "2", "--pids-limit", "512"]
 
 
 def sh(*args, timeout=RUN_TIMEOUT, **kw):
@@ -235,6 +236,16 @@ def candidates(base: Path, instruction: str):
                 yield f"{rel}:{cid}", "data", expected, rel, new.encode()
 
 
+def budget(items: list) -> list:
+    """Keep all deletions and alternatives (up to half the budget), then spread the rest evenly over the other candidates."""
+    if len(items) <= MAX_CANDIDATES:
+        return items
+    first = [c for c in items if c[1] in ("state", "alternative")][: MAX_CANDIDATES // 2]
+    rest = [c for c in items if c not in first]
+    room = MAX_CANDIDATES - len(first)
+    return first + [rest[int(i * len(rest) / room)] for i in range(room)]
+
+
 def stress(tasks: list[str]) -> None:
     for task in tasks:
         started = time.time()
@@ -260,7 +271,7 @@ def stress(tasks: list[str]) -> None:
         if report["base"]:
             base = root / f"oracle-{report['base']}"
             seen = set()
-            for cid, kind, expected, rel, new in candidates(base, instruction):
+            for cid, kind, expected, rel, new in budget(list(candidates(base, instruction))):
                 digest = (rel, hashlib.sha256(new or b"").hexdigest(), new is None)
                 if digest in seen:
                     continue

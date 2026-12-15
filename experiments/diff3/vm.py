@@ -19,7 +19,7 @@ HOME = Path(os.environ.get("VERIANVIL_VM", "D:/verianvil-vm"))
 QEMU = HOME / "qemu" / "qemu-system-x86_64.exe"
 DISK, SEED, KEY, PID = HOME / "disk.qcow2", HOME / "seed.iso", HOME / "id_ed25519", HOME / "qemu.pid"
 PORT = 2222
-SSH_OPTS = ["-i", str(KEY), "-o", "StrictHostKeyChecking=no", "-o", f"UserKnownHostsFile={os.devnull}",
+SSH_OPTS = ["-i", str(KEY), "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null",
             "-o", "LogLevel=ERROR", "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
             "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=4"]
 READY_DEADLINE_S, READY_ATTEMPT_S = 600, 45

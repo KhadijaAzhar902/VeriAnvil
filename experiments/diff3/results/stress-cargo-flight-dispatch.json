@@ -1,0 +1,353 @@
+{
+ "task": "cargo-flight-dispatch",
+ "base": "v40",
+ "controls": {
+  "oracle-v40": {
+   "artifacts": [
+    "/app/navigation.py",
+    "/app/aircraft.py",
+    "/app/dispatch.py",
+    "/app/requirements.txt",
+    "/app/apt-packages.txt"
+   ],
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 6.8,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 40.7,
+    "tail": ""
+   }
+  },
+  "nop": {
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 6.9,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 39.8,
+    "tail": ""
+   }
+  }
+ },
+ "candidates": [
+  {
+   "id": "delete:app/aircraft.py",
+   "kind": "state",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 9.6,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 42.2,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/aircraft.py:alt-refactor",
+   "kind": "alternative",
+   "expected": "pass",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 7.7,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 39.3,
+    "tail": ""
+   }
+  },
+  {
+   "id": "delete:app/dispatch.py",
+   "kind": "state",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 9.4,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 42.4,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/dispatch.py:alt-refactor",
+   "kind": "alternative",
+   "expected": "pass",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 7.4,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 41.4,
+    "tail": ""
+   }
+  },
+  {
+   "id": "delete:app/navigation.py",
+   "kind": "state",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 10.1,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 42.7,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/navigation.py:alt-refactor",
+   "kind": "alternative",
+   "expected": "pass",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 7.3,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 40.8,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/aircraft.py:mutant-01:constant",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 7.4,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 39.8,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/aircraft.py:mutant-08:return",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 7.6,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 40.5,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/aircraft.py:mutant-15:arithmetic",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 9.0,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 44.4,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/aircraft.py:mutant-22:compare",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 9.1,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 46.6,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/dispatch.py:mutant-30:arithmetic",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 8.4,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 45.2,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/dispatch.py:mutant-88:constant",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 8.3,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 40.4,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/dispatch.py:mutant-140:string",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 6.6,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 42.8,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/navigation.py:mutant-03:return",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 11.0,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 47.5,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/navigation.py:mutant-12:arithmetic",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 7.8,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 44.1,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/navigation.py:mutant-20:arithmetic",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 8.1,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 50.7,
+    "tail": ""
+   }
+  }
+ ],
+ "errors": [],
+ "seconds": 939
+}
