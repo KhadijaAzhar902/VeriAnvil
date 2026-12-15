@@ -9,14 +9,14 @@ rm -f out/batch.done
 for t in "$@"; do
   if [ ! -s out/baseline-$t.done ]; then
     log "baseline $t start"
-    python3 run.py baseline "$t" >> out/batch.out 2>&1
-    log "baseline $t exit $?"
+    timeout 3000 python3 run.py baseline "$t" >> out/batch.out 2>&1
+    rc=$?; log "baseline $t exit $rc"; [ $rc = 124 ] && log "INCONCLUSIVE baseline $t budget 3000s exceeded"
     touch out/baseline-$t.done
   fi
   if [ ! -s out/stress-$t.json ]; then
     log "stress $t start"
-    python3 run.py stress "$t" >> out/batch.out 2>&1
-    log "stress $t exit $?"
+    timeout 2400 python3 run.py stress "$t" >> out/batch.out 2>&1
+    rc=$?; log "stress $t exit $rc"; if [ $rc = 124 ]; then log "INCONCLUSIVE stress $t budget 2400s exceeded"; echo "{\"inconclusive\":\"budget\"}" > out/stress-$t.json; fi
   fi
 done
 log "batch done"

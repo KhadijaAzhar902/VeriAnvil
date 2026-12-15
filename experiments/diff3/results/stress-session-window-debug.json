@@ -1,0 +1,349 @@
+{
+ "task": "session-window-debug",
+ "base": "v40",
+ "controls": {
+  "oracle-v40": {
+   "artifacts": [
+    "/app/app/"
+   ],
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 8.1,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 53.5,
+    "tail": ""
+   }
+  },
+  "nop": {
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 8.4,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 51.3,
+    "tail": ""
+   }
+  }
+ },
+ "candidates": [
+  {
+   "id": "delete:app/app/DESIGN.md",
+   "kind": "state",
+   "expected": "fail",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 7.6,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 54.6,
+    "tail": ""
+   }
+  },
+  {
+   "id": "delete:app/app/__init__.py",
+   "kind": "state",
+   "expected": "fail",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 7.8,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 49.9,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/app/__init__.py:alt-refactor",
+   "kind": "alternative",
+   "expected": "pass",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 2.5,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 16.0,
+    "tail": ""
+   }
+  },
+  {
+   "id": "delete:app/app/emitter.py",
+   "kind": "state",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 1.5,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 1.6,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/app/emitter.py:alt-refactor",
+   "kind": "alternative",
+   "expected": "pass",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 2.3,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 16.7,
+    "tail": ""
+   }
+  },
+  {
+   "id": "delete:app/app/events.py",
+   "kind": "state",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 1.5,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 1.8,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/app/events.py:alt-refactor",
+   "kind": "alternative",
+   "expected": "pass",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 2.1,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 14.5,
+    "tail": ""
+   }
+  },
+  {
+   "id": "delete:app/app/gc.py",
+   "kind": "state",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 1.6,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 1.7,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/app/emitter.py:mutant-01:condition",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 2.4,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 16.3,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/app/emitter.py:mutant-16:constant",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 2.6,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 18.1,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/app/events.py:mutant-14:constant",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 2.7,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 18.5,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/app/gc.py:mutant-05:return",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 3.1,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 32.0,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/app/merger.py:mutant-03:return",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 4.0,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 44.3,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/app/sessions.py:mutant-06:condition",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 3.6,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": false,
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 25.4,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/app/sessions.py:mutant-21:return",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 2.4,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 21.0,
+    "tail": ""
+   }
+  },
+  {
+   "id": "app/app/types.py:mutant-10:constant",
+   "kind": "code-mutant",
+   "expected": "fail",
+   "v40": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 2.3,
+    "tail": ""
+   },
+   "v41": {
+    "accepted": true,
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 16.5,
+    "tail": ""
+   }
+  }
+ ],
+ "errors": [],
+ "seconds": 529
+}

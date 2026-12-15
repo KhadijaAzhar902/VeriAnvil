@@ -102,5 +102,200 @@
   "error": null,
   "seconds": 98,
   "trial": "/home/runner/jobs/v41-cargo-flight-dispatch-nop-0/cargo-flight-dispatch__YNgA5qz"
+ },
+ {
+  "task": "session-window-debug",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 0,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 86,
+  "trial": "/home/runner/jobs/v40-session-window-debug-oracle-0/session-window-debug__SGoJ2Se"
+ },
+ {
+  "task": "session-window-debug",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 1,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 86,
+  "trial": "/home/runner/jobs/v40-session-window-debug-oracle-1/session-window-debug__siSiGtZ"
+ },
+ {
+  "task": "session-window-debug",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 2,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 50,
+  "trial": "/home/runner/jobs/v40-session-window-debug-oracle-2/session-window-debug__suDDR7R"
+ },
+ {
+  "task": "session-window-debug",
+  "version": "v40",
+  "agent": "nop",
+  "attempt": 0,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 47,
+  "trial": "/home/runner/jobs/v40-session-window-debug-nop-0/session-window-debug__yFJRfEu"
+ },
+ {
+  "task": "session-window-debug",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 0,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 95,
+  "trial": "/home/runner/jobs/v41-session-window-debug-oracle-0/session-window-debug__c4oG5Hm"
+ },
+ {
+  "task": "session-window-debug",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 1,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 62,
+  "trial": "/home/runner/jobs/v41-session-window-debug-oracle-1/session-window-debug__vGrDRyj"
+ },
+ {
+  "task": "session-window-debug",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 2,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 103,
+  "trial": "/home/runner/jobs/v41-session-window-debug-oracle-2/session-window-debug__vk8uFNL"
+ },
+ {
+  "task": "session-window-debug",
+  "version": "v41",
+  "agent": "nop",
+  "attempt": 0,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 127,
+  "trial": "/home/runner/jobs/v41-session-window-debug-nop-0/session-window-debug__8ZDRmaA"
+ },
+ {
+  "task": "wal-recovery-ordering",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 0,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 834,
+  "trial": "/home/runner/jobs/v40-wal-recovery-ordering-oracle-0/wal-recovery-ordering__VSWEXF6"
+ },
+ {
+  "task": "wal-recovery-ordering",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 1,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 1336,
+  "trial": "/home/runner/jobs/v40-wal-recovery-ordering-oracle-1/wal-recovery-ordering__8XQ3nJ8"
+ },
+ {
+  "task": "wal-recovery-ordering",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 0,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 33,
+  "trial": "/home/runner/jobs/v40-wal-recovery-ordering-oracle-0/wal-recovery-ordering__VSWEXF6"
+ },
+ {
+  "task": "wal-recovery-ordering",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 1,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 15,
+  "trial": "/home/runner/jobs/v40-wal-recovery-ordering-oracle-1/wal-recovery-ordering__8XQ3nJ8"
+ },
+ {
+  "task": "wal-recovery-ordering",
+  "version": "v40",
+  "agent": "oracle",
+  "attempt": 2,
+  "reward": 1.0,
+  "rewards": {
+   "reward": 1.0
+  },
+  "error": null,
+  "seconds": 593,
+  "trial": "/home/runner/jobs/v40-wal-recovery-ordering-oracle-2/wal-recovery-ordering__vZdw4hW"
+ },
+ {
+  "task": "wal-recovery-ordering",
+  "version": "v40",
+  "agent": "nop",
+  "attempt": 0,
+  "reward": 0.0,
+  "rewards": {
+   "reward": 0.0
+  },
+  "error": null,
+  "seconds": 305,
+  "trial": "/home/runner/jobs/v40-wal-recovery-ordering-nop-0/wal-recovery-ordering__nxehrv2"
+ },
+ {
+  "task": "wal-recovery-ordering",
+  "version": "v41",
+  "agent": "oracle",
+  "attempt": 0,
+  "reward": 1,
+  "rewards": {
+   "reward": 1
+  },
+  "error": null,
+  "seconds": 1382,
+  "trial": "/home/runner/jobs/v41-wal-recovery-ordering-oracle-0/wal-recovery-ordering__bJAV98t"
  }
 ]
