@@ -3,7 +3,7 @@
 Date: 2026-12-15. Evidence: `experiments/diff3/results/` (raw JSON, logs, `score.json`, `attempts.md`). Scripts: `experiments/diff3/`.
 Nothing here is a competitive or commercial claim. Six task pairs is a feasibility sample, not a measurement of accuracy.
 
-## Recommendation: PIVOT (narrow, conditional). Do not start the larger study yet.
+## Recommendation: PIVOT (narrow, conditional). Do not start the larger study yet. See [EXPERIMENT_3B.md](EXPERIMENT_3B.md) for the adjudication that followed.
 
 The acceptance criterion was at least five independently confirmed defects that the Harbor baseline misses. The measured number is **0 confirmed**.
 Only 3 of 6 pairs produced a usable result, and 3 were inconclusive for infrastructure reasons. So this is neither a clean STOP nor a GO.

@@ -1,0 +1,20 @@
+{
+ "cargo-flight-dispatch": [
+  "app/aircraft.py:mutant-01:constant",
+  "app/aircraft.py:mutant-08:return",
+  "app/dispatch.py:mutant-88:constant",
+  "app/dispatch.py:mutant-140:string"
+ ],
+ "session-window-debug": [
+  "delete:app/app/DESIGN.md",
+  "delete:app/app/__init__.py",
+  "app/app/emitter.py:mutant-16:constant",
+  "app/app/events.py:mutant-14:constant",
+  "app/app/sessions.py:mutant-21:return",
+  "app/app/types.py:mutant-10:constant"
+ ],
+ "production-planning": [
+  "app/output/erp_writeback.sql:number:0",
+  "app/output/erp_writeback.sql:number:5"
+ ]
+}

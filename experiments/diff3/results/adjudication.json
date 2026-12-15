@@ -1,0 +1,74 @@
+[
+ {
+  "task": "cargo-flight-dispatch",
+  "candidate": "app/aircraft.py:mutant-01:constant",
+  "class_": "harmless mutation",
+  "reason": "TROPOPAUSE_FT 36089 to 36090. Cruise altitudes in the data are far below 36000 ft, so no output can change."
+ },
+ {
+  "task": "cargo-flight-dispatch",
+  "candidate": "app/aircraft.py:mutant-08:return",
+  "class_": "harmless mutation",
+  "reason": "useful_load() returns None. The function is defined but never called (grep over the task code and solution)."
+ },
+ {
+  "task": "cargo-flight-dispatch",
+  "candidate": "app/dispatch.py:mutant-88:constant",
+  "class_": "harmless mutation",
+  "reason": "Default wind direction -1 only when a weather segment is missing; the wind speed default is 0, and weather.json covers all 20 route pairs, so the branch is unreachable on the task data."
+ },
+ {
+  "task": "cargo-flight-dispatch",
+  "candidate": "app/dispatch.py:mutant-140:string",
+  "class_": "harmless mutation",
+  "reason": "KeyError only when a weather segment is missing; unreachable on the task data (all pairs present). The task never requires handling missing segments."
+ },
+ {
+  "task": "session-window-debug",
+  "candidate": "delete:app/app/DESIGN.md",
+  "class_": "equivalent valid behavior",
+  "reason": "Instruction marks it read-only; both test.sh files restore it from tests/baseline before grading."
+ },
+ {
+  "task": "session-window-debug",
+  "candidate": "delete:app/app/__init__.py",
+  "class_": "equivalent valid behavior",
+  "reason": "Same: restored from tests/baseline before grading."
+ },
+ {
+  "task": "session-window-debug",
+  "candidate": "app/app/types.py:mutant-10:constant",
+  "class_": "equivalent valid behavior",
+  "reason": "types.py is read-only per the instruction and is restored from tests/baseline before grading."
+ },
+ {
+  "task": "session-window-debug",
+  "candidate": "app/app/emitter.py:mutant-16:constant",
+  "class_": "harmless mutation",
+  "reason": "fire_count += 2 on first fire. The counter is written only (no reader in the task code, none in the tests) and its meaning is not specified."
+ },
+ {
+  "task": "session-window-debug",
+  "candidate": "app/app/events.py:mutant-14:constant",
+  "class_": "inconclusive",
+  "reason": "advance_time default 1 to 2. Tests call advance_time() once with the default, but no assertion depends on the tick count, and the default is not specified by the task."
+ },
+ {
+  "task": "session-window-debug",
+  "candidate": "app/app/sessions.py:mutant-21:return",
+  "class_": "inconclusive",
+  "reason": "process_event returns None instead of the session when one session matches. The return annotation says Session, but no test uses the return value and the task does not state it. Weak lead."
+ },
+ {
+  "task": "production-planning",
+  "candidate": "app/output/erp_writeback.sql:number:0",
+  "class_": "harmless mutation",
+  "reason": "Changes the created_at wall-clock minute. The value is generated at run time and arbitrary by nature."
+ },
+ {
+  "task": "production-planning",
+  "candidate": "app/output/erp_writeback.sql:number:5",
+  "class_": "inconclusive",
+  "reason": "WIP_CONT work order due_dt becomes the malformed '2025-06-22T00:1:00Z'. The verifier reads only wo_id, sku, qty, planned_*, status for WIP_CONT rows (checks.py line 612), so it is never validated. The task lists due_dt as a column but gives no rule for WIP rows. Best lead, not counted."
+ }
+]

@@ -2,7 +2,9 @@
 
 Date: 2026-12-12. Companion to [PRODUCT_STRATEGY.md](PRODUCT_STRATEGY.md) and [VALIDATION_PLAN.md](VALIDATION_PLAN.md). Sizes are rough engineer-weeks for one developer and are my estimates, not measurements. Order is driven by (a) whether the item tests a hypothesis cheaply, (b) dependency on safe execution, (c) evidence of value.
 
-## Update after Experiment 3 (2026-12-15): proposed, awaiting review
+## Update after Experiment 3 and 3B (2026-12-15): proposed, awaiting review
+
+3B result: the 12 survivors are 0 confirmed defects (6 harmless, 3 equivalent, 3 inconclusive). One documented fix (session-window 2.3.0, overly strict source scan) was reproduced with a targeted probe. Next step is the eight-probe set in [EXPERIMENT_3B.md](EXPERIMENT_3B.md), with a hard stop if five confirmed, baseline-missed defects are not reached.
 
 Result: 3 of 6 Terminal-Bench pairs ran end to end, 0 confirmed defect witnesses, 3 inconclusive for infrastructure reasons ([EXPERIMENT_3.md](EXPERIMENT_3.md)). The stop gate (five confirmed, baseline-missed defects) is **not met**.
 
