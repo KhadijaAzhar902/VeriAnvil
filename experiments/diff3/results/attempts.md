@@ -14,3 +14,13 @@ Every attempt is listed, including interrupted ones. Defect scoring uses the lat
 | 17:05-17:26 | production-planning | baseline + stress | complete | |
 
 Note: the QEMU process death between 10:22 and 14:42 left partial wal rows in baseline.json; score.py keeps the latest row per run key.
+
+## Experiment 3B probe runs (2026-12-15, evening)
+
+| task | phase | outcome | cause |
+|---|---|---|---|
+| session-window-debug | P-S3 (text probe) | complete | |
+| cargo / session-window | P-C1..P-C4, P-S1, P-S2 first run | 5 complete; P-C1 INVALID (tool bug: `from __future__` must come first) | probe construction error, not a verifier result; kept in probes-attempt1.* |
+| cargo | P-C1 rerun | complete | |
+| wal-recovery-ordering | P-W1 | complete (4.0 judge 780 s, 2400 s budget) | |
+Sealed isolation re-checked before the probes: 10 of 10 blocked (isolation-sealed-3.txt). The repo was found public and made private before pushing; see EXPERIMENT_3B.md.
