@@ -6,7 +6,7 @@ Date: 2026-12-15. Evidence: `experiments/diff3/results/` (`survivors.json`, `adj
 
 The rule written in advance: take option D if five independently confirmed, baseline-missed defects are not reached, or if the only confirmed defects are reproductions of fixes the maintainers already shipped.
 Result: **0 new findings. 8 known-defect reproductions.** Every confirmed gap was already repaired in Terminal-Bench 4.1, so the rule triggers on both clauses.
-This is a conclusion about the evidence, not about the technique: the targeted probes worked 8 of 8 (section 4). What is missing is any evidence that they find defects the maintainers have not found. See section 6 for the one bounded check that could change this and section 7 for feasibility.
+This is a conclusion about the evidence, not about the technique: the targeted probes worked 8 of 8 (section 4). What is missing is any evidence that they find defects the maintainers have not found. See section 5 for the one bounded check that could change this and section 6 for feasibility.
 
 Original criterion, unchanged: at least five independently confirmed defects that the Harbor baseline misses, counted as **new** findings.
 
