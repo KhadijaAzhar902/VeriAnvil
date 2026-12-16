@@ -88,3 +88,4 @@ Based on my knowledge of these services' terms; **I did not re-check them live**
 - Local end-to-end suite against a fresh stack: 12 passed.
 - GitHub Pages terms checked on 2026-12-16 (1 GB site, 100 GB per month soft bandwidth; not for commercial SaaS).
 - `backup/pre-attribution-cleanup` stays local and was not pushed.
+- Published 2026-12-16: repository made public and demo deployed. Both return HTTP 200 without authentication; the live demo passed the same 72 renders and 17 interaction checks. Private vulnerability reporting and Dependabot alerts are enabled.
