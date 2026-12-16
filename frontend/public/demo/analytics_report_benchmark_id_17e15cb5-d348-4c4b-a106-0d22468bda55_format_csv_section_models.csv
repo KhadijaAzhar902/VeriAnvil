@@ -1,0 +1,9 @@
+model,is_mock,run_id,at,n_trials,n_completed,n_scored,mean_score,pass_rate,latency_p50_ms,latency_p95_ms,tokens_in,tokens_out,trials_missing_usage
+mock/mock-average,True,be970b05-eeb0-48e4-9bff-d8e2a22e249c,2026-12-16T04:02:05.381679+00:00,6,6,6,0.725,0.5,88.5,172.5,906,228,0
+mock/mock-chatty,True,e5f51d78-bd04-4449-9a69-8a92e6b06af0,2026-12-16T04:01:54.845009+00:00,1,1,1,0.0,0.0,136.0,136.0,151,33,0
+mock/mock-expert,True,e5f51d78-bd04-4449-9a69-8a92e6b06af0,2026-12-16T04:01:54.845009+00:00,1,1,1,1.0,1.0,74.0,74.0,151,64,0
+mock/mock-expert,True,be970b05-eeb0-48e4-9bff-d8e2a22e249c,2026-12-16T04:02:05.381679+00:00,6,6,6,1.0,1.0,131.5,180.75,906,312,0
+mock/mock-expert,True,6fd8e283-611f-41fc-aa69-a40587e12253,2026-12-16T04:02:17.697587+00:00,6,6,6,1.0,1.0,131.5,180.75,906,312,0
+mock/mock-sloppy,True,6fd8e283-611f-41fc-aa69-a40587e12253,2026-12-16T04:02:17.697587+00:00,6,6,6,0.1,0.0,95.0,192.5,906,174,0
+mock/mock-slowcode,True,e5f51d78-bd04-4449-9a69-8a92e6b06af0,2026-12-16T04:01:54.845009+00:00,1,1,1,0.1,0.0,149.0,149.0,151,26,0
+mock/mock-syntax,True,e5f51d78-bd04-4449-9a69-8a92e6b06af0,2026-12-16T04:01:54.845009+00:00,1,1,1,0.1,0.0,61.0,61.0,151,20,0

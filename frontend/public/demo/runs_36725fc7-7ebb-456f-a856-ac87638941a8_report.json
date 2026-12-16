@@ -1,0 +1,162 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:01:16.670084+00:00",
+  "benchmark": {
+    "id": "9c57b27e-ec77-4884-9ff1-ca71e13017a1",
+    "slug": "synthetic-exec-isolation",
+    "name": "Synthetic Exec Isolation"
+  },
+  "package": {
+    "version": "1.0.0",
+    "sha256": "de5333cf2247a42c7b258795e5c1a9345938feefb3d1911171dd64e288623bbb",
+    "size_bytes": 4668,
+    "file_count": 6,
+    "task_count": 1
+  },
+  "run": {
+    "id": "36725fc7-7ebb-456f-a856-ac87638941a8",
+    "status": "completed",
+    "ruleset_version": "qc-1.33f3512d",
+    "attempts": 1,
+    "started_at": "2026-12-16T04:01:16.591113+00:00",
+    "finished_at": "2026-12-16T04:01:16.670084+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "REVIEW",
+    "reasons": [
+      "1 \u00d7 EF-COV-001",
+      "1 \u00d7 EF-SEC-002",
+      "1 \u00d7 EF-TASK-004",
+      "2 \u00d7 EF-VER-007"
+    ],
+    "policy_version": "verdict-1"
+  },
+  "summary": {
+    "counts": {
+      "total": 5,
+      "by_category": {
+        "coverage": 1,
+        "security": 1,
+        "verifier": 2,
+        "completeness": 1
+      },
+      "by_severity": {
+        "high": 1,
+        "medium": 4
+      },
+      "by_confidence": {
+        "confirmed": 1,
+        "heuristic": 4
+      }
+    },
+    "rules_executed": 53,
+    "rule_errors": [],
+    "coverage": {
+      "note": "Annotation-based traceability indicator; does not prove tests validate the requirement.",
+      "ratio": 0.0,
+      "per_task": {
+        "probe": {
+          "annotated": 0,
+          "requirements": 1
+        }
+      },
+      "requirements_total": 1,
+      "requirements_annotated": 0
+    },
+    "tasks_analyzed": 1,
+    "tasks_total": 1
+  },
+  "findings": [
+    {
+      "id": "9b3a7d5c-1893-4697-937b-c60d711d8a6d",
+      "rule_id": "EF-SEC-002",
+      "title": "Dangerous construct in package code",
+      "category": "security",
+      "severity": "high",
+      "confidence": "heuristic",
+      "message": "tasks/probe/tests/test_probe.py: Docker socket reference (line 46, 48)",
+      "file": "tasks/probe/tests/test_probe.py",
+      "task": null,
+      "evidence": {
+        "lines": [
+          46,
+          48
+        ],
+        "pattern": "Docker socket reference",
+        "first_match": "assert not os.path.exists(\"/var/run/docker.sock\") and not os.path.exists(\"/run/docker.sock\")"
+      },
+      "remediation": "Remove the construct or justify it in review; the sandbox must still treat the file as hostile.",
+      "fingerprint": "d7b2e09681ea3e0f9c8dafcfd98b54a4a7923fc700366f1d41c93d5f2f95ec1d"
+    },
+    {
+      "id": "5a84dfec-d70c-4ab4-ad40-2535c64ec7e8",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R1 ('Behaviour is verified by the tests') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "probe",
+      "evidence": {
+        "requirement": "R1"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "c9824476c93631cc2623c6d7039932208e6b63335087eab335a967a2ae0d4d62"
+    },
+    {
+      "id": "f39d43f6-ca5f-4a87-bd1b-61ef58472323",
+      "rule_id": "EF-TASK-004",
+      "title": "Task has no rubric",
+      "category": "completeness",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "no rubric declared",
+      "file": "manifest.json",
+      "task": "probe",
+      "evidence": {},
+      "remediation": "Add a rubric JSON file and reference it as `rubric`.",
+      "fingerprint": "8a6e9ccd3f1222dd37a06430ecae744f238636870b00274d070bf207db932cce"
+    },
+    {
+      "id": "a854f6d9-7160-4c18-bc42-2405602bac42",
+      "rule_id": "EF-VER-007",
+      "title": "Verifier accesses network or environment",
+      "category": "verifier",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "tasks/probe/tests/test_probe.py:53: uses os.environ",
+      "file": "tasks/probe/tests/test_probe.py",
+      "task": "probe",
+      "evidence": {
+        "line": 53,
+        "construct": "os.environ"
+      },
+      "remediation": "Make tests hermetic: no network, no host environment dependence.",
+      "fingerprint": "65fe893af4835989d766c82f992b94c1390de3b2b41ae0be1cb964d56398447b"
+    },
+    {
+      "id": "6a466858-2e81-44a1-a634-0922ad7227b9",
+      "rule_id": "EF-VER-007",
+      "title": "Verifier accesses network or environment",
+      "category": "verifier",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "tasks/probe/tests/test_probe.py:2: uses socket",
+      "file": "tasks/probe/tests/test_probe.py",
+      "task": "probe",
+      "evidence": {
+        "line": 2,
+        "construct": "socket"
+      },
+      "remediation": "Make tests hermetic: no network, no host environment dependence.",
+      "fingerprint": "8d2779f7e02288c2df7643e351fa2e8d8f31c187732eaf64c69acaf855b26042"
+    }
+  ],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:00:28.093201+00:00",
+  "benchmark": {
+    "id": "7a28aba2-e1a9-49fa-a96f-e8e8ec13f3d4",
+    "slug": "synthetic-bad-rubric",
+    "name": "Synthetic Bad Rubric"
+  },
+  "package": {
+    "version": "0.3.0",
+    "sha256": "18e2b447804aebb191eefcb7b70397dc47a23ee37fe331f20b178e9fe4292017",
+    "size_bytes": 3416,
+    "file_count": 11,
+    "task_count": 3
+  },
+  "run": {
+    "id": "227df976-a38e-4e2b-9cf3-587fc050ef82",
+    "status": "completed",
+    "ruleset_version": "qc-1.33f3512d",
+    "attempts": 1,
+    "started_at": "2026-12-16T04:00:27.861563+00:00",
+    "finished_at": "2026-12-16T04:00:28.093201+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "NO-GO",
+    "reasons": [
+      "1 \u00d7 EF-RUB-001",
+      "1 \u00d7 EF-RUB-003",
+      "1 \u00d7 EF-RUB-004",
+      "1 \u00d7 EF-RUB-006",
+      "1 \u00d7 EF-RUB-007"
+    ],
+    "policy_version": "verdict-1"
+  },
+  "summary": {
+    "counts": {
+      "total": 7,
+      "by_category": {
+        "rubric": 7
+      },
+      "by_severity": {
+        "high": 5,
+        "medium": 2
+      },
+      "by_confidence": {
+        "confirmed": 7
+      }
+    },
+    "rules_executed": 53,
+    "rule_errors": [],
+    "coverage": {
+      "note": "Annotation-based traceability indicator; does not prove tests validate the requirement.",
+      "ratio": 1.0,
+      "per_task": {
+        "ports": {
+          "annotated": 2,
+          "requirements": 2
+        },
+        "fizzbuzz": {
+          "annotated": 3,
+          "requirements": 3
+        },
+        "ports-empty-rubric": {
+          "annotated": 2,
+          "requirements": 2
+        }
+      },
+      "requirements_total": 7,
+      "requirements_annotated": 7
+    },
+    "tasks_analyzed": 3,
+    "tasks_total": 3
+  },
+  "findings": [
+    {
+      "id": "589cee2b-6385-46a1-abd5-4d79efc346c8",
+      "rule_id": "EF-RUB-001",
+      "title": "Rubric is not valid JSON",
+      "category": "rubric",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "tasks/ports/rubric.json is not valid JSON",
+      "file": "tasks/ports/rubric.json",
+      "task": "ports",
+      "evidence": {},
+      "remediation": "Fix the JSON syntax of the rubric file.",
+      "fingerprint": "b360c081220982394323bc6906abd05cee93fb1a3c02075187e7d1609e332777"
+    },
+    {
+      "id": "066428f9-c33e-4a15-a0de-d046350f105c",
+      "rule_id": "EF-RUB-003",
+      "title": "Rubric weights do not sum to 1",
+      "category": "rubric",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "weights sum to 1.3, expected 1",
+      "file": "tasks/fizzbuzz/rubric.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "sum": 1.3,
+        "weights": {
+          "c-edge": 0.3,
+          "c-style": 0.2,
+          "c-correct": 0.9
+        }
+      },
+      "remediation": "Rescale the weights so they sum to exactly 1.0.",
+      "fingerprint": "543584ea9c51b01db0e72eed52c56aa1f107c8eba621ef8b03144f2652f339da"
+    },
+    {
+      "id": "7b7153c4-dfc4-4bde-86a6-ae661595a919",
+      "rule_id": "EF-RUB-004",
+      "title": "Non-positive or non-finite criterion weight",
+      "category": "rubric",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "criterion 'c-edge' has weight -0.1",
+      "file": "tasks/fizzbuzz/rubric.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "weight": -0.1,
+        "criterion": "c-edge"
+      },
+      "remediation": "Use positive weights, or remove the criterion.",
+      "fingerprint": "d3b3b79d383a99a4f44108e2b37e03608b6a2023641cf1fca207168f3b72aa7a"
+    },
+    {
+      "id": "7bda41e5-0189-4f1a-bd52-c1216ef7570a",
+      "rule_id": "EF-RUB-006",
+      "title": "Rubric has no criteria",
+      "category": "rubric",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "criteria list is empty",
+      "file": "tasks/ports/empty-rubric.json",
+      "task": "ports-empty-rubric",
+      "evidence": {},
+      "remediation": "Add criteria.",
+      "fingerprint": "cee2744d495cc750586de34b7ec5eac05633b61516e4e4bfa07b30d2ab472664"
+    },
+    {
+      "id": "cc70792a-3f18-4788-997b-9c9b935490f2",
+      "rule_id": "EF-RUB-007",
+      "title": "Rubric verifier_ref points to a missing file",
+      "category": "rubric",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "criterion 'c-style' references 'tests/ghost.py' which does not exist",
+      "file": "tasks/fizzbuzz/rubric.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "criterion": "c-style",
+        "verifier_ref": "tests/ghost.py"
+      },
+      "remediation": "Point verifier_ref at an existing package file.",
+      "fingerprint": "f0d9c315cf83e660175affa14ba128cff61671a504999f7d0678b3c7af3ee0fc"
+    },
+    {
+      "id": "7269c783-f793-4c8a-9fdc-69584dc4c96e",
+      "rule_id": "EF-RUB-005",
+      "title": "Duplicate criterion ids",
+      "category": "rubric",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "criterion id 'c-edge' appears 2 times",
+      "file": "tasks/fizzbuzz/rubric.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "count": 2,
+        "criterion": "c-edge"
+      },
+      "remediation": "Rename duplicate criterion ids.",
+      "fingerprint": "ef50de0232855479dde2a08fb04a750337ee4f4203b5b10492da95b771dc16ac"
+    },
+    {
+      "id": "ccfa0d76-7e8d-4f80-a10f-459ce5e6a499",
+      "rule_id": "EF-RUB-008",
+      "title": "Automated criterion has no verifier_ref",
+      "category": "rubric",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "automated criterion 'c-edge' has no verifier_ref",
+      "file": "tasks/fizzbuzz/rubric.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "criterion": "c-edge"
+      },
+      "remediation": "Add verifier_ref, or set kind to 'manual'.",
+      "fingerprint": "e08b7f11837b6918ab961315d888c48876624f73e9abaf0327cfe65b1a676da3"
+    }
+  ],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

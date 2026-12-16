@@ -1,0 +1,2 @@
+benchmark_id,benchmark,version_id,version,at,tasks,static_verdict,findings_total,runtime_verdict,findings_high,findings_medium
+9c57b27e-ec77-4884-9ff1-ca71e13017a1,Synthetic Exec Isolation,fe9ab058-4762-4234-b1d1-59be1e077a3d,1.0.0,2026-12-16T04:01:16.569215+00:00,1,REVIEW,5,PASS,1,4

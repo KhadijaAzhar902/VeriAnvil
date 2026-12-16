@@ -6,10 +6,17 @@ An open-source research prototype for **AI benchmark integrity**: checking wheth
 
 > **Status: prototype, not production ready.** Read the research findings below before relying on any claim.
 
-![Overview, light theme](docs/screenshots/overview-light-desktop.png)
-![Evaluation, dark theme](docs/screenshots/evaluation-dark-desktop.png)
+**[Live demo](https://khadijaazhar902.github.io/VeriAnvil/)** (synthetic sample data, read-only, no backend) · [Showcase](docs/SHOWCASE.md) · Apache-2.0
 
-The interface has Light, Dark and System themes. A read-only public demo is designed but not deployed yet ([docs/DEMO.md](docs/DEMO.md)).
+## Why
+A benchmark score is only as good as the tasks and verifiers behind it. A verifier that is too lenient inflates scores; one that is too strict punishes correct work. VeriAnvil explores how to check that before trusting the numbers.
+
+| Landing page | Dashboard, dark theme |
+|---|---|
+| ![Demo landing page](docs/screenshots/demo-landing.png) | ![Dashboard in dark theme](docs/screenshots/demo-dashboard-dark.png) |
+| ![Evaluation comparison](docs/screenshots/demo-evaluation.png) | ![Execution trace in dark theme](docs/screenshots/demo-execution-dark.png) |
+
+The interface has Light, Dark and System themes and works on desktop and mobile.
 
 ## What it does today
 - **Ingestion:** secure ZIP upload with a versioned manifest, checksums and immutable benchmark versions ([docs/INGESTION.md](docs/INGESTION.md), [docs/MANIFEST.md](docs/MANIFEST.md)). Uploaded packages are never executed.
@@ -113,7 +120,7 @@ UI: `/regression`, `/regression/versions`, `/gates`, `/analytics`. Details and C
 Security: generated code runs in the sandbox only for predefined mock outputs (`MODEL_CODE_EXEC_PROVIDERS=mock`). CORS origins are configured with `CORS_ORIGINS` (default: `localhost` and `127.0.0.1` on port 3000).
 
 ## Licence
-This project is not affiliated with Harbor or Terminal-Bench. No licence file has been added yet. Until one is, the default is "all rights reserved". Apache-2.0 is recommended; see [docs/PUBLICATION_AUDIT.md](docs/PUBLICATION_AUDIT.md). The synthetic samples are original. Third-party material is limited to short, attributed excerpts of Apache-2.0 Terminal-Bench code in `experiments/diff3/results/`.
+[Apache-2.0](LICENSE), with third-party attribution in [NOTICE](NOTICE). The synthetic samples are original. Third-party material is limited to short Terminal-Bench excerpts in `experiments/diff3/`. This project is not affiliated with Harbor or Terminal-Bench.
 
 ## Contributing and security
 [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)

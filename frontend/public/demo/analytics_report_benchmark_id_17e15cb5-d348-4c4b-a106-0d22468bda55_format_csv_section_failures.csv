@@ -1,0 +1,8 @@
+model,category,trials
+mock/mock-average,passed,3
+mock/mock-average,assertion_failure,3
+mock/mock-chatty,invalid_format,1
+mock/mock-expert,passed,13
+mock/mock-sloppy,implementation_failure,6
+mock/mock-slowcode,timeout,1
+mock/mock-syntax,implementation_failure,1

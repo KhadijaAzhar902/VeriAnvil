@@ -1,0 +1,314 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:00:32.706292+00:00",
+  "benchmark": {
+    "id": "9c48289d-a87b-49c4-93f9-180c957de086",
+    "slug": "synthetic-missing-parts",
+    "name": "Synthetic Missing Parts"
+  },
+  "package": {
+    "version": "0.2.0",
+    "sha256": "68ff12237bee4f97ec52392d5f612f27d5abd399d9740a4255039d932e33d36a",
+    "size_bytes": 3029,
+    "file_count": 10,
+    "task_count": 2
+  },
+  "run": {
+    "id": "f56f6e48-53cd-4f8f-a3f9-649e4636f6c4",
+    "status": "completed",
+    "ruleset_version": "qc-1.33f3512d",
+    "attempts": 1,
+    "started_at": "2026-12-16T04:00:32.631003+00:00",
+    "finished_at": "2026-12-16T04:00:32.706292+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "NO-GO",
+    "reasons": [
+      "1 \u00d7 EF-PKG-004",
+      "2 \u00d7 EF-REF-001",
+      "1 \u00d7 EF-TASK-001",
+      "1 \u00d7 EF-TASK-002",
+      "1 \u00d7 EF-TASK-003"
+    ],
+    "policy_version": "verdict-1"
+  },
+  "summary": {
+    "counts": {
+      "total": 14,
+      "by_category": {
+        "coverage": 5,
+        "reference": 3,
+        "completeness": 6
+      },
+      "by_severity": {
+        "high": 6,
+        "info": 1,
+        "medium": 7
+      },
+      "by_confidence": {
+        "confirmed": 7,
+        "heuristic": 7
+      }
+    },
+    "rules_executed": 53,
+    "rule_errors": [],
+    "coverage": {
+      "note": "Annotation-based traceability indicator; does not prove tests validate the requirement.",
+      "ratio": 0.0,
+      "per_task": {
+        "ports": {
+          "annotated": 0,
+          "requirements": 2
+        },
+        "fizzbuzz": {
+          "annotated": 0,
+          "requirements": 3
+        }
+      },
+      "requirements_total": 5,
+      "requirements_annotated": 0
+    },
+    "tasks_analyzed": 2,
+    "tasks_total": 2
+  },
+  "findings": [
+    {
+      "id": "e16662e1-ac31-45b9-b3c3-dba3ed65402c",
+      "rule_id": "EF-PKG-004",
+      "title": "Referenced file is empty",
+      "category": "completeness",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "test 'tasks/ports/tests/test_ports.py' is empty",
+      "file": "tasks/ports/tests/test_ports.py",
+      "task": "ports",
+      "evidence": {
+        "role": "test",
+        "size": 0
+      },
+      "remediation": "Provide the real content for the file or remove the reference.",
+      "fingerprint": "06201b1fa19dbcdb52646a7a5c70f440db5b98f40e8f0ec28f5515094be36e65"
+    },
+    {
+      "id": "1da89f2c-68fd-4ab5-a6d1-b86c476d8667",
+      "rule_id": "EF-REF-001",
+      "title": "Referenced file does not exist",
+      "category": "reference",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "instructions 'tasks/ports/INSTRUCTIONS-missing.md' not found in package",
+      "file": "manifest.json",
+      "task": "ports",
+      "evidence": {
+        "role": "instructions",
+        "declared": "tasks/ports/INSTRUCTIONS-missing.md"
+      },
+      "remediation": "Add the file at the declared path or correct the path (paths are case-sensitive and relative to the package root).",
+      "fingerprint": "30c6ec6e09bf99ca6634c3fbdb55692b42f65b1e7a0c8631a0d28be5bba73d64"
+    },
+    {
+      "id": "540fe233-721f-4102-a3de-75dec4550980",
+      "rule_id": "EF-REF-001",
+      "title": "Referenced file does not exist",
+      "category": "reference",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "reference_solution 'tasks/ports/Solution.py' not found in package",
+      "file": "manifest.json",
+      "task": "ports",
+      "evidence": {
+        "role": "reference_solution",
+        "declared": "tasks/ports/Solution.py",
+        "did_you_mean": [
+          "tasks/ports/solution.py",
+          "tasks/ports/instructions.md",
+          "tasks/ports/rubric.json"
+        ],
+        "case_variant_present": "tasks/ports/solution.py"
+      },
+      "remediation": "Add the file at the declared path or correct the path (paths are case-sensitive and relative to the package root).",
+      "fingerprint": "85d835d53d6ac0417107a0d6e61cce17683e4bb9840dc3ff9bf4f9fad9aecd52"
+    },
+    {
+      "id": "81ba083a-fdc0-4bb1-b470-46860ce980db",
+      "rule_id": "EF-TASK-001",
+      "title": "Task has no reference solution",
+      "category": "completeness",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "no reference_solution declared",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {},
+      "remediation": "Add `reference_solution` pointing to a file in the package.",
+      "fingerprint": "d044c5340ce9355d235b00356f4830839666656b9a7084661cf5223cb7919332"
+    },
+    {
+      "id": "19ce2dbb-1864-4c06-a8c7-ea7b4b04241b",
+      "rule_id": "EF-TASK-002",
+      "title": "Task has no tests",
+      "category": "completeness",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "no tests declared for a pytest-verified task",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {},
+      "remediation": "Add test files to `tests`, or use a script/exact_match verifier with an entrypoint.",
+      "fingerprint": "fbe3bf3fd2fb102b173bb45b5c8016ffaea7860b0f2044faf351f56bb728ef9a"
+    },
+    {
+      "id": "fe54a6a2-03b7-4b4f-ba48-95fe5cfc75a7",
+      "rule_id": "EF-TASK-003",
+      "title": "Task has no executable verifier",
+      "category": "completeness",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "no verifier declared",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {},
+      "remediation": "Add a `verifier` with `type` and, for non-pytest types, an `entrypoint` or `command`.",
+      "fingerprint": "babcf0035745d0b077a1199b2d0514214e785560189ae8bb2421b908355722d8"
+    },
+    {
+      "id": "a144744c-175b-418e-ada2-efe12b606349",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R1 ('Plain numbers and multiples of 3 are handled') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "requirement": "R1"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "debfefb3f15b21ea57fcb0189cbea3d54ea9b26738d36d8705f26f352315ea05"
+    },
+    {
+      "id": "9b805faf-f65d-4244-b152-23f475a117da",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R2 ('Multiples of 5 map to Buzz') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "requirement": "R2"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "7e937e40c44d9000c2fb42227270f2c354783aaecb2cc51e10a8498fcf84e734"
+    },
+    {
+      "id": "39d4a7ec-9ec2-4f2a-ad79-121f4766b92b",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R3 ('Multiples of 15 map to FizzBuzz') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "requirement": "R3"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "98516349e0092e35e58c8b430299742839bf42cab512122b3dd297ba1858b2b1"
+    },
+    {
+      "id": "6b72102e-1ae9-4ce5-bfe5-de0fcef91ee9",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement P1 ('Ports are returned sorted') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "ports",
+      "evidence": {
+        "requirement": "P1"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "1a7aea0a526e0ecb42353703115331403696933c447f57c36088a6aa898d537a"
+    },
+    {
+      "id": "e2fdb25a-b9e5-411d-b67f-104a7d8cf79a",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement P2 ('Missing key yields []') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "ports",
+      "evidence": {
+        "requirement": "P2"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "d6e87d4647a1b4e1ae0b9f36da02b2fe8dd14a2095656b236f8337638ac603be"
+    },
+    {
+      "id": "e10c0a43-a5b0-4d48-92ba-4da296b1b692",
+      "rule_id": "EF-TASK-004",
+      "title": "Task has no rubric",
+      "category": "completeness",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "no rubric declared",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {},
+      "remediation": "Add a rubric JSON file and reference it as `rubric`.",
+      "fingerprint": "9b036019016a16d3130def39daf3ff1ce8626a03b7c89285eac185477ba57032"
+    },
+    {
+      "id": "5a0db9a7-4934-4e2c-8e47-56a11ed07e69",
+      "rule_id": "EF-TASK-005",
+      "title": "Instructions look incomplete",
+      "category": "completeness",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "placeholder marker 'TODO' in instructions",
+      "file": "tasks/fizzbuzz/instructions.md",
+      "task": "fizzbuzz",
+      "evidence": {
+        "length": 4,
+        "marker": "TODO"
+      },
+      "remediation": "Write complete, unambiguous instructions that state inputs, outputs and constraints.",
+      "fingerprint": "237523cffb1265e8631c8d7de6cb092f665761e1af0e3784eca3de0fece5bd6b"
+    },
+    {
+      "id": "131ced76-27b7-4923-8d8a-0c18c6641954",
+      "rule_id": "EF-REF-003",
+      "title": "Files not referenced by any task",
+      "category": "reference",
+      "severity": "info",
+      "confidence": "heuristic",
+      "message": "4 file(s) are not referenced by any task",
+      "file": null,
+      "task": null,
+      "evidence": {
+        "files": [
+          "tasks/fizzbuzz/rubric.json",
+          "tasks/fizzbuzz/solution.py",
+          "tasks/fizzbuzz/tests/test_fizzbuzz.py",
+          "tasks/ports/solution.py"
+        ],
+        "total": 4
+      },
+      "remediation": "Reference the files from the manifest or remove them.",
+      "fingerprint": "583b709aaf136f5f50b2cf45de775549380af59d92f8ad2a1e2c4e1ab986e159"
+    }
+  ],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

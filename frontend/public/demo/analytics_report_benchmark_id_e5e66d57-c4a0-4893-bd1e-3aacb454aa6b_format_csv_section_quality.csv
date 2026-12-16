@@ -1,0 +1,2 @@
+benchmark_id,benchmark,version_id,version,at,tasks,static_verdict,findings_total,runtime_verdict,findings_high
+e5e66d57-c4a0-4893-bd1e-3aacb454aa6b,Synthetic Malformed Manifest,89d6c5ec-c2ad-43e0-b7a1-9751275e0668,0.1.0,2026-12-16T04:00:31.021020+00:00,3,NO-GO,6,,6

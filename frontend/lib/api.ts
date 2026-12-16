@@ -1,3 +1,5 @@
+import { DEMO, DISABLED, demoGet, demoUrl } from "./demo";
+
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 export type CountItem = { key: string; count: number };
@@ -68,12 +70,14 @@ async function toError(r: Response, path: string): Promise<ApiError> {
 }
 
 export async function get<T>(path: string): Promise<T> {
+  if (DEMO) return demoGet<T>(path);
   const r = await fetch(`${API_URL}${path}`, { cache: "no-store" });
   if (!r.ok) throw await toError(r, path);
   return r.json();
 }
 
 export async function post<T>(path: string, body?: unknown): Promise<T> {
+  if (DEMO) throw new ApiError(403, DISABLED);
   const r = await fetch(`${API_URL}${path}`, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body),
   });
@@ -83,6 +87,7 @@ export async function post<T>(path: string, body?: unknown): Promise<T> {
 
 /** Upload with progress. Rejects with ApiError carrying structured violations on 4xx. */
 export function uploadPackage(file: File, onProgress: (pct: number) => void): Promise<UploadResult> {
+  if (DEMO) return Promise.reject(new ApiError(403, DISABLED));
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", `${API_URL}/api/v1/packages`);
@@ -102,12 +107,13 @@ export function uploadPackage(file: File, onProgress: (pct: number) => void): Pr
 }
 
 export async function getHealth(): Promise<Health> {
+  if (DEMO) return demoGet<Health>("/health/ready");
   const r = await fetch(`${API_URL}/health/ready`, { cache: "no-store" });
   const j = await r.json();
   return r.ok ? j : j.detail;
 }
 
-export const reportUrl = (runId: string, download = true) => `${API_URL}/api/v1/runs/${runId}/report${download ? "?download=true" : ""}`;
+export const reportUrl = (runId: string, download = true) => DEMO ? demoUrl(`/api/v1/runs/${runId}/report`) : `${API_URL}/api/v1/runs/${runId}/report${download ? "?download=true" : ""}`;
 
 // ---- Phase 3: sandboxed execution ---------------------------------------------------------------------------
 export type TaskVerdictDetail = {
@@ -147,6 +153,7 @@ export const setOperatorToken = (t: string) => (t ? window.localStorage.setItem(
 
 /** Execution-control POST. The operator token lives only in this browser's localStorage; it is never part of the built bundle. */
 export async function execPost<T>(path: string, body?: unknown): Promise<T> {
+  if (DEMO) throw new ApiError(403, DISABLED);
   const token = getOperatorToken();
   const r = await fetch(`${API_URL}/api/v1/execution${path}`, {
     method: "POST", headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
@@ -159,7 +166,7 @@ export async function execPost<T>(path: string, body?: unknown): Promise<T> {
   }
   return r.json();
 }
-export const execReportUrl = (runId: string) => `${API_URL}/api/v1/execution/runs/${runId}/report?download=true`;
+export const execReportUrl = (runId: string) => DEMO ? demoUrl(`/api/v1/execution/runs/${runId}/report`) : `${API_URL}/api/v1/execution/runs/${runId}/report?download=true`;
 
 // ---- Phase 4: LLM evaluation ---------------------------------------------------------------------------------
 export type Provider = {
@@ -204,6 +211,7 @@ export type TrialDetail = TrialLight & {
 export type TrialCompare = { a: TrialDetail; b: TrialDetail; same_task: boolean; score_delta: number | null; response_diff: string[]; category_a: string | null; category_b: string | null };
 
 export async function evalPost<T>(path: string, body?: unknown): Promise<T> {
+  if (DEMO) throw new ApiError(403, DISABLED);
   const token = getOperatorToken();
   const r = await fetch(`${API_URL}/api/v1/evaluations${path}`, {
     method: "POST", headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
@@ -219,7 +227,7 @@ export async function evalPost<T>(path: string, body?: unknown): Promise<T> {
   }
   return r.json();
 }
-export const evalReportUrl = (runId: string) => `${API_URL}/api/v1/evaluations/runs/${runId}/report?download=true`;
+export const evalReportUrl = (runId: string) => DEMO ? demoUrl(`/api/v1/evaluations/runs/${runId}/report`) : `${API_URL}/api/v1/evaluations/runs/${runId}/report?download=true`;
 
 export const CATEGORY_LABEL: Record<string, string> = {
   passed: "Passed", assertion_failure: "Failed assertions", implementation_failure: "Implementation failure", instruction_following: "Instruction following",
@@ -229,6 +237,7 @@ export const CATEGORY_LABEL: Record<string, string> = {
 
 // ---- Phase 5: regression intelligence, quality gates, analytics ---------------------------------------------------
 export async function opPost<T>(path: string, body?: unknown): Promise<T> {
+  if (DEMO) throw new ApiError(403, DISABLED);
   const token = getOperatorToken();
   const r = await fetch(`${API_URL}/api/v1${path}`, {
     method: "POST", headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
@@ -244,7 +253,7 @@ export async function opPost<T>(path: string, body?: unknown): Promise<T> {
   }
   return r.json();
 }
-export const api = (path: string) => `${API_URL}/api/v1${path}`;
+export const api = (path: string) => DEMO ? demoUrl(`/api/v1${path}`) : `${API_URL}/api/v1${path}`;
 
 export type DiffFinding = { fingerprint: string; rule_id: string; severity: string; category: string; confidence: string; task: string | null; file: string | null; title: string; message: string; remediation: string;
   from_severity?: string; to_severity?: string; direction?: "escalated" | "reduced" };

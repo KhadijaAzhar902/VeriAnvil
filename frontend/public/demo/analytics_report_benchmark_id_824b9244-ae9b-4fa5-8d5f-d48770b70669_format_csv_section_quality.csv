@@ -1,0 +1,3 @@
+benchmark_id,benchmark,version_id,version,at,tasks,static_verdict,findings_total,runtime_verdict,findings_high,findings_medium,findings_low,findings_info
+824b9244-ae9b-4fa5-8d5f-d48770b70669,Synthetic Text Utils,1e0753de-5322-4a01-9ecc-ada0ba81244b,1.0.0,2026-12-16T04:00:37.335699+00:00,2,GO,0,,,,,
+824b9244-ae9b-4fa5-8d5f-d48770b70669,Synthetic Text Utils,2bcc3e42-24f9-4c14-9b25-4b10088ce9f1,1.1.0,2026-12-16T04:00:38.940954+00:00,2,REVIEW,7,,1,4,1,1

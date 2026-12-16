@@ -1,0 +1,68 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:01:15.524303+00:00",
+  "benchmark": {
+    "id": "6b8f48dc-35a8-4f3a-bf87-5d7a4d76cfdd",
+    "slug": "synthetic-exec-invalid-control",
+    "name": "Synthetic Exec Invalid Control"
+  },
+  "package": {
+    "version": "1.0.0",
+    "sha256": "7fa9aa601e291ec1ce6610d7edbdebeea840deadad7f6401ea0b7d64f1acaa5b",
+    "size_bytes": 2290,
+    "file_count": 6,
+    "task_count": 1
+  },
+  "run": {
+    "id": "eb6f7146-7484-4eba-8aa8-93440d94efa1",
+    "status": "completed",
+    "ruleset_version": null,
+    "attempts": 1,
+    "started_at": "2026-12-16T04:01:11.977657+00:00",
+    "finished_at": "2026-12-16T04:01:15.524303+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "INCONCLUSIVE",
+    "policy": "runtime-verdict-1",
+    "disclaimer": "Passing tests show consistency between the reference solution and its verifier, not complete correctness.",
+    "explanation": "0/1 tasks passed, 0 failed, 1 inconclusive. At least one task could not be conclusively validated (environment limits, invalid or missing controls)."
+  },
+  "summary": {
+    "counts": {
+      "medium": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "02f59e0b-7010-4b58-ae3d-e8bdb7ad0c90",
+      "rule_id": "EF-RUN-007",
+      "title": "Invalid negative control (syntax-error)",
+      "category": "runtime",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "Negative control is invalid: it failed by timeout, crash or verifier error rather than by wrong behaviour.",
+      "file": null,
+      "task": "add",
+      "evidence": {
+        "control": "syntax-error",
+        "digests": [
+          "669b3a4cc583e98db146bd4584cd5d0ba4d3511785ed6cc2bc9d4375254987a7",
+          "669b3a4cc583e98db146bd4584cd5d0ba4d3511785ed6cc2bc9d4375254987a7"
+        ],
+        "outcomes": [
+          "verifier_error",
+          "verifier_error"
+        ],
+        "failed_tests": []
+      },
+      "remediation": "Make the control a syntactically valid, terminating but incorrect solution.",
+      "fingerprint": "e768ff387d7c8eb0f6b42ac45982a5bb5f259221fe9135efb22b904c83e5845f"
+    }
+  ],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

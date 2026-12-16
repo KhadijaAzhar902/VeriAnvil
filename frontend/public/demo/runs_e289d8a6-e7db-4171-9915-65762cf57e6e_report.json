@@ -1,0 +1,166 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:00:31.114238+00:00",
+  "benchmark": {
+    "id": "e5e66d57-c4a0-4893-bd1e-3aacb454aa6b",
+    "slug": "synthetic-malformed-manifest",
+    "name": "Synthetic Malformed Manifest"
+  },
+  "package": {
+    "version": "0.1.0",
+    "sha256": "7a3c50142543a90046785762c51ea3bef13318f89d00043002f9fb1a077cc0e9",
+    "size_bytes": 3411,
+    "file_count": 10,
+    "task_count": 3
+  },
+  "run": {
+    "id": "e289d8a6-e7db-4171-9915-65762cf57e6e",
+    "status": "completed",
+    "ruleset_version": "qc-1.33f3512d",
+    "attempts": 1,
+    "started_at": "2026-12-16T04:00:31.037935+00:00",
+    "finished_at": "2026-12-16T04:00:31.114238+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "NO-GO",
+    "reasons": [
+      "6 \u00d7 EF-PKG-002"
+    ],
+    "policy_version": "verdict-1"
+  },
+  "summary": {
+    "counts": {
+      "total": 6,
+      "by_category": {
+        "manifest": 6
+      },
+      "by_severity": {
+        "high": 6
+      },
+      "by_confidence": {
+        "confirmed": 6
+      }
+    },
+    "rules_executed": 53,
+    "rule_errors": [],
+    "coverage": {
+      "note": "Annotation-based traceability indicator; does not prove tests validate the requirement.",
+      "ratio": null,
+      "per_task": {},
+      "requirements_total": 0,
+      "requirements_annotated": 0
+    },
+    "tasks_analyzed": 0,
+    "tasks_total": 3
+  },
+  "findings": [
+    {
+      "id": "a58f29f3-90ef-43a6-9840-605848b09830",
+      "rule_id": "EF-PKG-002",
+      "title": "Manifest schema violation",
+      "category": "manifest",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "tasks[0].environment.timeout_s: Input should be a valid integer, unable to parse string as an integer",
+      "file": "manifest.json",
+      "task": "Bad ID!",
+      "evidence": {
+        "location": "tasks[0].environment.timeout_s",
+        "error_type": "int_parsing"
+      },
+      "remediation": "Fix the field named in the evidence so the manifest validates against the published JSON Schema.",
+      "fingerprint": "1fb559c47b6daafe1b9565023d14524c5e5e7d5dfbc85d65913dfa62d099ca93"
+    },
+    {
+      "id": "bf70994e-7aaf-4c53-b834-92bd0af9f156",
+      "rule_id": "EF-PKG-002",
+      "title": "Manifest schema violation",
+      "category": "manifest",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "tasks[0].id: String should match pattern '^[a-z0-9][a-z0-9._-]{0,99}$'",
+      "file": "manifest.json",
+      "task": "Bad ID!",
+      "evidence": {
+        "location": "tasks[0].id",
+        "error_type": "string_pattern_mismatch"
+      },
+      "remediation": "Fix the field named in the evidence so the manifest validates against the published JSON Schema.",
+      "fingerprint": "29487f36db14884ba950ebd6fac67ccfce172cda94a4c87d7200049ec20ec74b"
+    },
+    {
+      "id": "64aca4e4-15c7-4cc6-bf3f-392c71be26a8",
+      "rule_id": "EF-PKG-002",
+      "title": "Manifest schema violation",
+      "category": "manifest",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "tasks[1].difficulty: Input should be 'easy', 'medium' or 'hard'",
+      "file": "manifest.json",
+      "task": "ports",
+      "evidence": {
+        "location": "tasks[1].difficulty",
+        "error_type": "literal_error"
+      },
+      "remediation": "Fix the field named in the evidence so the manifest validates against the published JSON Schema.",
+      "fingerprint": "1445e2244f78897ce1806f92f0b9e4393712d00aa08b908f80a24f1933aa5eca"
+    },
+    {
+      "id": "0a52bacd-6570-4a6a-b471-da05f38ef8a1",
+      "rule_id": "EF-PKG-002",
+      "title": "Manifest schema violation",
+      "category": "manifest",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "tasks[1].instructions: Field required",
+      "file": "manifest.json",
+      "task": "ports",
+      "evidence": {
+        "location": "tasks[1].instructions",
+        "error_type": "missing"
+      },
+      "remediation": "Fix the field named in the evidence so the manifest validates against the published JSON Schema.",
+      "fingerprint": "91028cd6eaafb4cc6427981a66055f15043caa5146093886eaabc0a737cc5d9e"
+    },
+    {
+      "id": "e9340504-e5fc-40e3-9824-835ff523038d",
+      "rule_id": "EF-PKG-002",
+      "title": "Manifest schema violation",
+      "category": "manifest",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "tasks[2]: task must be an object",
+      "file": "manifest.json",
+      "task": null,
+      "evidence": {
+        "location": "tasks[2]",
+        "error_type": "dict_type"
+      },
+      "remediation": "Fix the field named in the evidence so the manifest validates against the published JSON Schema.",
+      "fingerprint": "4d3f4d72d042671627b6dd0e91e481e2a48424170183efa885b9ac8f7d670a35"
+    },
+    {
+      "id": "e8b5c315-88e8-40f3-8443-0a94790809bd",
+      "rule_id": "EF-PKG-002",
+      "title": "Manifest schema violation",
+      "category": "manifest",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "taskz: unknown top-level field",
+      "file": "manifest.json",
+      "task": null,
+      "evidence": {
+        "location": "taskz",
+        "error_type": "extra_forbidden"
+      },
+      "remediation": "Fix the field named in the evidence so the manifest validates against the published JSON Schema.",
+      "fingerprint": "3fb6682459b816ee99d1b5e39a578bb8c7621189a40d8c3c00bcf1e585e78b58"
+    }
+  ],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

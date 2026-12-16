@@ -1,5 +1,10 @@
 # Changelog
 
+## Public release (2026-12-16)
+- Apache-2.0 licence and NOTICE; contributing and security policies; rewritten architecture document.
+- Static, read-only public demo with a landing page and a research page; search and filters on benchmark and findings lists.
+- Research closed: known verifier fixes reproduced, no new defects found (docs/product/PROJECT_CLOSURE.md).
+
 All notable changes. Versions follow the phase that introduced them; the running version is reported by `GET /health/ready`.
 
 ## Unreleased - verifier audit prototype

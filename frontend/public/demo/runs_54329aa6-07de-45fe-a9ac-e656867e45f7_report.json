@@ -1,0 +1,64 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:01:25.893090+00:00",
+  "benchmark": {
+    "id": "ff0886bc-4ebd-49f9-90f7-0ac27d55bfd8",
+    "slug": "synthetic-exec-malformed-config",
+    "name": "Synthetic Exec Malformed Config"
+  },
+  "package": {
+    "version": "1.0.0",
+    "sha256": "2310b5114dd72a7f1ded9e1031814fb938ab03aec5dae9cfc997868290bead62",
+    "size_bytes": 2442,
+    "file_count": 6,
+    "task_count": 1
+  },
+  "run": {
+    "id": "54329aa6-07de-45fe-a9ac-e656867e45f7",
+    "status": "completed",
+    "ruleset_version": null,
+    "attempts": 0,
+    "started_at": null,
+    "finished_at": "2026-12-16T04:01:25.893090+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "INCONCLUSIVE",
+    "policy": "runtime-verdict-1",
+    "disclaimer": "Passing tests show consistency between the reference solution and its verifier, not complete correctness.",
+    "explanation": "0/1 tasks passed, 0 failed, 1 inconclusive. At least one task could not be conclusively validated (environment limits, invalid or missing controls)."
+  },
+  "summary": {
+    "counts": {
+      "medium": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "4ecaa765-52de-4700-990c-2b8b04f11bb8",
+      "rule_id": "EF-RUN-011",
+      "title": "Unsupported runtime configuration",
+      "category": "infrastructure",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "image 'ubuntu:latest' is not a supported trusted runtime (images from packages are never pulled or built); dependency 'numpy==1.26.4' is not available in trusted runtime py312-pytest (no network inside sandbox); requested limits (timeout 20s, memory 9000MB, cpus 1.0) exceed platform maximums (300s, 2048MB, 4.0)",
+      "file": null,
+      "task": "add",
+      "evidence": {
+        "control": null,
+        "problems": [
+          "image 'ubuntu:latest' is not a supported trusted runtime (images from packages are never pulled or built)",
+          "dependency 'numpy==1.26.4' is not available in trusted runtime py312-pytest (no network inside sandbox)",
+          "requested limits (timeout 20s, memory 9000MB, cpus 1.0) exceed platform maximums (300s, 2048MB, 4.0)"
+        ]
+      },
+      "remediation": "Use a supported python:3.12 image, preinstalled pinned dependencies and limits within platform maximums.",
+      "fingerprint": "405b63592e09ff849b2ec36233df49e293d504b75c108db48c04ccbac439c731"
+    }
+  ],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

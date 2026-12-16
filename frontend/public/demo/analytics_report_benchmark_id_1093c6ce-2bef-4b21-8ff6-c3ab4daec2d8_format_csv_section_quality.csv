@@ -1,0 +1,2 @@
+benchmark_id,benchmark,version_id,version,at,tasks,static_verdict,findings_total,runtime_verdict,findings_medium,findings_low
+1093c6ce-2bef-4b21-8ff6-c3ab4daec2d8,Synthetic Exec Weak Verifier,27d9b9d5-bb02-494a-8f5b-ccd89e147ae0,1.0.0,2026-12-16T04:01:38.459095+00:00,1,REVIEW,4,FAIL,3,1

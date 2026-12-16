@@ -1,0 +1,2 @@
+check,status,observed,threshold,message
+evaluation.min_mean_score,PASS,"{""mock/mock-expert"": 1.0}",0.9,mean score: all models within limit

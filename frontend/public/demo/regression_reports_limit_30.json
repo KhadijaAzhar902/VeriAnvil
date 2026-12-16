@@ -1,0 +1,1 @@
+[{"id":"f9122906-57d7-4059-9ee3-967d44301cb8","created_at":"2026-12-16T04:02:18.940341+00:00","benchmark_id":"17e15cb5-d348-4c4b-a106-0d22468bda55","candidate_run_id":"6fd8e283-611f-41fc-aa69-a40587e12253","baseline_id":"854bbdad-c62d-4fb7-9a71-3a27291f1863","comparable":true,"regressions":2,"improvements":0,"verdict":"regression","contains_mock":true}]

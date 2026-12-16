@@ -1,0 +1,4 @@
+report_id,at,comparable,regressions,improvements,verdict,gate,check_id,decision,policy,policy_version,benchmark_id
+f9122906-57d7-4059-9ee3-967d44301cb8,2026-12-16T04:02:18.940341+00:00,True,2,0,regression,,,,,,
+,2026-12-16T04:02:19.006095+00:00,,,,,PASS,3945137a-ab44-4634-a00e-71899b9f9fb8,PASS,inline,,17e15cb5-d348-4c4b-a106-0d22468bda55
+,2026-12-16T04:02:19.049645+00:00,,,,,FAIL,c5cd8215-c688-45f8-9276-a9d12f005111,FAIL,inline,,17e15cb5-d348-4c4b-a106-0d22468bda55

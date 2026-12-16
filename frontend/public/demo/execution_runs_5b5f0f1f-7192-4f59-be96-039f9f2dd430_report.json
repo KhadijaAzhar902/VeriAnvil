@@ -1,0 +1,577 @@
+{
+  "schema": "evalforge.execution-report/1",
+  "generated_at": "2026-12-16T04:02:26.016219+00:00",
+  "benchmark": {
+    "id": "0937f45c-c697-4ffe-86c1-5a6efb48c0bd",
+    "name": "Synthetic Exec Flaky",
+    "version": "1.0.0",
+    "sha256": "6cf54ceaf7a66c117f41115ab0c24e60fa0463a91989cc869f44044c7f001996"
+  },
+  "static_qc": {
+    "verdict": "REVIEW",
+    "run_id": "0cfc9124-8530-49f8-9a1a-91ad32dfdead",
+    "ruleset_version": "qc-1.33f3512d"
+  },
+  "runtime": {
+    "run_id": "5b5f0f1f-7192-4f59-be96-039f9f2dd430",
+    "status": "completed",
+    "verdict": "FAIL",
+    "summary": {
+      "jobs": 4,
+      "tasks": {
+        "add": {
+          "oracle": {
+            "outcomes": [
+              "passed",
+              "tests_failed"
+            ],
+            "consistent": false
+          },
+          "verdict": "FAIL",
+          "controls": {
+            "wrong": {
+              "state": "flaky",
+              "digests": [
+                "57b3fdf7f9b8410c18c29c0bb6fc53d262b63a8c95ec63f3c0eed2da075874dd",
+                "53f6fe728249bda236093b1bce1cdf738daf44017eddf995d61a0e79af1ea10e"
+              ],
+              "outcomes": [
+                "tests_failed",
+                "tests_failed"
+              ]
+            }
+          },
+          "valid_rejected_controls": 0
+        }
+      },
+      "counts": {
+        "high": 2
+      },
+      "verdict": {
+        "value": "FAIL",
+        "policy": "runtime-verdict-1",
+        "disclaimer": "Passing tests show consistency between the reference solution and its verifier, not complete correctness.",
+        "explanation": "0/1 tasks passed, 1 failed, 0 inconclusive. At least one task has a definite defect in its tests, reference solution or controls."
+      },
+      "job_outcomes": {
+        "passed": 1,
+        "tests_failed": 3
+      }
+    },
+    "config": {
+      "plans": {
+        "add": {
+          "cpus": 1.0,
+          "slug": "add",
+          "image": "evalforge/runtime-py312:1",
+          "tests": [
+            "tasks/add/tests/test_add.py"
+          ],
+          "network": "none",
+          "controls": [
+            {
+              "id": "wrong",
+              "path": "tasks/add/controls/wrong.py",
+              "expected_failures": [
+                "test_add"
+              ],
+              "identical_to_oracle": false
+            }
+          ],
+          "problems": [],
+          "solution": "tasks/add/solution.py",
+          "memory_mb": 128,
+          "timeout_s": 20
+        }
+      },
+      "repeats": 2,
+      "runtime_image": "evalforge/runtime-py312:1"
+    },
+    "started_at": "2026-12-16 04:00:53.169740+00:00",
+    "finished_at": "2026-12-16 04:00:57.265162+00:00"
+  },
+  "findings": [
+    {
+      "rule_id": "EF-RUN-005",
+      "task": "add",
+      "severity": "high",
+      "title": "Flaky / non-deterministic result",
+      "message": "The oracle produced different results across repeats: the tests are flaky or non-deterministic.",
+      "evidence": {
+        "control": null,
+        "digests": [
+          "032b87973bb7e3e307ceb54beb817ee1b8d8eaf66db498485ffa147a655708ef",
+          "e0640272125a45431e0c02d23678d25537af44019b183e02aab5529e43211202"
+        ],
+        "outcomes": [
+          "passed",
+          "tests_failed"
+        ]
+      }
+    },
+    {
+      "rule_id": "EF-RUN-005",
+      "task": "add",
+      "severity": "high",
+      "title": "Flaky / non-deterministic result (wrong)",
+      "message": "Negative control produced inconsistent results across repeats.",
+      "evidence": {
+        "control": "wrong",
+        "digests": [
+          "57b3fdf7f9b8410c18c29c0bb6fc53d262b63a8c95ec63f3c0eed2da075874dd",
+          "53f6fe728249bda236093b1bce1cdf738daf44017eddf995d61a0e79af1ea10e"
+        ],
+        "outcomes": [
+          "tests_failed",
+          "tests_failed"
+        ]
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": "365f72d8-0536-4d5c-a120-72d7db6fc91b",
+      "run_id": "5b5f0f1f-7192-4f59-be96-039f9f2dd430",
+      "task_slug": "add",
+      "phase": "oracle",
+      "control_id": "",
+      "repeat_index": 0,
+      "status": "completed",
+      "outcome": "passed",
+      "attempts": 1,
+      "exit_code": 0,
+      "duration_ms": 1373,
+      "peak_memory_mb": 28.9,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:00:53.172321Z",
+      "finished_at": "2026-12-16T04:00:56.867359Z",
+      "created_at": "2026-12-16T04:00:53.113430Z",
+      "result_digest": "032b87973bb7e3e307ceb54beb817ee1b8d8eaf66db498485ffa147a655708ef",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 2,
+        "failed": 0,
+        "passed": 2,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 2,
+        "cpu_sys_s": 0.093,
+        "cpu_user_s": 1.242,
+        "harness_ms": 1386,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 0
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "nodeid": "tasks/add/tests/test_add.py::test_add",
+          "outcome": "passed",
+          "duration_s": 0.0003
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/add/tests/test_add.py::test_flaky",
+          "outcome": "passed",
+          "duration_s": 0.0004
+        }
+      ],
+      "stdout_tail": "..                                                                       [100%]\n2 passed in 0.02s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 128,
+          "timeout_s": 20
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 134217728,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 134217728
+        },
+        "peak_rss_mb": 28.9,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "81cf49048984fc3e99970bca6240e33284d932c9ca2670cab61afca8e13063b0",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "313e6319-27ff-481e-891b-b01e74f58c8a",
+      "run_id": "5b5f0f1f-7192-4f59-be96-039f9f2dd430",
+      "task_slug": "add",
+      "phase": "oracle",
+      "control_id": "",
+      "repeat_index": 1,
+      "status": "completed",
+      "outcome": "tests_failed",
+      "attempts": 1,
+      "exit_code": 1,
+      "duration_ms": 1580,
+      "peak_memory_mb": 29.0,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:00:53.170665Z",
+      "finished_at": "2026-12-16T04:00:57.253481Z",
+      "created_at": "2026-12-16T04:00:53.113449Z",
+      "result_digest": "e0640272125a45431e0c02d23678d25537af44019b183e02aab5529e43211202",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 2,
+        "failed": 1,
+        "passed": 1,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 2,
+        "cpu_sys_s": 0.104,
+        "cpu_user_s": 1.428,
+        "harness_ms": 1608,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 1
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "nodeid": "tasks/add/tests/test_add.py::test_add",
+          "outcome": "passed",
+          "duration_s": 0.0004
+        },
+        {
+          "phase": "call",
+          "detail": "def test_flaky():\n        # deterministic flake: fails only on the second repeat\n>       assert os.environ.get('EVALFORGE_REPEAT_INDEX') != '1'\nE       AssertionError: assert '1' != '1'\nE        +  where '1' = get('EVALFORGE_REPEAT_INDEX')\nE        +    where get = environ({'PATH': '/usr/local/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1', 'P...EPEAT_INDEX': '1', 'PYTEST_VERSION': '8.3.4', 'PYTEST_CURRENT_TEST': 'tasks/add/tests/test_add.py::test_flaky (call)'}).get\nE        +      where environ({'PATH': '/usr/local/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1', 'P...EPEAT_INDEX': '1', 'PYTEST_VERSION': '8.3.4', 'PYTEST_CURRENT_TEST': 'tasks/add/tests/test_add.py::test_flaky (call)'}) = os.environ\n\ntasks/add/tests/test_add.py:12: AssertionError",
+          "nodeid": "tasks/add/tests/test_add.py::test_flaky",
+          "message": "AssertionError: assert '1' != '1'\n +  where '1' = get('EVALFORGE_REPEAT_INDEX')\n +    where get = environ({'PATH': '/usr/local/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1', 'P...EPEAT_INDEX': '1', 'PYTEST_VERSION': '8.3.4', 'PYTEST_CURRENT_TEST': 'tasks/add/tests/test_add.py::test_flaky (call)'}).get\n +      where environ({'PATH': '/usr/local/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1', 'P...EPEAT_INDEX': '1', 'PY...[truncated 110 chars]",
+          "outcome": "failed",
+          "duration_s": 0.0009
+        }
+      ],
+      "stdout_tail": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n__________________________________ test_flaky __________________________________\n\n    def test_flaky():\n        # deterministic flake: fails only on the second repeat\n>       assert os.environ.get('EVALFORGE_REPEAT_INDEX') != '1'\nE       AssertionError: assert '1' != '1'\nE        +  where '1' = get('EVALFORGE_REPEAT_INDEX')\nE        +    where get = environ({'PATH': '/usr/local/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1', 'P...EPEAT_INDEX': '1', 'PYTEST_VERSION': '8.3.4', 'PYTEST_CURRENT_TEST': 'tasks/add/tests/test_add.py::test_flaky (call)'}).get\nE        +      where environ({'PATH': '/usr/local/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1', 'P...EPEAT_INDEX': '1', 'PYTEST_VERSION': '8.3.4', 'PYTEST_CURRENT_TEST': 'tasks/add/tests/test_add.py::test_flaky (call)'}) = os.environ\n\ntasks/add/tests/test_add.py:12: AssertionError\n=========================== short test summary info ============================\nFAILED tasks/add/tests/test_add.py::test_flaky - AssertionError: assert '1' !...\n1 failed, 1 passed in 0.06s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 128,
+          "timeout_s": 20
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 134217728,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 134217728
+        },
+        "peak_rss_mb": 29.0,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "06bf69b0c13275fecc614a1ff3f440adafc9d9a55a518714c0237798ca402a0e",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "77d11299-cf34-4b8b-941b-0172f535e86a",
+      "run_id": "5b5f0f1f-7192-4f59-be96-039f9f2dd430",
+      "task_slug": "add",
+      "phase": "negative_control",
+      "control_id": "wrong",
+      "repeat_index": 0,
+      "status": "completed",
+      "outcome": "tests_failed",
+      "attempts": 1,
+      "exit_code": 1,
+      "duration_ms": 1420,
+      "peak_memory_mb": 29.2,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:00:53.161790Z",
+      "finished_at": "2026-12-16T04:00:57.037666Z",
+      "created_at": "2026-12-16T04:00:53.113463Z",
+      "result_digest": "57b3fdf7f9b8410c18c29c0bb6fc53d262b63a8c95ec63f3c0eed2da075874dd",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 2,
+        "failed": 1,
+        "passed": 1,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 2,
+        "cpu_sys_s": 0.087,
+        "cpu_user_s": 1.323,
+        "harness_ms": 1444,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 1
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "detail": "def test_add():\n>       assert add(2, 3) == 5\nE       assert -1 == 5\nE        +  where -1 = add(2, 3)\n\ntasks/add/tests/test_add.py:7: AssertionError",
+          "nodeid": "tasks/add/tests/test_add.py::test_add",
+          "message": "assert -1 == 5\n +  where -1 = add(2, 3)",
+          "outcome": "failed",
+          "duration_s": 0.0007
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/add/tests/test_add.py::test_flaky",
+          "outcome": "passed",
+          "duration_s": 0.0004
+        }
+      ],
+      "stdout_tail": "F.                                                                       [100%]\n=================================== FAILURES ===================================\n___________________________________ test_add ___________________________________\n\n    def test_add():\n>       assert add(2, 3) == 5\nE       assert -1 == 5\nE        +  where -1 = add(2, 3)\n\ntasks/add/tests/test_add.py:7: AssertionError\n=========================== short test summary info ============================\nFAILED tasks/add/tests/test_add.py::test_add - assert -1 == 5\n1 failed, 1 passed in 0.05s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 128,
+          "timeout_s": 20
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 134217728,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 134217728
+        },
+        "peak_rss_mb": 29.2,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "e161963d24678545fba0bd8d519393e84fea9cd3b2e025fccf1a97f8aea36811",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "405ce02a-7e3b-4bbf-a67b-467cad60d502",
+      "run_id": "5b5f0f1f-7192-4f59-be96-039f9f2dd430",
+      "task_slug": "add",
+      "phase": "negative_control",
+      "control_id": "wrong",
+      "repeat_index": 1,
+      "status": "completed",
+      "outcome": "tests_failed",
+      "attempts": 1,
+      "exit_code": 1,
+      "duration_ms": 1474,
+      "peak_memory_mb": 29.0,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:00:53.174738Z",
+      "finished_at": "2026-12-16T04:00:57.236142Z",
+      "created_at": "2026-12-16T04:00:53.113475Z",
+      "result_digest": "53f6fe728249bda236093b1bce1cdf738daf44017eddf995d61a0e79af1ea10e",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 2,
+        "failed": 2,
+        "passed": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 2,
+        "cpu_sys_s": 0.096,
+        "cpu_user_s": 1.368,
+        "harness_ms": 1506,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 1
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "detail": "def test_add():\n>       assert add(2, 3) == 5\nE       assert -1 == 5\nE        +  where -1 = add(2, 3)\n\ntasks/add/tests/test_add.py:7: AssertionError",
+          "nodeid": "tasks/add/tests/test_add.py::test_add",
+          "message": "assert -1 == 5\n +  where -1 = add(2, 3)",
+          "outcome": "failed",
+          "duration_s": 0.0009
+        },
+        {
+          "phase": "call",
+          "detail": "def test_flaky():\n        # deterministic flake: fails only on the second repeat\n>       assert os.environ.get('EVALFORGE_REPEAT_INDEX') != '1'\nE       AssertionError: assert '1' != '1'\nE        +  where '1' = get('EVALFORGE_REPEAT_INDEX')\nE        +    where get = environ({'PATH': '/usr/local/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1', 'P...EPEAT_INDEX': '1', 'PYTEST_VERSION': '8.3.4', 'PYTEST_CURRENT_TEST': 'tasks/add/tests/test_add.py::test_flaky (call)'}).get\nE        +      where environ({'PATH': '/usr/local/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1', 'P...EPEAT_INDEX': '1', 'PYTEST_VERSION': '8.3.4', 'PYTEST_CURRENT_TEST': 'tasks/add/tests/test_add.py::test_flaky (call)'}) = os.environ\n\ntasks/add/tests/test_add.py:12: AssertionError",
+          "nodeid": "tasks/add/tests/test_add.py::test_flaky",
+          "message": "AssertionError: assert '1' != '1'\n +  where '1' = get('EVALFORGE_REPEAT_INDEX')\n +    where get = environ({'PATH': '/usr/local/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1', 'P...EPEAT_INDEX': '1', 'PYTEST_VERSION': '8.3.4', 'PYTEST_CURRENT_TEST': 'tasks/add/tests/test_add.py::test_flaky (call)'}).get\n +      where environ({'PATH': '/usr/local/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1', 'P...EPEAT_INDEX': '1', 'PY...[truncated 110 chars]",
+          "outcome": "failed",
+          "duration_s": 0.0007
+        }
+      ],
+      "stdout_tail": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n___________________________________ test_add ___________________________________\n\n    def test_add():\n>       assert add(2, 3) == 5\nE       assert -1 == 5\nE        +  where -1 = add(2, 3)\n\ntasks/add/tests/test_add.py:7: AssertionError\n__________________________________ test_flaky __________________________________\n\n    def test_flaky():\n        # deterministic flake: fails only on the second repeat\n>       assert os.environ.get('EVALFORGE_REPEAT_INDEX') != '1'\nE       AssertionError: assert '1' != '1'\nE        +  where '1' = get('EVALFORGE_REPEAT_INDEX')\nE        +    where get = environ({'PATH': '/usr/local/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1', 'P...EPEAT_INDEX': '1', 'PYTEST_VERSION': '8.3.4', 'PYTEST_CURRENT_TEST': 'tasks/add/tests/test_add.py::test_flaky (call)'}).get\nE        +      where environ({'PATH': '/usr/local/bin:/usr/bin:/bin', 'HOME': '/tmp', 'LANG': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1', 'P...EPEAT_INDEX': '1', 'PYTEST_VERSION': '8.3.4', 'PYTEST_CURRENT_TEST': 'tasks/add/tests/test_add.py::test_flaky (call)'}) = os.environ\n\ntasks/add/tests/test_add.py:12: AssertionError\n=========================== short test summary info ============================\nFAILED tasks/add/tests/test_add.py::test_add - assert -1 == 5\nFAILED tasks/add/tests/test_add.py::test_flaky - AssertionError: assert '1' !...\n2 failed in 0.07s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 128,
+          "timeout_s": 20
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 134217728,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 134217728
+        },
+        "peak_rss_mb": 29.0,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "a12f75100b75bac2030eaa608956388baf2ea538ccd483983c66cbd4fa76457b",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    }
+  ],
+  "caveats": [
+    "Runtime PASS means the reference solution is consistent with its tests and known-incorrect controls are rejected; it does not prove complete correctness.",
+    "Docker isolation is not a sufficient boundary for hostile code; only allow-listed original fixtures are executed."
+  ]
+}

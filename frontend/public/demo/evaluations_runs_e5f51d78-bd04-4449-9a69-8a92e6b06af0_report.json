@@ -1,0 +1,1002 @@
+{
+  "schema": "evalforge.evaluation-report/1",
+  "generated_at": "2026-12-16T04:02:25.248680+00:00",
+  "contains_mock_results": true,
+  "benchmark": {
+    "id": "17e15cb5-d348-4c4b-a106-0d22468bda55",
+    "name": "Synthetic Eval Suite",
+    "version": "1.0.0",
+    "sha256": "57dbde22cefe8a814c1c409152ba34e6771744f9d8313e67eba6d0233855c00a"
+  },
+  "run": {
+    "id": "e5f51d78-bd04-4449-9a69-8a92e6b06af0",
+    "status": "completed",
+    "created_at": "2026-12-16 04:01:44.800923+00:00",
+    "finished_at": "2026-12-16 04:01:54.845009+00:00",
+    "config": {
+      "judge": null,
+      "tasks": [
+        "fizzbuzz"
+      ],
+      "models": [
+        {
+          "model": "mock-expert",
+          "params": {
+            "max_tokens": 2048,
+            "temperature": 0.0
+          },
+          "provider": "mock"
+        },
+        {
+          "model": "mock-syntax",
+          "params": {
+            "max_tokens": 2048,
+            "temperature": 0.0
+          },
+          "provider": "mock"
+        },
+        {
+          "model": "mock-slowcode",
+          "params": {
+            "max_tokens": 2048,
+            "temperature": 0.0
+          },
+          "provider": "mock"
+        },
+        {
+          "model": "mock-chatty",
+          "params": {
+            "max_tokens": 2048,
+            "temperature": 0.0
+          },
+          "provider": "mock"
+        }
+      ],
+      "prompt": {
+        "name": "code-solution",
+        "version": 1
+      },
+      "trials": 1,
+      "timeout_s": 60,
+      "assertions": [
+        {
+          "id": "format",
+          "type": "format_valid",
+          "weight": 0.1
+        },
+        {
+          "id": "tests",
+          "type": "tests_pass_ratio",
+          "weight": 0.7
+        },
+        {
+          "id": "all_pass",
+          "type": "all_tests_pass",
+          "weight": 0.2
+        }
+      ],
+      "max_retries": 3
+    },
+    "prompt": {
+      "hash": "1ae60e7293a9c3b9b3edb2ce013fae0ce433767cff100038db2daa29e1fab2e4",
+      "name": "code-solution",
+      "format": "json_files",
+      "system": "You are a careful Python programmer solving a programming task. Return only what the task asks for. FORMAT: json_files. Respond with a single JSON object and nothing else: {\"files\": {\"solution.py\": \"<complete Python source>\"}, \"notes\": \"<optional one-line note>\"}",
+      "version": 1,
+      "template": "TASK_ID: {task_id}\nWrite the file `solution.py` for the task below. Use Python 3.12. Only the standard library and PyYAML are available.\n\n--- TASK INSTRUCTIONS ---\n{instructions}\n--- END ---\n"
+    },
+    "config_ref": null
+  },
+  "aggregate": {
+    "models": [
+      {
+        "model_key": "mock/mock-chatty#3",
+        "provider": "mock",
+        "model": "mock-chatty",
+        "is_mock": true,
+        "n_trials": 1,
+        "n_done": 1,
+        "n_scored": 1,
+        "n_provider_failures": 0,
+        "mean_score": 0.0,
+        "score_stdev": 0.0,
+        "pass_rate": 0.0,
+        "mean_rubric_score": 0.0,
+        "inconsistent_tasks": [],
+        "tasks": {
+          "fizzbuzz": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "n": 1,
+            "inconsistent": false,
+            "categories": [
+              "invalid_format"
+            ]
+          }
+        },
+        "failure_distribution": {
+          "invalid_format": 1
+        },
+        "latency_ms": {
+          "mean": 136,
+          "p50": 136.0,
+          "p95": 136.0,
+          "n": 1
+        },
+        "tokens": {
+          "input": 151,
+          "output": 33,
+          "trials_with_usage": 1,
+          "trials_missing_usage": 0
+        },
+        "cost_usd": {
+          "total": 0.0,
+          "complete": true,
+          "simulated": true
+        },
+        "judge": null
+      },
+      {
+        "model_key": "mock/mock-expert#0",
+        "provider": "mock",
+        "model": "mock-expert",
+        "is_mock": true,
+        "n_trials": 1,
+        "n_done": 1,
+        "n_scored": 1,
+        "n_provider_failures": 0,
+        "mean_score": 1.0,
+        "score_stdev": 0.0,
+        "pass_rate": 1.0,
+        "mean_rubric_score": 1.0,
+        "inconsistent_tasks": [],
+        "tasks": {
+          "fizzbuzz": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "n": 1,
+            "inconsistent": false,
+            "categories": [
+              "passed"
+            ]
+          }
+        },
+        "failure_distribution": {
+          "passed": 1
+        },
+        "latency_ms": {
+          "mean": 74,
+          "p50": 74.0,
+          "p95": 74.0,
+          "n": 1
+        },
+        "tokens": {
+          "input": 151,
+          "output": 64,
+          "trials_with_usage": 1,
+          "trials_missing_usage": 0
+        },
+        "cost_usd": {
+          "total": 0.0,
+          "complete": true,
+          "simulated": true
+        },
+        "judge": null
+      },
+      {
+        "model_key": "mock/mock-slowcode#2",
+        "provider": "mock",
+        "model": "mock-slowcode",
+        "is_mock": true,
+        "n_trials": 1,
+        "n_done": 1,
+        "n_scored": 1,
+        "n_provider_failures": 0,
+        "mean_score": 0.1,
+        "score_stdev": 0.0,
+        "pass_rate": 0.0,
+        "mean_rubric_score": null,
+        "inconsistent_tasks": [],
+        "tasks": {
+          "fizzbuzz": {
+            "mean": 0.1,
+            "min": 0.1,
+            "max": 0.1,
+            "n": 1,
+            "inconsistent": false,
+            "categories": [
+              "timeout"
+            ]
+          }
+        },
+        "failure_distribution": {
+          "timeout": 1
+        },
+        "latency_ms": {
+          "mean": 149,
+          "p50": 149.0,
+          "p95": 149.0,
+          "n": 1
+        },
+        "tokens": {
+          "input": 151,
+          "output": 26,
+          "trials_with_usage": 1,
+          "trials_missing_usage": 0
+        },
+        "cost_usd": {
+          "total": 0.0,
+          "complete": true,
+          "simulated": true
+        },
+        "judge": null
+      },
+      {
+        "model_key": "mock/mock-syntax#1",
+        "provider": "mock",
+        "model": "mock-syntax",
+        "is_mock": true,
+        "n_trials": 1,
+        "n_done": 1,
+        "n_scored": 1,
+        "n_provider_failures": 0,
+        "mean_score": 0.1,
+        "score_stdev": 0.0,
+        "pass_rate": 0.0,
+        "mean_rubric_score": null,
+        "inconsistent_tasks": [],
+        "tasks": {
+          "fizzbuzz": {
+            "mean": 0.1,
+            "min": 0.1,
+            "max": 0.1,
+            "n": 1,
+            "inconsistent": false,
+            "categories": [
+              "implementation_failure"
+            ]
+          }
+        },
+        "failure_distribution": {
+          "implementation_failure": 1
+        },
+        "latency_ms": {
+          "mean": 61,
+          "p50": 61.0,
+          "p95": 61.0,
+          "n": 1
+        },
+        "tokens": {
+          "input": 151,
+          "output": 20,
+          "trials_with_usage": 1,
+          "trials_missing_usage": 0
+        },
+        "cost_usd": {
+          "total": 0.0,
+          "complete": true,
+          "simulated": true
+        },
+        "judge": null
+      }
+    ],
+    "tasks": [
+      "fizzbuzz"
+    ],
+    "contains_mock_results": true
+  },
+  "trials": [
+    {
+      "id": "d539c672-2947-475a-9d5a-5ec4ca169b97",
+      "run_id": "e5f51d78-bd04-4449-9a69-8a92e6b06af0",
+      "task_slug": "fizzbuzz",
+      "model_key": "mock/mock-chatty#3",
+      "provider": "mock",
+      "model": "mock-chatty",
+      "is_mock": true,
+      "trial_index": 0,
+      "status": "completed",
+      "final_score": 0.0,
+      "category": "invalid_format",
+      "confidence": 0.95,
+      "latency_ms": 136,
+      "usage": {
+        "total": 184,
+        "input_tokens": 151,
+        "output_tokens": 33
+      },
+      "cost_usd": 0.0,
+      "judge_status": null,
+      "judge_score": null,
+      "exec_outcome": null,
+      "started_at": "2026-12-16 04:01:45.034119+00:00",
+      "finished_at": "2026-12-16 04:01:45.123097+00:00",
+      "params": {
+        "max_tokens": 2048,
+        "temperature": 0.0
+      },
+      "request": {
+        "prompt": "code-solution@v1",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a careful Python programmer solving a programming task. Return only what the task asks for. FORMAT: json_files. Respond with a single JSON object and nothing else: {\"files\": {\"solution.py\": \"<complete Python source>\"}, \"notes\": \"<optional one-line note>\"}"
+          },
+          {
+            "role": "user",
+            "content": "TASK_ID: fizzbuzz\nWrite the file `solution.py` for the task below. Use Python 3.12. Only the standard library and PyYAML are available.\n\n--- TASK INSTRUCTIONS ---\n# FizzBuzz list\n\nImplement `fizzbuzz(n)` returning a list of strings for 1..n: multiples of 3 are \"Fizz\", of 5 \"Buzz\", of both \"FizzBuzz\", others the decimal string.\n--- END ---\n"
+          }
+        ],
+        "json_mode": true,
+        "parameters": {
+          "max_tokens": 2048,
+          "temperature": 0.0
+        }
+      },
+      "response_text": "Sure! Here's my thinking: you'd loop over the numbers and build the result. I hope that helps - let me know if you want more detail.",
+      "response_meta": {
+        "attempts": 1,
+        "simulated": true,
+        "request_id": "mock-53754639",
+        "retry_events": [],
+        "finish_reason": "stop"
+      },
+      "parse": {
+        "ok": false,
+        "notes": null,
+        "errors": [
+          "response is not valid JSON"
+        ],
+        "format": "json_files",
+        "lenient": false,
+        "code_chars": 0
+      },
+      "extracted_code": null,
+      "score": {
+        "kind": "deterministic",
+        "score": 0.0,
+        "rubric": {
+          "kind": "deterministic",
+          "score": 0.0,
+          "coverage": 0.7,
+          "criteria": [
+            {
+              "id": "correct",
+              "kind": "automated",
+              "basis": "code was not executed",
+              "score": null,
+              "weight": 0.7,
+              "description": "Produces the specified results"
+            },
+            {
+              "id": "clarity",
+              "kind": "manual",
+              "basis": "manual criterion: not deterministically scorable",
+              "score": null,
+              "weight": 0.3,
+              "description": "Readable, idiomatic code"
+            }
+          ]
+        },
+        "execution": null,
+        "assertions": [
+          {
+            "id": "format",
+            "type": "format_valid",
+            "score": 0.0,
+            "detail": "response did not match the required structure",
+            "passed": false,
+            "weight": 0.1
+          },
+          {
+            "id": "tests",
+            "type": "tests_pass_ratio",
+            "score": 0.0,
+            "detail": "code was not executed",
+            "passed": false,
+            "weight": 0.7
+          },
+          {
+            "id": "all_pass",
+            "type": "all_tests_pass",
+            "score": 0.0,
+            "detail": "at least one test did not pass (or none ran)",
+            "passed": false,
+            "weight": 0.2
+          }
+        ]
+      },
+      "classification": {
+        "label": "Invalid response format",
+        "summary": "The response did not match the required output format, so no code could be extracted.",
+        "category": "invalid_format",
+        "evidence": [
+          {
+            "type": "parse_errors",
+            "errors": [
+              "response is not valid JSON"
+            ]
+          }
+        ],
+        "confidence": 0.95
+      },
+      "judge": null,
+      "error": null,
+      "attempts": 1,
+      "worker": "b26f8aa585f0:1",
+      "exec_job_id": null,
+      "observability_note": "Only observable data is shown: the request sent, the response text, parsing, execution evidence and scoring decisions. Hidden model reasoning is not accessible and is not displayed."
+    },
+    {
+      "id": "8746eb3d-8011-4cff-b8dc-3cd5f4776b2e",
+      "run_id": "e5f51d78-bd04-4449-9a69-8a92e6b06af0",
+      "task_slug": "fizzbuzz",
+      "model_key": "mock/mock-expert#0",
+      "provider": "mock",
+      "model": "mock-expert",
+      "is_mock": true,
+      "trial_index": 0,
+      "status": "completed",
+      "final_score": 1.0,
+      "category": "passed",
+      "confidence": 0.6,
+      "latency_ms": 74,
+      "usage": {
+        "total": 215,
+        "input_tokens": 151,
+        "output_tokens": 64
+      },
+      "cost_usd": 0.0,
+      "judge_status": null,
+      "judge_score": null,
+      "exec_outcome": "passed",
+      "started_at": "2026-12-16 04:01:44.889978+00:00",
+      "finished_at": "2026-12-16 04:01:47.854273+00:00",
+      "params": {
+        "max_tokens": 2048,
+        "temperature": 0.0
+      },
+      "request": {
+        "prompt": "code-solution@v1",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a careful Python programmer solving a programming task. Return only what the task asks for. FORMAT: json_files. Respond with a single JSON object and nothing else: {\"files\": {\"solution.py\": \"<complete Python source>\"}, \"notes\": \"<optional one-line note>\"}"
+          },
+          {
+            "role": "user",
+            "content": "TASK_ID: fizzbuzz\nWrite the file `solution.py` for the task below. Use Python 3.12. Only the standard library and PyYAML are available.\n\n--- TASK INSTRUCTIONS ---\n# FizzBuzz list\n\nImplement `fizzbuzz(n)` returning a list of strings for 1..n: multiples of 3 are \"Fizz\", of 5 \"Buzz\", of both \"FizzBuzz\", others the decimal string.\n--- END ---\n"
+          }
+        ],
+        "json_mode": true,
+        "parameters": {
+          "max_tokens": 2048,
+          "temperature": 0.0
+        }
+      },
+      "response_text": "{\"files\": {\"solution.py\": \"def fizzbuzz(n):\\n    out = []\\n    for i in range(1, n + 1):\\n        word = (\\\"Fizz\\\" if i % 3 == 0 else \\\"\\\") + (\\\"Buzz\\\" if i % 5 == 0 else \\\"\\\")\\n        out.append(word or str(i))\\n    return out\\n\"}, \"notes\": \"mock correct\"}",
+      "response_meta": {
+        "attempts": 1,
+        "simulated": true,
+        "request_id": "mock-61244826",
+        "retry_events": [],
+        "finish_reason": "stop"
+      },
+      "parse": {
+        "ok": true,
+        "notes": "mock correct",
+        "errors": [],
+        "format": "json_files",
+        "lenient": false,
+        "code_chars": 189
+      },
+      "extracted_code": "def fizzbuzz(n):\n    out = []\n    for i in range(1, n + 1):\n        word = (\"Fizz\" if i % 3 == 0 else \"\") + (\"Buzz\" if i % 5 == 0 else \"\")\n        out.append(word or str(i))\n    return out\n",
+      "score": {
+        "kind": "deterministic",
+        "score": 1.0,
+        "rubric": {
+          "kind": "deterministic",
+          "score": 1.0,
+          "coverage": 0.7,
+          "criteria": [
+            {
+              "id": "correct",
+              "kind": "automated",
+              "basis": "4/4 tests in tasks/fizzbuzz/tests/test_fizzbuzz.py passed",
+              "score": 1.0,
+              "weight": 0.7,
+              "description": "Produces the specified results"
+            },
+            {
+              "id": "clarity",
+              "kind": "manual",
+              "basis": "manual criterion: not deterministically scorable",
+              "score": null,
+              "weight": 0.3,
+              "description": "Readable, idiomatic code"
+            }
+          ]
+        },
+        "execution": {
+          "error": null,
+          "tests": [
+            {
+              "phase": "call",
+              "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_plain",
+              "outcome": "passed",
+              "duration_s": 0.0002
+            },
+            {
+              "phase": "call",
+              "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizz",
+              "outcome": "passed",
+              "duration_s": 0.0001
+            },
+            {
+              "phase": "call",
+              "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_buzz",
+              "outcome": "passed",
+              "duration_s": 0.0001
+            },
+            {
+              "phase": "call",
+              "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizzbuzz",
+              "outcome": "passed",
+              "duration_s": 0.0001
+            }
+          ],
+          "job_id": "67dcacd3-1bb5-4510-bc15-cd6614c3d788",
+          "outcome": "passed",
+          "summary": {
+            "error": 0,
+            "stage": "done",
+            "total": 4,
+            "failed": 0,
+            "passed": 4,
+            "skipped": 0,
+            "xfailed": 0,
+            "xpassed": 0,
+            "packages": {
+              "pluggy": "1.7.0",
+              "pytest": "8.3.4",
+              "pyyaml": "6.0.2",
+              "iniconfig": "2.3.1",
+              "packaging": "26.4"
+            },
+            "collected": 4,
+            "cpu_sys_s": 0.02,
+            "cpu_user_s": 1.062,
+            "harness_ms": 1141,
+            "setup_error": null,
+            "missing_module": null,
+            "wall_timed_out": false,
+            "stderr_truncated": false,
+            "stdout_truncated": false,
+            "collection_errors": [],
+            "pytest_exitstatus": 0
+          },
+          "exit_code": 0,
+          "duration_ms": 1121,
+          "peak_memory_mb": 29.0
+        },
+        "assertions": [
+          {
+            "id": "format",
+            "type": "format_valid",
+            "score": 1.0,
+            "detail": "response matched the required structure",
+            "passed": true,
+            "weight": 0.1
+          },
+          {
+            "id": "tests",
+            "type": "tests_pass_ratio",
+            "score": 1.0,
+            "detail": "4/4 tests passed",
+            "passed": true,
+            "weight": 0.7
+          },
+          {
+            "id": "all_pass",
+            "type": "all_tests_pass",
+            "score": 1.0,
+            "detail": "every test passed",
+            "passed": true,
+            "weight": 0.2
+          }
+        ]
+      },
+      "classification": {
+        "label": "All tests passed",
+        "summary": "All tests passed. Caveat: no runtime validation exists for this benchmark version.",
+        "category": "passed",
+        "evidence": [
+          {
+            "type": "execution",
+            "error": null,
+            "outcome": "passed"
+          },
+          {
+            "type": "tests",
+            "total": 4,
+            "passed": 4
+          }
+        ],
+        "confidence": 0.6
+      },
+      "judge": null,
+      "error": null,
+      "attempts": 1,
+      "worker": "b26f8aa585f0:1",
+      "exec_job_id": "67dcacd3-1bb5-4510-bc15-cd6614c3d788",
+      "observability_note": "Only observable data is shown: the request sent, the response text, parsing, execution evidence and scoring decisions. Hidden model reasoning is not accessible and is not displayed."
+    },
+    {
+      "id": "7b6ff42d-1f1a-489e-832f-6df065d5846d",
+      "run_id": "e5f51d78-bd04-4449-9a69-8a92e6b06af0",
+      "task_slug": "fizzbuzz",
+      "model_key": "mock/mock-slowcode#2",
+      "provider": "mock",
+      "model": "mock-slowcode",
+      "is_mock": true,
+      "trial_index": 0,
+      "status": "completed",
+      "final_score": 0.1,
+      "category": "timeout",
+      "confidence": 0.9,
+      "latency_ms": 149,
+      "usage": {
+        "total": 177,
+        "input_tokens": 151,
+        "output_tokens": 26
+      },
+      "cost_usd": 0.0,
+      "judge_status": null,
+      "judge_score": null,
+      "exec_outcome": "timeout",
+      "started_at": "2026-12-16 04:01:45.034537+00:00",
+      "finished_at": "2026-12-16 04:01:54.822042+00:00",
+      "params": {
+        "max_tokens": 2048,
+        "temperature": 0.0
+      },
+      "request": {
+        "prompt": "code-solution@v1",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a careful Python programmer solving a programming task. Return only what the task asks for. FORMAT: json_files. Respond with a single JSON object and nothing else: {\"files\": {\"solution.py\": \"<complete Python source>\"}, \"notes\": \"<optional one-line note>\"}"
+          },
+          {
+            "role": "user",
+            "content": "TASK_ID: fizzbuzz\nWrite the file `solution.py` for the task below. Use Python 3.12. Only the standard library and PyYAML are available.\n\n--- TASK INSTRUCTIONS ---\n# FizzBuzz list\n\nImplement `fizzbuzz(n)` returning a list of strings for 1..n: multiples of 3 are \"Fizz\", of 5 \"Buzz\", of both \"FizzBuzz\", others the decimal string.\n--- END ---\n"
+          }
+        ],
+        "json_mode": true,
+        "parameters": {
+          "max_tokens": 2048,
+          "temperature": 0.0
+        }
+      },
+      "response_text": "{\"files\": {\"solution.py\": \"def fizzbuzz(*a, **k):\\n    while True:\\n        pass\\n\"}, \"notes\": \"mock slow\"}",
+      "response_meta": {
+        "attempts": 1,
+        "simulated": true,
+        "request_id": "mock-07555982",
+        "retry_events": [],
+        "finish_reason": "stop"
+      },
+      "parse": {
+        "ok": true,
+        "notes": "mock slow",
+        "errors": [],
+        "format": "json_files",
+        "lenient": false,
+        "code_chars": 52
+      },
+      "extracted_code": "def fizzbuzz(*a, **k):\n    while True:\n        pass\n",
+      "score": {
+        "kind": "deterministic",
+        "score": 0.1,
+        "rubric": {
+          "kind": "deterministic",
+          "score": null,
+          "coverage": 0.0,
+          "criteria": [
+            {
+              "id": "correct",
+              "kind": "automated",
+              "basis": "no executed tests matched the verifier reference",
+              "score": null,
+              "weight": 0.7,
+              "description": "Produces the specified results"
+            },
+            {
+              "id": "clarity",
+              "kind": "manual",
+              "basis": "manual criterion: not deterministically scorable",
+              "score": null,
+              "weight": 0.3,
+              "description": "Readable, idiomatic code"
+            }
+          ]
+        },
+        "execution": {
+          "error": null,
+          "tests": [],
+          "job_id": "0ace53c0-7a88-44a9-8f99-7059f370647d",
+          "outcome": "timeout",
+          "summary": {
+            "error": 0,
+            "stage": "done",
+            "total": 0,
+            "failed": 0,
+            "passed": 0,
+            "skipped": 0,
+            "xfailed": 0,
+            "xpassed": 0,
+            "packages": {
+              "pluggy": "1.7.0",
+              "pytest": "8.3.4",
+              "pyyaml": "6.0.2",
+              "iniconfig": "2.3.1",
+              "packaging": "26.4"
+            },
+            "collected": null,
+            "cpu_sys_s": 0.076,
+            "cpu_user_s": 7.89,
+            "harness_ms": 8018,
+            "setup_error": null,
+            "missing_module": null,
+            "wall_timed_out": false,
+            "stderr_truncated": false,
+            "stdout_truncated": false,
+            "collection_errors": [],
+            "pytest_exitstatus": null
+          },
+          "exit_code": null,
+          "duration_ms": 8004,
+          "peak_memory_mb": 28.8
+        },
+        "assertions": [
+          {
+            "id": "format",
+            "type": "format_valid",
+            "score": 1.0,
+            "detail": "response matched the required structure",
+            "passed": true,
+            "weight": 0.1
+          },
+          {
+            "id": "tests",
+            "type": "tests_pass_ratio",
+            "score": 0.0,
+            "detail": "0/0 tests passed",
+            "passed": false,
+            "weight": 0.7
+          },
+          {
+            "id": "all_pass",
+            "type": "all_tests_pass",
+            "score": 0.0,
+            "detail": "at least one test did not pass (or none ran)",
+            "passed": false,
+            "weight": 0.2
+          }
+        ]
+      },
+      "classification": {
+        "label": "Timeout",
+        "summary": "The generated code exceeded the sandbox time limit. The cause (e.g. non-terminating loop vs. slow algorithm) is not determined.",
+        "category": "timeout",
+        "evidence": [
+          {
+            "type": "execution",
+            "error": null,
+            "outcome": "timeout"
+          }
+        ],
+        "confidence": 0.9
+      },
+      "judge": null,
+      "error": null,
+      "attempts": 1,
+      "worker": "b26f8aa585f0:1",
+      "exec_job_id": "0ace53c0-7a88-44a9-8f99-7059f370647d",
+      "observability_note": "Only observable data is shown: the request sent, the response text, parsing, execution evidence and scoring decisions. Hidden model reasoning is not accessible and is not displayed."
+    },
+    {
+      "id": "b2bc9858-7f51-4286-bbe7-322ff3922ec5",
+      "run_id": "e5f51d78-bd04-4449-9a69-8a92e6b06af0",
+      "task_slug": "fizzbuzz",
+      "model_key": "mock/mock-syntax#1",
+      "provider": "mock",
+      "model": "mock-syntax",
+      "is_mock": true,
+      "trial_index": 0,
+      "status": "completed",
+      "final_score": 0.1,
+      "category": "implementation_failure",
+      "confidence": 0.9,
+      "latency_ms": 61,
+      "usage": {
+        "total": 171,
+        "input_tokens": 151,
+        "output_tokens": 20
+      },
+      "cost_usd": 0.0,
+      "judge_status": null,
+      "judge_score": null,
+      "exec_outcome": "verifier_error",
+      "started_at": "2026-12-16 04:01:45.034332+00:00",
+      "finished_at": "2026-12-16 04:01:48.441783+00:00",
+      "params": {
+        "max_tokens": 2048,
+        "temperature": 0.0
+      },
+      "request": {
+        "prompt": "code-solution@v1",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a careful Python programmer solving a programming task. Return only what the task asks for. FORMAT: json_files. Respond with a single JSON object and nothing else: {\"files\": {\"solution.py\": \"<complete Python source>\"}, \"notes\": \"<optional one-line note>\"}"
+          },
+          {
+            "role": "user",
+            "content": "TASK_ID: fizzbuzz\nWrite the file `solution.py` for the task below. Use Python 3.12. Only the standard library and PyYAML are available.\n\n--- TASK INSTRUCTIONS ---\n# FizzBuzz list\n\nImplement `fizzbuzz(n)` returning a list of strings for 1..n: multiples of 3 are \"Fizz\", of 5 \"Buzz\", of both \"FizzBuzz\", others the decimal string.\n--- END ---\n"
+          }
+        ],
+        "json_mode": true,
+        "parameters": {
+          "max_tokens": 2048,
+          "temperature": 0.0
+        }
+      },
+      "response_text": "{\"files\": {\"solution.py\": \"def fizzbuzz(\\n    return\\n\"}, \"notes\": \"mock syntax\"}",
+      "response_meta": {
+        "attempts": 1,
+        "simulated": true,
+        "request_id": "mock-92121148",
+        "retry_events": [],
+        "finish_reason": "stop"
+      },
+      "parse": {
+        "ok": true,
+        "notes": "mock syntax",
+        "errors": [],
+        "format": "json_files",
+        "lenient": false,
+        "code_chars": 25
+      },
+      "extracted_code": "def fizzbuzz(\n    return\n",
+      "score": {
+        "kind": "deterministic",
+        "score": 0.1,
+        "rubric": {
+          "kind": "deterministic",
+          "score": null,
+          "coverage": 0.0,
+          "criteria": [
+            {
+              "id": "correct",
+              "kind": "automated",
+              "basis": "no executed tests matched the verifier reference",
+              "score": null,
+              "weight": 0.7,
+              "description": "Produces the specified results"
+            },
+            {
+              "id": "clarity",
+              "kind": "manual",
+              "basis": "manual criterion: not deterministically scorable",
+              "score": null,
+              "weight": 0.3,
+              "description": "Readable, idiomatic code"
+            }
+          ]
+        },
+        "execution": {
+          "error": null,
+          "tests": [],
+          "job_id": "8851f9da-f2c0-4a81-9b23-71c6a6e075b6",
+          "outcome": "verifier_error",
+          "summary": {
+            "error": 0,
+            "stage": "done",
+            "total": 0,
+            "failed": 0,
+            "passed": 0,
+            "skipped": 0,
+            "xfailed": 0,
+            "xpassed": 0,
+            "packages": {
+              "pluggy": "1.7.0",
+              "pytest": "8.3.4",
+              "pyyaml": "6.0.2",
+              "iniconfig": "2.3.1",
+              "packaging": "26.4"
+            },
+            "collected": 0,
+            "cpu_sys_s": 0.076,
+            "cpu_user_s": 1.456,
+            "harness_ms": 1585,
+            "setup_error": null,
+            "missing_module": null,
+            "wall_timed_out": false,
+            "stderr_truncated": false,
+            "stdout_truncated": false,
+            "collection_errors": [
+              {
+                "detail": "/usr/local/lib/python3.12/site-packages/_pytest/python.py:493: in importtestmodule\n    mod = import_path(\n/usr/local/lib/python3.12/site-packages/_pytest/pathlib.py:587: in import_path\n    importlib.import_module(module_name)\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\n/usr/local/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:184: in exec_module\n    exec(co, module.__dict__)\ntasks/fizzbuzz/tests/test_fizzbuzz.py:1: in <module>\n    from solution import fizzbuzz\nE     File \"/work/ws/tasks/fizzbuzz/solution.py\", line 1\nE       def fizzbuzz(\nE                   ^\nE   SyntaxError: '(' was never closed",
+                "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py"
+              }
+            ],
+            "pytest_exitstatus": 2
+          },
+          "exit_code": 2,
+          "duration_ms": 1571,
+          "peak_memory_mb": 35.1
+        },
+        "assertions": [
+          {
+            "id": "format",
+            "type": "format_valid",
+            "score": 1.0,
+            "detail": "response matched the required structure",
+            "passed": true,
+            "weight": 0.1
+          },
+          {
+            "id": "tests",
+            "type": "tests_pass_ratio",
+            "score": 0.0,
+            "detail": "0/0 tests passed",
+            "passed": false,
+            "weight": 0.7
+          },
+          {
+            "id": "all_pass",
+            "type": "all_tests_pass",
+            "score": 0.0,
+            "detail": "at least one test did not pass (or none ran)",
+            "passed": false,
+            "weight": 0.2
+          }
+        ]
+      },
+      "classification": {
+        "label": "Implementation errors (exceptions / invalid code)",
+        "summary": "The generated code is not valid Python.",
+        "category": "implementation_failure",
+        "evidence": [
+          {
+            "type": "execution",
+            "error": null,
+            "outcome": "verifier_error"
+          },
+          {
+            "type": "collection_errors",
+            "errors": [
+              "en importlib._bootstrap>:935: in _load_unlocked\n    ???\n/usr/local/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:184: in exec_module\n    exec(co, module.__dict__)\ntasks/fizzbuzz/tests/test_fizzbuzz.py:1: in <module>\n    from solution import fizzbuzz\nE     File \"/work/ws/tasks/fizzbuzz/solution.py\", line 1\nE       def fizzbuzz(\nE                   ^\nE   SyntaxError: '(' was never closed"
+            ]
+          }
+        ],
+        "confidence": 0.9
+      },
+      "judge": null,
+      "error": null,
+      "attempts": 1,
+      "worker": "b26f8aa585f0:1",
+      "exec_job_id": "8851f9da-f2c0-4a81-9b23-71c6a6e075b6",
+      "observability_note": "Only observable data is shown: the request sent, the response text, parsing, execution evidence and scoring decisions. Hidden model reasoning is not accessible and is not displayed."
+    }
+  ],
+  "caveats": [
+    "Scores are deterministic (assertions over sandboxed test results). LLM-judge output, where present, is subjective, advisory and excluded from scores.",
+    "Failure categories describe observable behaviour with the stated confidence; they do not assert a reasoning cause. Hidden model reasoning is not accessible.",
+    "Generated code ran only inside the Phase 3 sandbox on an allow-listed synthetic benchmark. Docker is not a sufficient boundary for hostile code.",
+    "This report contains results from the MOCK provider: simulated, deterministic outputs that say nothing about real model quality."
+  ]
+}

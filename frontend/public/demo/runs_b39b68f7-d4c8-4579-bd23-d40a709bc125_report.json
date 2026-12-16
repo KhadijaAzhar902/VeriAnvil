@@ -1,0 +1,40 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:01:09.569813+00:00",
+  "benchmark": {
+    "id": "234711fd-c4c0-470f-af40-012d6b577c55",
+    "slug": "synthetic-exec-good",
+    "name": "Synthetic Exec Good"
+  },
+  "package": {
+    "version": "1.0.0",
+    "sha256": "d4e81bc926c50c9cc887c8f7cf79e8873bccabdd0e412279bd58690f47295b70",
+    "size_bytes": 7611,
+    "file_count": 13,
+    "task_count": 2
+  },
+  "run": {
+    "id": "b39b68f7-d4c8-4579-bd23-d40a709bc125",
+    "status": "completed",
+    "ruleset_version": null,
+    "attempts": 1,
+    "started_at": "2026-12-16T04:00:59.482613+00:00",
+    "finished_at": "2026-12-16T04:01:09.569813+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "PASS",
+    "policy": "runtime-verdict-1",
+    "disclaimer": "Passing tests show consistency between the reference solution and its verifier, not complete correctness.",
+    "explanation": "2/2 tasks passed, 0 failed, 0 inconclusive. The reference solutions pass, and known-incorrect controls are rejected. This is evidence of verifier consistency, not a proof of correctness."
+  },
+  "summary": {
+    "counts": {}
+  },
+  "findings": [],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

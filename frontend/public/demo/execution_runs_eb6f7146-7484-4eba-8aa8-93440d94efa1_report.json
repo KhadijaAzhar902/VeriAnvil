@@ -1,0 +1,537 @@
+{
+  "schema": "evalforge.execution-report/1",
+  "generated_at": "2026-12-16T04:02:25.791063+00:00",
+  "benchmark": {
+    "id": "6b8f48dc-35a8-4f3a-bf87-5d7a4d76cfdd",
+    "name": "Synthetic Exec Invalid Control",
+    "version": "1.0.0",
+    "sha256": "7fa9aa601e291ec1ce6610d7edbdebeea840deadad7f6401ea0b7d64f1acaa5b"
+  },
+  "static_qc": {
+    "verdict": "REVIEW",
+    "run_id": "4918a3b0-09f5-421e-9852-50c771e10e75",
+    "ruleset_version": "qc-1.33f3512d"
+  },
+  "runtime": {
+    "run_id": "eb6f7146-7484-4eba-8aa8-93440d94efa1",
+    "status": "completed",
+    "verdict": "INCONCLUSIVE",
+    "summary": {
+      "jobs": 4,
+      "tasks": {
+        "add": {
+          "oracle": {
+            "outcomes": [
+              "passed",
+              "passed"
+            ],
+            "consistent": true
+          },
+          "verdict": "INCONCLUSIVE",
+          "controls": {
+            "syntax-error": {
+              "state": "invalid",
+              "digests": [
+                "669b3a4cc583e98db146bd4584cd5d0ba4d3511785ed6cc2bc9d4375254987a7",
+                "669b3a4cc583e98db146bd4584cd5d0ba4d3511785ed6cc2bc9d4375254987a7"
+              ],
+              "outcomes": [
+                "verifier_error",
+                "verifier_error"
+              ],
+              "failed_tests": []
+            }
+          },
+          "valid_rejected_controls": 0
+        }
+      },
+      "counts": {
+        "medium": 1
+      },
+      "verdict": {
+        "value": "INCONCLUSIVE",
+        "policy": "runtime-verdict-1",
+        "disclaimer": "Passing tests show consistency between the reference solution and its verifier, not complete correctness.",
+        "explanation": "0/1 tasks passed, 0 failed, 1 inconclusive. At least one task could not be conclusively validated (environment limits, invalid or missing controls)."
+      },
+      "job_outcomes": {
+        "passed": 2,
+        "verifier_error": 2
+      }
+    },
+    "config": {
+      "plans": {
+        "add": {
+          "cpus": 1.0,
+          "slug": "add",
+          "image": "evalforge/runtime-py312:1",
+          "tests": [
+            "tasks/add/tests/test_add.py"
+          ],
+          "network": "none",
+          "controls": [
+            {
+              "id": "syntax-error",
+              "path": "tasks/add/controls/syntax-error.py",
+              "expected_failures": [
+                "test_add"
+              ],
+              "identical_to_oracle": false
+            }
+          ],
+          "problems": [],
+          "solution": "tasks/add/solution.py",
+          "memory_mb": 128,
+          "timeout_s": 20
+        }
+      },
+      "repeats": 2,
+      "runtime_image": "evalforge/runtime-py312:1"
+    },
+    "started_at": "2026-12-16 04:01:11.977657+00:00",
+    "finished_at": "2026-12-16 04:01:15.524303+00:00"
+  },
+  "findings": [
+    {
+      "rule_id": "EF-RUN-007",
+      "task": "add",
+      "severity": "medium",
+      "title": "Invalid negative control (syntax-error)",
+      "message": "Negative control is invalid: it failed by timeout, crash or verifier error rather than by wrong behaviour.",
+      "evidence": {
+        "control": "syntax-error",
+        "digests": [
+          "669b3a4cc583e98db146bd4584cd5d0ba4d3511785ed6cc2bc9d4375254987a7",
+          "669b3a4cc583e98db146bd4584cd5d0ba4d3511785ed6cc2bc9d4375254987a7"
+        ],
+        "outcomes": [
+          "verifier_error",
+          "verifier_error"
+        ],
+        "failed_tests": []
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": "d83eb0bf-03bf-4826-ad61-3b2fb0a9b270",
+      "run_id": "eb6f7146-7484-4eba-8aa8-93440d94efa1",
+      "task_slug": "add",
+      "phase": "oracle",
+      "control_id": "",
+      "repeat_index": 0,
+      "status": "completed",
+      "outcome": "passed",
+      "attempts": 1,
+      "exit_code": 0,
+      "duration_ms": 1019,
+      "peak_memory_mb": 29.1,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:01:11.971106Z",
+      "finished_at": "2026-12-16T04:01:14.914573Z",
+      "created_at": "2026-12-16T04:01:11.936515Z",
+      "result_digest": "95af67009cea3e4db8b4f6f26dd1c9173c9db88489399beac692c7db522e8069",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 2,
+        "failed": 0,
+        "passed": 2,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 2,
+        "cpu_sys_s": 0.052,
+        "cpu_user_s": 0.947,
+        "harness_ms": 1038,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 0
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "nodeid": "tasks/add/tests/test_add.py::test_add",
+          "outcome": "passed",
+          "duration_s": 0.0002
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/add/tests/test_add.py::test_negative",
+          "outcome": "passed",
+          "duration_s": 0.0002
+        }
+      ],
+      "stdout_tail": "..                                                                       [100%]\n2 passed in 0.01s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 128,
+          "timeout_s": 20
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 134217728,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 134217728
+        },
+        "peak_rss_mb": 29.1,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "cd6ca74b87e5dc5913e0436cbfb7e8ef2ad27fea543b43d01f75e9b0f1316916",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "249a9f42-6607-4d10-b358-b7bcfaaf6280",
+      "run_id": "eb6f7146-7484-4eba-8aa8-93440d94efa1",
+      "task_slug": "add",
+      "phase": "oracle",
+      "control_id": "",
+      "repeat_index": 1,
+      "status": "completed",
+      "outcome": "passed",
+      "attempts": 1,
+      "exit_code": 0,
+      "duration_ms": 1019,
+      "peak_memory_mb": 29.0,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:01:11.975057Z",
+      "finished_at": "2026-12-16T04:01:14.869340Z",
+      "created_at": "2026-12-16T04:01:11.936536Z",
+      "result_digest": "95af67009cea3e4db8b4f6f26dd1c9173c9db88489399beac692c7db522e8069",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 2,
+        "failed": 0,
+        "passed": 2,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 2,
+        "cpu_sys_s": 0.048,
+        "cpu_user_s": 0.929,
+        "harness_ms": 1038,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 0
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "nodeid": "tasks/add/tests/test_add.py::test_add",
+          "outcome": "passed",
+          "duration_s": 0.0002
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/add/tests/test_add.py::test_negative",
+          "outcome": "passed",
+          "duration_s": 0.0002
+        }
+      ],
+      "stdout_tail": "..                                                                       [100%]\n2 passed in 0.01s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 128,
+          "timeout_s": 20
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 134217728,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 134217728
+        },
+        "peak_rss_mb": 29.0,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "da50a0934dfd156de0b3e8054033b9ebbb49df2fc2f115a3427153ecb63bc2fc",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "1dc794f6-9ef8-4c7b-8ed6-64d4e5073dec",
+      "run_id": "eb6f7146-7484-4eba-8aa8-93440d94efa1",
+      "task_slug": "add",
+      "phase": "negative_control",
+      "control_id": "syntax-error",
+      "repeat_index": 0,
+      "status": "completed",
+      "outcome": "verifier_error",
+      "attempts": 1,
+      "exit_code": 2,
+      "duration_ms": 1675,
+      "peak_memory_mb": 35.1,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:01:11.971040Z",
+      "finished_at": "2026-12-16T04:01:15.500708Z",
+      "created_at": "2026-12-16T04:01:11.936549Z",
+      "result_digest": "669b3a4cc583e98db146bd4584cd5d0ba4d3511785ed6cc2bc9d4375254987a7",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 0,
+        "failed": 0,
+        "passed": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 0,
+        "cpu_sys_s": 0.1,
+        "cpu_user_s": 1.515,
+        "harness_ms": 1703,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [
+          {
+            "detail": "/usr/local/lib/python3.12/site-packages/_pytest/python.py:493: in importtestmodule\n    mod = import_path(\n/usr/local/lib/python3.12/site-packages/_pytest/pathlib.py:587: in import_path\n    importlib.import_module(module_name)\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\n/usr/local/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:184: in exec_module\n    exec(co, module.__dict__)\ntasks/add/tests/test_add.py:1: in <module>\n    from solution import add\nE     File \"/work/ws/tasks/add/solution.py\", line 1\nE       def add(a, b)\nE                    ^\nE   SyntaxError: expected ':'",
+            "nodeid": "tasks/add/tests/test_add.py"
+          }
+        ],
+        "pytest_exitstatus": 2
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [],
+      "stdout_tail": "\n==================================== ERRORS ====================================\n_________________ ERROR collecting tasks/add/tests/test_add.py _________________\n/usr/local/lib/python3.12/site-packages/_pytest/python.py:493: in importtestmodule\n    mod = import_path(\n/usr/local/lib/python3.12/site-packages/_pytest/pathlib.py:587: in import_path\n    importlib.import_module(module_name)\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\n/usr/local/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:184: in exec_module\n    exec(co, module.__dict__)\ntasks/add/tests/test_add.py:1: in <module>\n    from solution import add\nE     File \"/work/ws/tasks/add/solution.py\", line 1\nE       def add(a, b)\nE                    ^\nE   SyntaxError: expected ':'\n=========================== short test summary info ============================\nERROR tasks/add/tests/test_add.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.55s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 128,
+          "timeout_s": 20
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 134217728,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 134217728
+        },
+        "peak_rss_mb": 35.1,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "d7e8be8a2c203b90c9d45e78a1978493e2922472a52ed40e498ddee7d4c85910",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "99fae809-2abf-4117-8a62-f6ac1b1c966e",
+      "run_id": "eb6f7146-7484-4eba-8aa8-93440d94efa1",
+      "task_slug": "add",
+      "phase": "negative_control",
+      "control_id": "syntax-error",
+      "repeat_index": 1,
+      "status": "completed",
+      "outcome": "verifier_error",
+      "attempts": 1,
+      "exit_code": 2,
+      "duration_ms": 1625,
+      "peak_memory_mb": 35.2,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:01:11.977038Z",
+      "finished_at": "2026-12-16T04:01:15.461816Z",
+      "created_at": "2026-12-16T04:01:11.936562Z",
+      "result_digest": "669b3a4cc583e98db146bd4584cd5d0ba4d3511785ed6cc2bc9d4375254987a7",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 0,
+        "failed": 0,
+        "passed": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 0,
+        "cpu_sys_s": 0.072,
+        "cpu_user_s": 1.497,
+        "harness_ms": 1647,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [
+          {
+            "detail": "/usr/local/lib/python3.12/site-packages/_pytest/python.py:493: in importtestmodule\n    mod = import_path(\n/usr/local/lib/python3.12/site-packages/_pytest/pathlib.py:587: in import_path\n    importlib.import_module(module_name)\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\n/usr/local/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:184: in exec_module\n    exec(co, module.__dict__)\ntasks/add/tests/test_add.py:1: in <module>\n    from solution import add\nE     File \"/work/ws/tasks/add/solution.py\", line 1\nE       def add(a, b)\nE                    ^\nE   SyntaxError: expected ':'",
+            "nodeid": "tasks/add/tests/test_add.py"
+          }
+        ],
+        "pytest_exitstatus": 2
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [],
+      "stdout_tail": "\n==================================== ERRORS ====================================\n_________________ ERROR collecting tasks/add/tests/test_add.py _________________\n/usr/local/lib/python3.12/site-packages/_pytest/python.py:493: in importtestmodule\n    mod = import_path(\n/usr/local/lib/python3.12/site-packages/_pytest/pathlib.py:587: in import_path\n    importlib.import_module(module_name)\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\n/usr/local/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:184: in exec_module\n    exec(co, module.__dict__)\ntasks/add/tests/test_add.py:1: in <module>\n    from solution import add\nE     File \"/work/ws/tasks/add/solution.py\", line 1\nE       def add(a, b)\nE                    ^\nE   SyntaxError: expected ':'\n=========================== short test summary info ============================\nERROR tasks/add/tests/test_add.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.53s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 128,
+          "timeout_s": 20
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 134217728,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 134217728
+        },
+        "peak_rss_mb": 35.2,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "0c0e0a26b2cf595d636fab68931a1710059bd386bdb2478724cba3faf0be28d5",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    }
+  ],
+  "caveats": [
+    "Runtime PASS means the reference solution is consistent with its tests and known-incorrect controls are rejected; it does not prove complete correctness.",
+    "Docker isolation is not a sufficient boundary for hostile code; only allow-listed original fixtures are executed."
+  ]
+}

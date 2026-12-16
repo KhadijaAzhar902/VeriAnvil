@@ -1,0 +1,2 @@
+benchmark_id,benchmark,version_id,version,at,tasks,static_verdict,findings_total,runtime_verdict,findings_high,findings_medium
+dfc10196-3d51-4d6a-baed-bfe66f9f70e3,Synthetic Broken Deps,87e3c946-f53d-47dd-8d85-467c6821ae33,0.4.0,2026-12-16T04:00:29.442720+00:00,2,NO-GO,8,,3,5

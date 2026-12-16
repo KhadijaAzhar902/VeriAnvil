@@ -1,0 +1,58 @@
+{
+  "schema": "evalforge.analytics/1",
+  "generated_at": "2026-12-16T04:02:31.985383+00:00",
+  "filters": {
+    "benchmark_id": "7a28aba2-e1a9-49fa-a96f-e8e8ec13f3d4",
+    "version_id": null,
+    "provider": null,
+    "model": null,
+    "date_from": null,
+    "date_to": null
+  },
+  "quality": {
+    "points": [
+      {
+        "benchmark_id": "7a28aba2-e1a9-49fa-a96f-e8e8ec13f3d4",
+        "benchmark": "Synthetic Bad Rubric",
+        "version_id": "031f000c-c981-4cfd-a48a-84566f725fc6",
+        "version": "0.3.0",
+        "at": "2026-12-16T04:00:27.682512+00:00",
+        "tasks": 3,
+        "static_verdict": "NO-GO",
+        "findings": {
+          "high": 5,
+          "medium": 2
+        },
+        "findings_total": 7,
+        "runtime_verdict": null
+      }
+    ]
+  },
+  "models": {
+    "series": []
+  },
+  "failures": {
+    "total": {},
+    "by_model": {},
+    "by_day": {},
+    "trials_considered": 0
+  },
+  "regressions": {
+    "comparisons": [],
+    "total": 0,
+    "with_regression": 0,
+    "incomparable": 0,
+    "gate_decisions": {},
+    "gates": []
+  },
+  "findings": {
+    "benchmarks": []
+  },
+  "resources": {
+    "evaluations": [],
+    "validations": []
+  },
+  "configs": {
+    "configs": []
+  }
+}

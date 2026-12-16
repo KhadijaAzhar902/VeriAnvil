@@ -1,0 +1,2 @@
+benchmark_id,benchmark,version_id,version,at,tasks,static_verdict,findings_total,runtime_verdict,findings_medium,findings_low
+e0b54a03-e083-48db-94fa-4bbd196196d5,Synthetic Exec Timeout,0dd3fd41-82a9-477e-8bf0-d20e4bd28fff,1.0.0,2026-12-16T04:01:30.688771+00:00,1,REVIEW,4,FAIL,3,1

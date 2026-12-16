@@ -1,0 +1,140 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:01:38.592651+00:00",
+  "benchmark": {
+    "id": "1093c6ce-2bef-4b21-8ff6-c3ab4daec2d8",
+    "slug": "synthetic-exec-weak-verifier",
+    "name": "Synthetic Exec Weak Verifier"
+  },
+  "package": {
+    "version": "1.0.0",
+    "sha256": "b5f4d4974dae10bd0e61808f67fe0ae259ea3c2d51eeec01148e7428f1f2b9ad",
+    "size_bytes": 2211,
+    "file_count": 6,
+    "task_count": 1
+  },
+  "run": {
+    "id": "43f84ed4-9d20-42da-9328-060eca051f06",
+    "status": "completed",
+    "ruleset_version": "qc-1.33f3512d",
+    "attempts": 1,
+    "started_at": "2026-12-16T04:01:38.485596+00:00",
+    "finished_at": "2026-12-16T04:01:38.592651+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "REVIEW",
+    "reasons": [
+      "1 \u00d7 EF-CFG-004",
+      "1 \u00d7 EF-COV-001",
+      "1 \u00d7 EF-TASK-004"
+    ],
+    "policy_version": "verdict-1"
+  },
+  "summary": {
+    "counts": {
+      "total": 4,
+      "by_category": {
+        "coverage": 1,
+        "verifier": 1,
+        "completeness": 1,
+        "configuration": 1
+      },
+      "by_severity": {
+        "low": 1,
+        "medium": 3
+      },
+      "by_confidence": {
+        "confirmed": 2,
+        "heuristic": 2
+      }
+    },
+    "rules_executed": 53,
+    "rule_errors": [],
+    "coverage": {
+      "note": "Annotation-based traceability indicator; does not prove tests validate the requirement.",
+      "ratio": 0.0,
+      "per_task": {
+        "add": {
+          "annotated": 0,
+          "requirements": 1
+        }
+      },
+      "requirements_total": 1,
+      "requirements_annotated": 0
+    },
+    "tasks_analyzed": 1,
+    "tasks_total": 1
+  },
+  "findings": [
+    {
+      "id": "77fda32a-93da-4f0e-84e5-072f4c00b54a",
+      "rule_id": "EF-CFG-004",
+      "title": "Verifier timeout exceeds task timeout",
+      "category": "configuration",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "verifier timeout 30s > task timeout 20s",
+      "file": "manifest.json",
+      "task": "add",
+      "evidence": {
+        "task_timeout_s": 20,
+        "verifier_timeout_s": 30
+      },
+      "remediation": "Lower verifier.timeout_s or raise environment.timeout_s.",
+      "fingerprint": "492962ae0ee8fff506f3eb8a8d1db2f62e89681768f20a5ad65f9f73520adb63"
+    },
+    {
+      "id": "cb68d3bc-a7ad-4b6d-aedc-e992bdc4a493",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R1 ('Behaviour is verified by the tests') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "add",
+      "evidence": {
+        "requirement": "R1"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "bec351f1176b4835e5661e247f4d77901ac4037970660c4ca70c31cf8d30cb19"
+    },
+    {
+      "id": "0177c5b7-31b7-40f2-a45d-de7c2dfde486",
+      "rule_id": "EF-TASK-004",
+      "title": "Task has no rubric",
+      "category": "completeness",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "no rubric declared",
+      "file": "manifest.json",
+      "task": "add",
+      "evidence": {},
+      "remediation": "Add a rubric JSON file and reference it as `rubric`.",
+      "fingerprint": "a4451e0eb5b67f78c5485c6791ceb523056974351a4da6c2f285e43e4e166db9"
+    },
+    {
+      "id": "61fd7b63-ece9-4f11-a49a-e66d37306557",
+      "rule_id": "EF-VER-009",
+      "title": "Thin test suite",
+      "category": "verifier",
+      "severity": "low",
+      "confidence": "heuristic",
+      "message": "1 test function(s), 1 assertion(s) across 1 file(s)",
+      "file": "manifest.json",
+      "task": "add",
+      "evidence": {
+        "assertions": 1,
+        "test_functions": 1
+      },
+      "remediation": "Add tests for edge cases and varied inputs.",
+      "fingerprint": "f2a11bc01a4e6dbfb2e323b33d0ee7aa02baad7a01b15f29aec85473045d1b73"
+    }
+  ],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

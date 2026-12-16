@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getHealth } from "@/lib/api";
+import { DEMO } from "@/lib/demo";
 import { useApi } from "@/lib/useApi";
 import Icon from "./Icon";
 import Logo from "./Logo";
@@ -10,7 +11,7 @@ import ThemeSwitcher from "./ThemeSwitcher";
 import { Status } from "./ui";
 
 const NAV = [
-  { group: "Integrity", items: [["/", "Overview", "overview"], ["/benchmarks", "Benchmarks", "benchmarks"], ["/runs", "QC runs", "runs"],
+  { group: "Integrity", items: [...(DEMO ? [["/", "Home", "overview"], ["/research", "Research", "rules"]] : []), [DEMO ? "/overview" : "/", "Overview", "overview"], ["/benchmarks", "Benchmarks", "benchmarks"], ["/runs", "QC runs", "runs"],
     ["/executions", "Executions", "executions"], ["/findings", "Findings", "findings"], ["/rules", "Rules", "rules"]] },
   { group: "Evaluation", items: [["/evaluations", "Evaluations", "evaluations"], ["/regression", "Regression", "regression"],
     ["/gates", "Gates", "gates"], ["/analytics", "Analytics", "analytics"]] },
@@ -66,7 +67,7 @@ export default function Sidebar() {
         ))}
       </nav>
       <div className={`${open ? "block" : "hidden"} space-y-3 border-t border-line p-3 text-xs text-muted md:block ${collapsed ? "md:flex md:flex-col md:items-center md:px-1" : ""}`}>
-        <div className={`flex items-center justify-between ${narrow}`}><span>API</span><Status value={state} /></div>
+        <div className={`flex items-center justify-between ${narrow}`}><span>{DEMO ? "Demo snapshot" : "API"}</span>{DEMO ? <span>read-only</span> : <Status value={state} />}</div>
         <div className={narrow}><ThemeSwitcher /></div>
         {collapsed && <div className="hidden md:block"><ThemeSwitcher compact /></div>}
       </div>

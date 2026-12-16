@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
+import { DEMO } from "@/lib/demo";
 import { getOperatorToken, setOperatorToken } from "@/lib/api";
 
 /** Operator token for execution-control actions. Stored in this browser only (localStorage), sent as a Bearer header. */
-export default function OperatorToken({ onChange }: { onChange?: (has: boolean) => void }) {
+function LiveOperatorToken({ onChange }: { onChange?: (has: boolean) => void }) {
   const [val, setVal] = useState("");
   const [saved, setSaved] = useState(false);
   useEffect(() => { const t = getOperatorToken(); setVal(t); setSaved(!!t); onChange?.(!!t); }, [onChange]);
@@ -16,4 +17,9 @@ export default function OperatorToken({ onChange }: { onChange?: (has: boolean) 
       {saved && <span className="text-xs text-ok" role="status">saved locally</span>}
     </form>
   );
+}
+
+export default function OperatorToken(props: { onChange?: (has: boolean) => void }) {
+  if (DEMO) return <span className="text-xs text-muted">Read-only demo: starting and changing runs is disabled.</span>;
+  return <LiveOperatorToken {...props} />;
 }

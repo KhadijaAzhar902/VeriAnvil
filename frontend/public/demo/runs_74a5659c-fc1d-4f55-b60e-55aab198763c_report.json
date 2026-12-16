@@ -1,0 +1,197 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:00:39.048184+00:00",
+  "benchmark": {
+    "id": "824b9244-ae9b-4fa5-8d5f-d48770b70669",
+    "slug": "synthetic-text-utils",
+    "name": "Synthetic Text Utils"
+  },
+  "package": {
+    "version": "1.1.0",
+    "sha256": "79168f718e3f0c3f1b3994384ff66912bbd2e4bf3ef1fde7a66e71654cb13015",
+    "size_bytes": 3257,
+    "file_count": 10,
+    "task_count": 2
+  },
+  "run": {
+    "id": "74a5659c-fc1d-4f55-b60e-55aab198763c",
+    "status": "completed",
+    "ruleset_version": "qc-1.33f3512d",
+    "attempts": 1,
+    "started_at": "2026-12-16T04:00:38.963443+00:00",
+    "finished_at": "2026-12-16T04:00:39.048184+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "REVIEW",
+    "reasons": [
+      "3 \u00d7 EF-COV-001",
+      "1 \u00d7 EF-TASK-004",
+      "1 \u00d7 EF-VER-001"
+    ],
+    "policy_version": "verdict-1"
+  },
+  "summary": {
+    "counts": {
+      "total": 7,
+      "by_category": {
+        "coverage": 3,
+        "verifier": 2,
+        "reference": 1,
+        "completeness": 1
+      },
+      "by_severity": {
+        "low": 1,
+        "high": 1,
+        "info": 1,
+        "medium": 4
+      },
+      "by_confidence": {
+        "confirmed": 1,
+        "heuristic": 6
+      }
+    },
+    "rules_executed": 53,
+    "rule_errors": [],
+    "coverage": {
+      "note": "Annotation-based traceability indicator; does not prove tests validate the requirement.",
+      "ratio": 0.4,
+      "per_task": {
+        "ports": {
+          "annotated": 2,
+          "requirements": 2
+        },
+        "fizzbuzz": {
+          "annotated": 0,
+          "requirements": 3
+        }
+      },
+      "requirements_total": 5,
+      "requirements_annotated": 2
+    },
+    "tasks_analyzed": 2,
+    "tasks_total": 2
+  },
+  "findings": [
+    {
+      "id": "40e6e99a-45ec-4ca6-8ecb-8df2f402b2b2",
+      "rule_id": "EF-VER-001",
+      "title": "Test file contains no assertions or no test functions",
+      "category": "verifier",
+      "severity": "high",
+      "confidence": "heuristic",
+      "message": "tasks/fizzbuzz/tests/test_fizzbuzz.py: 1 test function(s), 0 assertion(s)",
+      "file": "tasks/fizzbuzz/tests/test_fizzbuzz.py",
+      "task": "fizzbuzz",
+      "evidence": {
+        "assertions": 0,
+        "test_functions": 1
+      },
+      "remediation": "Add assertions that check the task's observable behaviour.",
+      "fingerprint": "e0d57b0b216fea1d173291d899d9b4eee1ca7bf4700387bed05f352bc67200ea"
+    },
+    {
+      "id": "f23c8917-6157-419d-a802-8c7f32c28384",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R1 ('Plain numbers and multiples of 3 are handled') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "requirement": "R1"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "debfefb3f15b21ea57fcb0189cbea3d54ea9b26738d36d8705f26f352315ea05"
+    },
+    {
+      "id": "6c533bdd-3e1a-4d08-a1cf-a175ab8b663f",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R2 ('Multiples of 5 map to Buzz') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "requirement": "R2"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "7e937e40c44d9000c2fb42227270f2c354783aaecb2cc51e10a8498fcf84e734"
+    },
+    {
+      "id": "e89a3121-ef6c-4705-97a2-a9a6cb8890b4",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R3 ('Multiples of 15 map to FizzBuzz') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "requirement": "R3"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "98516349e0092e35e58c8b430299742839bf42cab512122b3dd297ba1858b2b1"
+    },
+    {
+      "id": "09c6d649-5aa2-4f63-9ae2-5f5fa68386e1",
+      "rule_id": "EF-TASK-004",
+      "title": "Task has no rubric",
+      "category": "completeness",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "no rubric declared",
+      "file": "manifest.json",
+      "task": "ports",
+      "evidence": {},
+      "remediation": "Add a rubric JSON file and reference it as `rubric`.",
+      "fingerprint": "9d07253be053d0e99e2dbeabbcdbe53d773538ff4bab7ee6f93da3cda1b25504"
+    },
+    {
+      "id": "7be1f799-7831-4661-8b54-042605e01716",
+      "rule_id": "EF-VER-009",
+      "title": "Thin test suite",
+      "category": "verifier",
+      "severity": "low",
+      "confidence": "heuristic",
+      "message": "1 test function(s), 0 assertion(s) across 1 file(s)",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "assertions": 0,
+        "test_functions": 1
+      },
+      "remediation": "Add tests for edge cases and varied inputs.",
+      "fingerprint": "b332c988eb01aaed6cc22a50e7b8a5fe3252f15c5ef3b2ca42164cd79c5ceb78"
+    },
+    {
+      "id": "4184efbf-2338-4faf-940a-836cb87b496f",
+      "rule_id": "EF-REF-003",
+      "title": "Files not referenced by any task",
+      "category": "reference",
+      "severity": "info",
+      "confidence": "heuristic",
+      "message": "1 file(s) are not referenced by any task",
+      "file": null,
+      "task": null,
+      "evidence": {
+        "files": [
+          "tasks/ports/rubric.json"
+        ],
+        "total": 1
+      },
+      "remediation": "Reference the files from the manifest or remove them.",
+      "fingerprint": "45701383cb9a0f33362bcac96b1d0065b07632d2e1c29b37919fa2a964968328"
+    }
+  ],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

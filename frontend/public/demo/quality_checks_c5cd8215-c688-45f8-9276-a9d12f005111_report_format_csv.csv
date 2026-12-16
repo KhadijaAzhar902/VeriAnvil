@@ -1,0 +1,2 @@
+check,status,observed,threshold,message
+evaluation.min_mean_score,FAIL,"{""mock/mock-expert"": 1.0, ""mock/mock-sloppy"": 0.1}",0.9,mean score: mock/mock-sloppy: mean score 0.1 vs limit 0.9

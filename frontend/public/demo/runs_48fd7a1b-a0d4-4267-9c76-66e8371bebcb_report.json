@@ -1,0 +1,145 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:00:40.714370+00:00",
+  "benchmark": {
+    "id": "17e15cb5-d348-4c4b-a106-0d22468bda55",
+    "slug": "synthetic-eval-suite",
+    "name": "Synthetic Eval Suite"
+  },
+  "package": {
+    "version": "1.0.0",
+    "sha256": "57dbde22cefe8a814c1c409152ba34e6771744f9d8313e67eba6d0233855c00a",
+    "size_bytes": 11157,
+    "file_count": 22,
+    "task_count": 4
+  },
+  "run": {
+    "id": "48fd7a1b-a0d4-4267-9c76-66e8371bebcb",
+    "status": "completed",
+    "ruleset_version": "qc-1.33f3512d",
+    "attempts": 1,
+    "started_at": "2026-12-16T04:00:40.608228+00:00",
+    "finished_at": "2026-12-16T04:00:40.714370+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "REVIEW",
+    "reasons": [
+      "4 \u00d7 EF-COV-001"
+    ],
+    "policy_version": "verdict-1"
+  },
+  "summary": {
+    "counts": {
+      "total": 4,
+      "by_category": {
+        "coverage": 4
+      },
+      "by_severity": {
+        "medium": 4
+      },
+      "by_confidence": {
+        "heuristic": 4
+      }
+    },
+    "rules_executed": 53,
+    "rule_errors": [],
+    "coverage": {
+      "note": "Annotation-based traceability indicator; does not prove tests validate the requirement.",
+      "ratio": 0.0,
+      "per_task": {
+        "ports": {
+          "annotated": 0,
+          "requirements": 1
+        },
+        "slugify": {
+          "annotated": 0,
+          "requirements": 1
+        },
+        "fizzbuzz": {
+          "annotated": 0,
+          "requirements": 1
+        },
+        "running-total": {
+          "annotated": 0,
+          "requirements": 1
+        }
+      },
+      "requirements_total": 4,
+      "requirements_annotated": 0
+    },
+    "tasks_analyzed": 4,
+    "tasks_total": 4
+  },
+  "findings": [
+    {
+      "id": "cd781363-41d8-46eb-9d3e-28a7289f3b0d",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R1 ('Behaviour matches the specification') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "requirement": "R1"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "debfefb3f15b21ea57fcb0189cbea3d54ea9b26738d36d8705f26f352315ea05"
+    },
+    {
+      "id": "d5e05a91-2f3b-4722-8e61-54bc4aaaafe1",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R1 ('Behaviour matches the specification') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "ports",
+      "evidence": {
+        "requirement": "R1"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "bcfe61953859823f11e5d788e12d296dc55d84309fcefb939f0ee7c3d203b6da"
+    },
+    {
+      "id": "3974b258-3f73-449b-9abc-d27ba39c1125",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R1 ('Behaviour matches the specification') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "running-total",
+      "evidence": {
+        "requirement": "R1"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "4eb77aaca2f3864bc792e65fef9a767d74faf3ab6af1be78b7e759b740b1033c"
+    },
+    {
+      "id": "9557bf91-9ab7-4738-9459-407d990a9df8",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R1 ('Behaviour matches the specification') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "slugify",
+      "evidence": {
+        "requirement": "R1"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "9c0194cb67d7d4b5ede8b8cbed08fa51181c31f1840a5371e6574d3931358bd3"
+    }
+  ],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

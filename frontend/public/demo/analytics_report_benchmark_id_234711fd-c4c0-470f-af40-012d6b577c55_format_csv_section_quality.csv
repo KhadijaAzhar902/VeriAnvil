@@ -1,0 +1,2 @@
+benchmark_id,benchmark,version_id,version,at,tasks,static_verdict,findings_total,runtime_verdict
+234711fd-c4c0-470f-af40-012d6b577c55,Synthetic Exec Good,aad4f52f-740d-45b3-a5c8-7753960dfb6b,1.0.0,2026-12-16T04:00:57.844330+00:00,2,GO,0,PASS

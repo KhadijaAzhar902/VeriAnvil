@@ -1,0 +1,216 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:00:29.557803+00:00",
+  "benchmark": {
+    "id": "dfc10196-3d51-4d6a-baed-bfe66f9f70e3",
+    "slug": "synthetic-broken-deps",
+    "name": "Synthetic Broken Deps"
+  },
+  "package": {
+    "version": "0.4.0",
+    "sha256": "832c2d694365f79dcf61d9901599c94e6253ec472d972d58f76fae4576e6a6db",
+    "size_bytes": 3560,
+    "file_count": 11,
+    "task_count": 2
+  },
+  "run": {
+    "id": "732ef055-45de-4f96-974e-71c1f4302af3",
+    "status": "completed",
+    "ruleset_version": "qc-1.33f3512d",
+    "attempts": 1,
+    "started_at": "2026-12-16T04:00:29.468910+00:00",
+    "finished_at": "2026-12-16T04:00:29.557803+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "NO-GO",
+    "reasons": [
+      "1 \u00d7 EF-DEP-002",
+      "1 \u00d7 EF-DEP-004",
+      "1 \u00d7 EF-REF-001"
+    ],
+    "policy_version": "verdict-1"
+  },
+  "summary": {
+    "counts": {
+      "total": 8,
+      "by_category": {
+        "reference": 1,
+        "dependency": 5,
+        "configuration": 2
+      },
+      "by_severity": {
+        "high": 3,
+        "medium": 5
+      },
+      "by_confidence": {
+        "confirmed": 7,
+        "heuristic": 1
+      }
+    },
+    "rules_executed": 53,
+    "rule_errors": [],
+    "coverage": {
+      "note": "Annotation-based traceability indicator; does not prove tests validate the requirement.",
+      "ratio": 1.0,
+      "per_task": {
+        "ports": {
+          "annotated": 2,
+          "requirements": 2
+        },
+        "fizzbuzz": {
+          "annotated": 3,
+          "requirements": 3
+        }
+      },
+      "requirements_total": 5,
+      "requirements_annotated": 5
+    },
+    "tasks_analyzed": 2,
+    "tasks_total": 2
+  },
+  "findings": [
+    {
+      "id": "19ccee88-9de2-4852-8b84-85ee550c702b",
+      "rule_id": "EF-DEP-002",
+      "title": "Conflicting pins for the same package",
+      "category": "dependency",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "'pyyaml' pinned to ['6.0.1', '6.0.2']",
+      "file": "manifest.json",
+      "task": "ports",
+      "evidence": {
+        "package": "pyyaml",
+        "versions": [
+          "6.0.1",
+          "6.0.2"
+        ]
+      },
+      "remediation": "Keep exactly one pin per package.",
+      "fingerprint": "12d07111379bcbd07b88574c303d7aa651a3ef93cc715e5b385701173b541838"
+    },
+    {
+      "id": "3f4bbf32-9c4b-4fe1-a28b-0244d3b3b4bd",
+      "rule_id": "EF-DEP-004",
+      "title": "Unparseable dependency specifier",
+      "category": "dependency",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "cannot parse dependency '@@bad-spec'",
+      "file": "manifest.json",
+      "task": "ports",
+      "evidence": {
+        "line": null,
+        "spec": "@@bad-spec"
+      },
+      "remediation": "Correct the specifier, e.g. `numpy==1.26.4`.",
+      "fingerprint": "753a1267ec2043f148998dd0a5afa5f4654f345cd712f98aa50483dd8a5e3beb"
+    },
+    {
+      "id": "4a684c66-f39b-4af2-98e3-bea8982541e8",
+      "rule_id": "EF-REF-001",
+      "title": "Referenced file does not exist",
+      "category": "reference",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "dependency_file 'requirements.lock' not found in package",
+      "file": "manifest.json",
+      "task": "ports",
+      "evidence": {
+        "role": "dependency_file",
+        "declared": "requirements.lock"
+      },
+      "remediation": "Add the file at the declared path or correct the path (paths are case-sensitive and relative to the package root).",
+      "fingerprint": "af47fd1238789620a201c5f9fc2d19c05b437a1a310bf2a52f6d7f4bd157c700"
+    },
+    {
+      "id": "7f4919b1-8c12-46bc-b217-83ff387ed283",
+      "rule_id": "EF-CFG-001",
+      "title": "Container image is not pinned",
+      "category": "configuration",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "image 'python:latest' has no pinned tag",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "image": "python:latest"
+      },
+      "remediation": "Use e.g. `python:3.12.7-slim` or `image@sha256:<digest>`.",
+      "fingerprint": "2814098fb9009a289feb60d1a1038e660e298e9b0cfc0417f8a56f49bdd85456"
+    },
+    {
+      "id": "9e61c2b6-2ca8-4d90-ac7d-622fd5b0b388",
+      "rule_id": "EF-CFG-001",
+      "title": "Container image is not pinned",
+      "category": "configuration",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "image 'python:latest' has no pinned tag",
+      "file": "manifest.json",
+      "task": "ports",
+      "evidence": {
+        "image": "python:latest"
+      },
+      "remediation": "Use e.g. `python:3.12.7-slim` or `image@sha256:<digest>`.",
+      "fingerprint": "786f4e94e14e8c647018decb3026d94d8f4e3c6694b09045395f05b28d3b8381"
+    },
+    {
+      "id": "89bd3bbf-ac55-4fa3-b1cc-536303c6edfe",
+      "rule_id": "EF-DEP-001",
+      "title": "Python dependency is not exactly pinned",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "'requests>=2' is not pinned to an exact version",
+      "file": "manifest.json",
+      "task": "ports",
+      "evidence": {
+        "line": null,
+        "spec": "requests>=2"
+      },
+      "remediation": "Pin the dependency to an exact version, e.g. `requests==2.32.3`.",
+      "fingerprint": "c2292279a88800749eb97f33886ac09598820987e81a3023dab27b7aaab4ea1b"
+    },
+    {
+      "id": "63d4846a-6c92-4bc8-bdbd-47eeaf5f7602",
+      "rule_id": "EF-DEP-001",
+      "title": "Python dependency is not exactly pinned",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "'numpy' is not pinned to an exact version",
+      "file": "tasks/ports/req.txt",
+      "task": "ports",
+      "evidence": {
+        "line": 2,
+        "spec": "numpy"
+      },
+      "remediation": "Pin the dependency to an exact version, e.g. `requests==2.32.3`.",
+      "fingerprint": "a8727012d552447c3790e568447e41de4f3758db783df789bdbcc536afa51b27"
+    },
+    {
+      "id": "eba63f88-08a9-477d-abed-5321dc72670b",
+      "rule_id": "EF-DEP-003",
+      "title": "Imported package is not a declared dependency",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "tasks/ports/solution.py:8 imports 'mystery_lib' which is not declared",
+      "file": "tasks/ports/solution.py",
+      "task": "ports",
+      "evidence": {
+        "line": 8,
+        "module": "mystery_lib"
+      },
+      "remediation": "Declare the package (pinned) in dependencies.python or a dependency file.",
+      "fingerprint": "24becf8c2e5588d3b9f1a3b4cb1041a4187f50fb82c58a3a63e8bbe1bab14e1d"
+    }
+  ],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

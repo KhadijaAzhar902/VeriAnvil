@@ -1,0 +1,5 @@
+model,task,status,baseline_mean,candidate_mean,delta,baseline_n,candidate_n,reason,confidence
+mock/mock-expert,fizzbuzz,stable,1.0,1.0,0.0,3,3,,high
+mock/mock-expert,slugify,stable,1.0,1.0,0.0,3,3,,high
+mock/mock-sloppy,fizzbuzz,regression,0.45,0.1,-0.35,3,3,,high
+mock/mock-sloppy,slugify,regression,1.0,0.1,-0.9,3,3,,high

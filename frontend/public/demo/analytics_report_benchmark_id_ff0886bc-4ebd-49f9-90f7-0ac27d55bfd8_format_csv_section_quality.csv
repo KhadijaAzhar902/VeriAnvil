@@ -1,0 +1,2 @@
+benchmark_id,benchmark,version_id,version,at,tasks,static_verdict,findings_total,runtime_verdict,findings_medium,findings_low
+ff0886bc-4ebd-49f9-90f7-0ac27d55bfd8,Synthetic Exec Malformed Config,2fac5641-b7c5-4f9a-8be1-cd4ffaa3caeb,1.0.0,2026-12-16T04:01:24.302447+00:00,1,REVIEW,6,INCONCLUSIVE,4,2

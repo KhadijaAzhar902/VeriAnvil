@@ -1,0 +1,291 @@
+{
+  "schema": "evalforge.execution-report/1",
+  "generated_at": "2026-12-16T04:02:25.519954+00:00",
+  "benchmark": {
+    "id": "e0b54a03-e083-48db-94fa-4bbd196196d5",
+    "name": "Synthetic Exec Timeout",
+    "version": "1.0.0",
+    "sha256": "32d8ae617a5555a2a30c2c98ed886dfe62e612d77c6726302b7a94bb1910c9c6"
+  },
+  "static_qc": {
+    "verdict": "REVIEW",
+    "run_id": "179be101-7ed4-41ca-a1fd-5b5538537a8b",
+    "ruleset_version": "qc-1.33f3512d"
+  },
+  "runtime": {
+    "run_id": "5ddf7b4d-e93c-4db3-ba5c-2ad4290d491f",
+    "status": "completed",
+    "verdict": "FAIL",
+    "summary": {
+      "jobs": 2,
+      "tasks": {
+        "add": {
+          "oracle": {
+            "outcomes": [
+              "timeout",
+              "timeout"
+            ],
+            "consistent": true
+          },
+          "verdict": "FAIL",
+          "controls": {},
+          "valid_rejected_controls": 0
+        }
+      },
+      "counts": {
+        "low": 1,
+        "high": 1
+      },
+      "verdict": {
+        "value": "FAIL",
+        "policy": "runtime-verdict-1",
+        "disclaimer": "Passing tests show consistency between the reference solution and its verifier, not complete correctness.",
+        "explanation": "0/1 tasks passed, 1 failed, 0 inconclusive. At least one task has a definite defect in its tests, reference solution or controls."
+      },
+      "job_outcomes": {
+        "timeout": 2
+      }
+    },
+    "config": {
+      "plans": {
+        "add": {
+          "cpus": 1.0,
+          "slug": "add",
+          "image": "evalforge/runtime-py312:1",
+          "tests": [
+            "tasks/add/tests/test_add.py"
+          ],
+          "network": "none",
+          "controls": [],
+          "problems": [],
+          "solution": "tasks/add/solution.py",
+          "memory_mb": 128,
+          "timeout_s": 4
+        }
+      },
+      "repeats": 2,
+      "runtime_image": "evalforge/runtime-py312:1"
+    },
+    "started_at": "2026-12-16 04:01:32.317694+00:00",
+    "finished_at": "2026-12-16 04:01:37.736192+00:00"
+  },
+  "findings": [
+    {
+      "rule_id": "EF-RUN-002",
+      "task": "add",
+      "severity": "high",
+      "title": "Oracle run timed out",
+      "message": "The oracle run exceeded its time limit.",
+      "evidence": {
+        "control": null,
+        "outcome": "timeout"
+      }
+    },
+    {
+      "rule_id": "EF-RUN-009",
+      "task": "add",
+      "severity": "low",
+      "title": "No negative controls declared",
+      "message": "No negative controls are declared, so verifier strength could not be measured.",
+      "evidence": {
+        "control": null
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": "6e2d84cd-a118-492f-8059-f0a27e7647ec",
+      "run_id": "5ddf7b4d-e93c-4db3-ba5c-2ad4290d491f",
+      "task_slug": "add",
+      "phase": "oracle",
+      "control_id": "",
+      "repeat_index": 0,
+      "status": "completed",
+      "outcome": "timeout",
+      "attempts": 1,
+      "exit_code": null,
+      "duration_ms": 4005,
+      "peak_memory_mb": 29.0,
+      "oom_killed": false,
+      "timed_out": true,
+      "started_at": "2026-12-16T04:01:32.313133Z",
+      "finished_at": "2026-12-16T04:01:37.668262Z",
+      "created_at": "2026-12-16T04:01:32.294322Z",
+      "result_digest": "3843c80e78396dfb62510d7c61b2828ff209cd58be546f7a80a593d53e5b3ab0",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 0,
+        "failed": 0,
+        "passed": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": null,
+        "cpu_sys_s": 0.052,
+        "cpu_user_s": 0.758,
+        "harness_ms": 4026,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": null
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [],
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 128,
+          "timeout_s": 4
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 134217728,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 134217728
+        },
+        "peak_rss_mb": 29.0,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "956821b220e48a4e34cb96549b20eef958a77da4b26bb4e4c0b9c44b3e08a2cd",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "44a9b855-306f-42d3-aacb-53ecd0a6812f",
+      "run_id": "5ddf7b4d-e93c-4db3-ba5c-2ad4290d491f",
+      "task_slug": "add",
+      "phase": "oracle",
+      "control_id": "",
+      "repeat_index": 1,
+      "status": "completed",
+      "outcome": "timeout",
+      "attempts": 1,
+      "exit_code": null,
+      "duration_ms": 4005,
+      "peak_memory_mb": 28.9,
+      "oom_killed": false,
+      "timed_out": true,
+      "started_at": "2026-12-16T04:01:32.313713Z",
+      "finished_at": "2026-12-16T04:01:37.709587Z",
+      "created_at": "2026-12-16T04:01:32.294333Z",
+      "result_digest": "3843c80e78396dfb62510d7c61b2828ff209cd58be546f7a80a593d53e5b3ab0",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 0,
+        "failed": 0,
+        "passed": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": null,
+        "cpu_sys_s": 0.06,
+        "cpu_user_s": 0.774,
+        "harness_ms": 4027,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": null
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [],
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 128,
+          "timeout_s": 4
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 134217728,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 134217728
+        },
+        "peak_rss_mb": 28.9,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "243c5dc64107f944f3e0240ce126ce88802fead107991c32471f16c2810f6684",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    }
+  ],
+  "caveats": [
+    "Runtime PASS means the reference solution is consistent with its tests and known-incorrect controls are rejected; it does not prove complete correctness.",
+    "Docker isolation is not a sufficient boundary for hostile code; only allow-listed original fixtures are executed."
+  ]
+}

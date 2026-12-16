@@ -1,0 +1,452 @@
+{
+  "id": "f9122906-57d7-4059-9ee3-967d44301cb8",
+  "created_at": "2026-12-16T04:02:18.940341+00:00",
+  "base": {
+    "prompt": {
+      "hash": "1ae60e7293a9c3b9b3edb2ce013fae0ce433767cff100038db2daa29e1fab2e4",
+      "name": "code-solution",
+      "format": "json_files",
+      "version": 1
+    },
+    "run_id": "be970b05-eeb0-48e4-9bff-d8e2a22e249c",
+    "version": "1.0.0",
+    "created_at": "2026-12-16T04:01:55.536936+00:00",
+    "version_sha256": "57dbde22cefe8a814c1c409152ba34e6771744f9d8313e67eba6d0233855c00a",
+    "trials_per_task": 3
+  },
+  "notes": [],
+  "pairs": [
+    {
+      "model": "mock-expert",
+      "tasks": [
+        {
+          "base": {
+            "max": 1.0,
+            "min": 1.0,
+            "mean": 1.0,
+            "range": 0.0,
+            "stdev": 0.0,
+            "passed": 3,
+            "n_scored": 3,
+            "n_missing": 0,
+            "n_excluded": 0,
+            "excluded_by_category": {}
+          },
+          "task": "fizzbuzz",
+          "delta": 0.0,
+          "reason": null,
+          "status": "stable",
+          "candidate": {
+            "max": 1.0,
+            "min": 1.0,
+            "mean": 1.0,
+            "range": 0.0,
+            "stdev": 0.0,
+            "passed": 3,
+            "n_scored": 3,
+            "n_missing": 0,
+            "n_excluded": 0,
+            "excluded_by_category": {}
+          },
+          "confidence": "high",
+          "inconsistent": false,
+          "within_noise": false
+        },
+        {
+          "base": {
+            "max": 1.0,
+            "min": 1.0,
+            "mean": 1.0,
+            "range": 0.0,
+            "stdev": 0.0,
+            "passed": 3,
+            "n_scored": 3,
+            "n_missing": 0,
+            "n_excluded": 0,
+            "excluded_by_category": {}
+          },
+          "task": "slugify",
+          "delta": 0.0,
+          "reason": null,
+          "status": "stable",
+          "candidate": {
+            "max": 1.0,
+            "min": 1.0,
+            "mean": 1.0,
+            "range": 0.0,
+            "stdev": 0.0,
+            "passed": 3,
+            "n_scored": 3,
+            "n_missing": 0,
+            "n_excluded": 0,
+            "excluded_by_category": {}
+          },
+          "confidence": "high",
+          "inconsistent": false,
+          "within_noise": false
+        }
+      ],
+      "reason": null,
+      "is_mock": true,
+      "metrics": [
+        {
+          "base": 1.0,
+          "kind": "drop",
+          "delta": 0.0,
+          "breach": false,
+          "metric": "mean_score",
+          "reason": null,
+          "status": "ok",
+          "candidate": 1.0,
+          "threshold": 0.1,
+          "pct_change": 0.0
+        },
+        {
+          "base": 1.0,
+          "kind": "drop",
+          "delta": 0.0,
+          "breach": false,
+          "metric": "pass_rate",
+          "reason": null,
+          "status": "ok",
+          "candidate": 1.0,
+          "threshold": 0.1,
+          "pct_change": 0.0
+        },
+        {
+          "base": 131.5,
+          "kind": "rise_pct",
+          "delta": 0.0,
+          "breach": false,
+          "metric": "latency_p50_ms",
+          "reason": null,
+          "status": "ok",
+          "candidate": 131.5,
+          "threshold": 50.0,
+          "pct_change": 0.0
+        },
+        {
+          "base": 180.75,
+          "kind": "rise_pct",
+          "delta": 0.0,
+          "breach": null,
+          "metric": "latency_p95_ms",
+          "reason": null,
+          "status": "ok",
+          "candidate": 180.75,
+          "threshold": null,
+          "pct_change": 0.0
+        },
+        {
+          "base": 203,
+          "kind": "rise_pct",
+          "delta": 0,
+          "breach": false,
+          "metric": "tokens_per_trial",
+          "reason": null,
+          "status": "ok",
+          "candidate": 203,
+          "threshold": 50.0,
+          "pct_change": 0.0
+        },
+        {
+          "base": null,
+          "kind": "rise_pct",
+          "delta": null,
+          "breach": null,
+          "metric": "cost_per_trial_usd",
+          "reason": "cost is not applicable to simulated (mock) results",
+          "status": "unavailable",
+          "candidate": null,
+          "threshold": 50.0,
+          "pct_change": null
+        }
+      ],
+      "summary": {
+        "stable": 2,
+        "regression": 0,
+        "improvement": 0,
+        "incomparable": 0,
+        "compared_tasks": 2,
+        "metric_breaches": [],
+        "missing_in_base": 0,
+        "inconsistent_tasks": [],
+        "insufficient_samples": 0,
+        "missing_in_candidate": 0
+      },
+      "provider": "mock",
+      "base_model": "mock/mock-expert#0",
+      "comparable": true,
+      "matched_by": "explicit",
+      "base_params": {
+        "max_tokens": 2048,
+        "temperature": 0.0
+      },
+      "candidate_model": "mock/mock-expert#0",
+      "candidate_params": {
+        "max_tokens": 2048,
+        "temperature": 0.0
+      }
+    },
+    {
+      "model": "mock-sloppy",
+      "tasks": [
+        {
+          "base": {
+            "max": 0.45,
+            "min": 0.45,
+            "mean": 0.45,
+            "range": 0.0,
+            "stdev": 0.0,
+            "passed": 0,
+            "n_scored": 3,
+            "n_missing": 0,
+            "n_excluded": 0,
+            "excluded_by_category": {}
+          },
+          "task": "fizzbuzz",
+          "delta": -0.35,
+          "reason": null,
+          "status": "regression",
+          "candidate": {
+            "max": 0.1,
+            "min": 0.1,
+            "mean": 0.1,
+            "range": 0.0,
+            "stdev": 0.0,
+            "passed": 0,
+            "n_scored": 3,
+            "n_missing": 0,
+            "n_excluded": 0,
+            "excluded_by_category": {}
+          },
+          "confidence": "high",
+          "inconsistent": false,
+          "within_noise": false
+        },
+        {
+          "base": {
+            "max": 1.0,
+            "min": 1.0,
+            "mean": 1.0,
+            "range": 0.0,
+            "stdev": 0.0,
+            "passed": 3,
+            "n_scored": 3,
+            "n_missing": 0,
+            "n_excluded": 0,
+            "excluded_by_category": {}
+          },
+          "task": "slugify",
+          "delta": -0.9,
+          "reason": null,
+          "status": "regression",
+          "candidate": {
+            "max": 0.1,
+            "min": 0.1,
+            "mean": 0.1,
+            "range": 0.0,
+            "stdev": 0.0,
+            "passed": 0,
+            "n_scored": 3,
+            "n_missing": 0,
+            "n_excluded": 0,
+            "excluded_by_category": {}
+          },
+          "confidence": "high",
+          "inconsistent": false,
+          "within_noise": false
+        }
+      ],
+      "reason": null,
+      "is_mock": true,
+      "metrics": [
+        {
+          "base": 0.725,
+          "kind": "drop",
+          "delta": -0.625,
+          "breach": true,
+          "metric": "mean_score",
+          "reason": null,
+          "status": "ok",
+          "candidate": 0.1,
+          "threshold": 0.1,
+          "pct_change": -86.207
+        },
+        {
+          "base": 0.5,
+          "kind": "drop",
+          "delta": -0.5,
+          "breach": true,
+          "metric": "pass_rate",
+          "reason": null,
+          "status": "ok",
+          "candidate": 0.0,
+          "threshold": 0.1,
+          "pct_change": -100.0
+        },
+        {
+          "base": 88.5,
+          "kind": "rise_pct",
+          "delta": 6.5,
+          "breach": false,
+          "metric": "latency_p50_ms",
+          "reason": null,
+          "status": "ok",
+          "candidate": 95.0,
+          "threshold": 50.0,
+          "pct_change": 7.345
+        },
+        {
+          "base": 172.5,
+          "kind": "rise_pct",
+          "delta": 20.0,
+          "breach": null,
+          "metric": "latency_p95_ms",
+          "reason": null,
+          "status": "ok",
+          "candidate": 192.5,
+          "threshold": null,
+          "pct_change": 11.594
+        },
+        {
+          "base": 189,
+          "kind": "rise_pct",
+          "delta": -9,
+          "breach": false,
+          "metric": "tokens_per_trial",
+          "reason": null,
+          "status": "ok",
+          "candidate": 180,
+          "threshold": 50.0,
+          "pct_change": -4.762
+        },
+        {
+          "base": null,
+          "kind": "rise_pct",
+          "delta": null,
+          "breach": null,
+          "metric": "cost_per_trial_usd",
+          "reason": "cost is not applicable to simulated (mock) results",
+          "status": "unavailable",
+          "candidate": null,
+          "threshold": 50.0,
+          "pct_change": null
+        }
+      ],
+      "summary": {
+        "stable": 0,
+        "regression": 2,
+        "improvement": 0,
+        "incomparable": 0,
+        "compared_tasks": 2,
+        "metric_breaches": [
+          "mean_score",
+          "pass_rate"
+        ],
+        "missing_in_base": 0,
+        "inconsistent_tasks": [],
+        "insufficient_samples": 0,
+        "missing_in_candidate": 0
+      },
+      "provider": "mock",
+      "base_model": "mock/mock-average#1",
+      "comparable": true,
+      "matched_by": "explicit",
+      "base_params": {
+        "max_tokens": 2048,
+        "temperature": 0.0
+      },
+      "candidate_model": "mock/mock-sloppy#1",
+      "candidate_params": {
+        "max_tokens": 2048,
+        "temperature": 0.0
+      }
+    }
+  ],
+  "schema": "evalforge.regression/1",
+  "summary": {
+    "regressions": 2,
+    "improvements": 0,
+    "compared_tasks": 4,
+    "metric_breaches": 2,
+    "incomparable_pairs": 0,
+    "insufficient_samples": 0
+  },
+  "verdict": "regression",
+  "baseline": {
+    "id": "854bbdad-c62d-4fb7-9a71-3a27291f1863",
+    "name": "release-baseline",
+    "note": "",
+    "models": [
+      {
+        "key": "mock/mock-expert#0",
+        "model": "mock-expert",
+        "params": {
+          "max_tokens": 2048,
+          "temperature": 0.0
+        },
+        "is_mock": true,
+        "provider": "mock"
+      },
+      {
+        "key": "mock/mock-average#1",
+        "model": "mock-average",
+        "params": {
+          "max_tokens": 2048,
+          "temperature": 0.0
+        },
+        "is_mock": true,
+        "provider": "mock"
+      }
+    ],
+    "prompt": {
+      "hash": "1ae60e7293a9c3b9b3edb2ce013fae0ce433767cff100038db2daa29e1fab2e4",
+      "name": "code-solution",
+      "format": "json_files",
+      "version": 1
+    },
+    "run_id": "be970b05-eeb0-48e4-9bff-d8e2a22e249c",
+    "trials": 12,
+    "version": "1.0.0",
+    "immutable": true,
+    "created_at": "2026-12-16T04:02:18.893257+00:00",
+    "is_default": true,
+    "version_id": "c2b16345-9561-4881-90ea-f0e49f0c337d",
+    "benchmark_id": "17e15cb5-d348-4c4b-a106-0d22468bda55",
+    "content_hash": "15787552a3963bce73ad3c5503395b07221b6c14d2578ec8ad5b8124c7433de4",
+    "contains_mock": true,
+    "scored_trials": 12
+  },
+  "candidate": {
+    "prompt": {
+      "hash": "1ae60e7293a9c3b9b3edb2ce013fae0ce433767cff100038db2daa29e1fab2e4",
+      "name": "code-solution",
+      "format": "json_files",
+      "version": 1
+    },
+    "run_id": "6fd8e283-611f-41fc-aa69-a40587e12253",
+    "version": "1.0.0",
+    "created_at": "2026-12-16T04:02:06.434962+00:00",
+    "version_sha256": "57dbde22cefe8a814c1c409152ba34e6771744f9d8313e67eba6d0233855c00a",
+    "trials_per_task": 3
+  },
+  "thresholds": {
+    "score_drop": 0.1,
+    "min_samples": 2,
+    "pass_rate_drop": 0.1,
+    "consistency_range": 0.3,
+    "cost_increase_pct": 50.0,
+    "token_increase_pct": 50.0,
+    "latency_increase_pct": 50.0
+  },
+  "compatibility": {
+    "notes": [],
+    "differs": [],
+    "blocking": [],
+    "comparable": true
+  },
+  "contains_mock": true,
+  "unmatched_base": [],
+  "unmatched_candidate": []
+}

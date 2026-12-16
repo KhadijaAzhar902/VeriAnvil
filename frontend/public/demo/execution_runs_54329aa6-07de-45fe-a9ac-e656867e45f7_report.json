@@ -1,0 +1,100 @@
+{
+  "schema": "evalforge.execution-report/1",
+  "generated_at": "2026-12-16T04:02:25.654074+00:00",
+  "benchmark": {
+    "id": "ff0886bc-4ebd-49f9-90f7-0ac27d55bfd8",
+    "name": "Synthetic Exec Malformed Config",
+    "version": "1.0.0",
+    "sha256": "2310b5114dd72a7f1ded9e1031814fb938ab03aec5dae9cfc997868290bead62"
+  },
+  "static_qc": {
+    "verdict": "REVIEW",
+    "run_id": "4e71ed43-23d8-44c1-972b-5f5a3922c8d1",
+    "ruleset_version": "qc-1.33f3512d"
+  },
+  "runtime": {
+    "run_id": "54329aa6-07de-45fe-a9ac-e656867e45f7",
+    "status": "completed",
+    "verdict": "INCONCLUSIVE",
+    "summary": {
+      "jobs": 0,
+      "tasks": {
+        "add": {
+          "verdict": "INCONCLUSIVE",
+          "preflight_problems": [
+            "image 'ubuntu:latest' is not a supported trusted runtime (images from packages are never pulled or built)",
+            "dependency 'numpy==1.26.4' is not available in trusted runtime py312-pytest (no network inside sandbox)",
+            "requested limits (timeout 20s, memory 9000MB, cpus 1.0) exceed platform maximums (300s, 2048MB, 4.0)"
+          ]
+        }
+      },
+      "counts": {
+        "medium": 1
+      },
+      "verdict": {
+        "value": "INCONCLUSIVE",
+        "policy": "runtime-verdict-1",
+        "disclaimer": "Passing tests show consistency between the reference solution and its verifier, not complete correctness.",
+        "explanation": "0/1 tasks passed, 0 failed, 1 inconclusive. At least one task could not be conclusively validated (environment limits, invalid or missing controls)."
+      },
+      "job_outcomes": {}
+    },
+    "config": {
+      "plans": {
+        "add": {
+          "cpus": 1.0,
+          "slug": "add",
+          "image": null,
+          "tests": [
+            "tasks/add/tests/test_add.py"
+          ],
+          "network": "none",
+          "controls": [
+            {
+              "id": "wrong",
+              "path": "tasks/add/controls/wrong.py",
+              "expected_failures": [
+                "test_add"
+              ],
+              "identical_to_oracle": false
+            }
+          ],
+          "problems": [
+            "image 'ubuntu:latest' is not a supported trusted runtime (images from packages are never pulled or built)",
+            "dependency 'numpy==1.26.4' is not available in trusted runtime py312-pytest (no network inside sandbox)",
+            "requested limits (timeout 20s, memory 9000MB, cpus 1.0) exceed platform maximums (300s, 2048MB, 4.0)"
+          ],
+          "solution": "tasks/add/solution.py",
+          "memory_mb": 9000,
+          "timeout_s": 20
+        }
+      },
+      "repeats": 2,
+      "runtime_image": "evalforge/runtime-py312:1"
+    },
+    "started_at": null,
+    "finished_at": "2026-12-16 04:01:25.893090+00:00"
+  },
+  "findings": [
+    {
+      "rule_id": "EF-RUN-011",
+      "task": "add",
+      "severity": "medium",
+      "title": "Unsupported runtime configuration",
+      "message": "image 'ubuntu:latest' is not a supported trusted runtime (images from packages are never pulled or built); dependency 'numpy==1.26.4' is not available in trusted runtime py312-pytest (no network inside sandbox); requested limits (timeout 20s, memory 9000MB, cpus 1.0) exceed platform maximums (300s, 2048MB, 4.0)",
+      "evidence": {
+        "control": null,
+        "problems": [
+          "image 'ubuntu:latest' is not a supported trusted runtime (images from packages are never pulled or built)",
+          "dependency 'numpy==1.26.4' is not available in trusted runtime py312-pytest (no network inside sandbox)",
+          "requested limits (timeout 20s, memory 9000MB, cpus 1.0) exceed platform maximums (300s, 2048MB, 4.0)"
+        ]
+      }
+    }
+  ],
+  "jobs": [],
+  "caveats": [
+    "Runtime PASS means the reference solution is consistent with its tests and known-incorrect controls are rejected; it does not prove complete correctness.",
+    "Docker isolation is not a sufficient boundary for hostile code; only allow-listed original fixtures are executed."
+  ]
+}

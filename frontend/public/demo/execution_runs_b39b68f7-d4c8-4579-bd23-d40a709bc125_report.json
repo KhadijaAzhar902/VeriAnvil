@@ -1,0 +1,1366 @@
+{
+  "schema": "evalforge.execution-report/1",
+  "generated_at": "2026-12-16T04:02:25.875729+00:00",
+  "benchmark": {
+    "id": "234711fd-c4c0-470f-af40-012d6b577c55",
+    "name": "Synthetic Exec Good",
+    "version": "1.0.0",
+    "sha256": "d4e81bc926c50c9cc887c8f7cf79e8873bccabdd0e412279bd58690f47295b70"
+  },
+  "static_qc": {
+    "verdict": "GO",
+    "run_id": "85e9c7d8-3546-4209-a16d-adc57246d338",
+    "ruleset_version": "qc-1.33f3512d"
+  },
+  "runtime": {
+    "run_id": "b39b68f7-d4c8-4579-bd23-d40a709bc125",
+    "status": "completed",
+    "verdict": "PASS",
+    "summary": {
+      "jobs": 10,
+      "tasks": {
+        "ports": {
+          "oracle": {
+            "outcomes": [
+              "passed",
+              "passed"
+            ],
+            "consistent": true
+          },
+          "verdict": "PASS",
+          "controls": {
+            "unsorted": {
+              "state": "rejected",
+              "digests": [
+                "6bd5453215ab4f33ab1e431cf93f8a7ef1fa23b1f1ad62dc30ae0905d49fb306",
+                "6bd5453215ab4f33ab1e431cf93f8a7ef1fa23b1f1ad62dc30ae0905d49fb306"
+              ],
+              "expected": [
+                "test_sorted_ports"
+              ],
+              "outcomes": [
+                "tests_failed",
+                "tests_failed"
+              ],
+              "failed_tests": [
+                "tasks/ports/tests/test_ports.py::test_sorted_ports"
+              ]
+            }
+          },
+          "valid_rejected_controls": 1
+        },
+        "fizzbuzz": {
+          "oracle": {
+            "outcomes": [
+              "passed",
+              "passed"
+            ],
+            "consistent": true
+          },
+          "verdict": "PASS",
+          "controls": {
+            "no-buzz": {
+              "state": "rejected",
+              "digests": [
+                "3dca5215e5872fae068fa746229757a6d042f16c32abf402dd234a75e7390106",
+                "3dca5215e5872fae068fa746229757a6d042f16c32abf402dd234a75e7390106"
+              ],
+              "expected": [
+                "test_buzz"
+              ],
+              "outcomes": [
+                "tests_failed",
+                "tests_failed"
+              ],
+              "failed_tests": [
+                "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_buzz",
+                "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizzbuzz"
+              ]
+            },
+            "off-by-one": {
+              "state": "rejected",
+              "digests": [
+                "ed30874efb0805886966c8ffe0c8d371cba3bb2e1be648d89685e84689ebc72f",
+                "ed30874efb0805886966c8ffe0c8d371cba3bb2e1be648d89685e84689ebc72f"
+              ],
+              "expected": [
+                "test_fizz"
+              ],
+              "outcomes": [
+                "tests_failed",
+                "tests_failed"
+              ],
+              "failed_tests": [
+                "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_buzz",
+                "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizz",
+                "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizzbuzz",
+                "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_plain_numbers"
+              ]
+            }
+          },
+          "valid_rejected_controls": 2
+        }
+      },
+      "counts": {},
+      "verdict": {
+        "value": "PASS",
+        "policy": "runtime-verdict-1",
+        "disclaimer": "Passing tests show consistency between the reference solution and its verifier, not complete correctness.",
+        "explanation": "2/2 tasks passed, 0 failed, 0 inconclusive. The reference solutions pass, and known-incorrect controls are rejected. This is evidence of verifier consistency, not a proof of correctness."
+      },
+      "job_outcomes": {
+        "passed": 4,
+        "tests_failed": 6
+      }
+    },
+    "config": {
+      "plans": {
+        "ports": {
+          "cpus": 1.0,
+          "slug": "ports",
+          "image": "evalforge/runtime-py312:1",
+          "tests": [
+            "tasks/ports/tests/test_ports.py"
+          ],
+          "network": "none",
+          "controls": [
+            {
+              "id": "unsorted",
+              "path": "tasks/ports/controls/unsorted.py",
+              "expected_failures": [
+                "test_sorted_ports"
+              ],
+              "identical_to_oracle": false
+            }
+          ],
+          "problems": [],
+          "solution": "tasks/ports/solution.py",
+          "memory_mb": 256,
+          "timeout_s": 30
+        },
+        "fizzbuzz": {
+          "cpus": 1.0,
+          "slug": "fizzbuzz",
+          "image": "evalforge/runtime-py312:1",
+          "tests": [
+            "tasks/fizzbuzz/tests/test_fizzbuzz.py"
+          ],
+          "network": "none",
+          "controls": [
+            {
+              "id": "no-buzz",
+              "path": "tasks/fizzbuzz/controls/no_buzz.py",
+              "expected_failures": [
+                "test_buzz"
+              ],
+              "identical_to_oracle": false
+            },
+            {
+              "id": "off-by-one",
+              "path": "tasks/fizzbuzz/controls/off_by_one.py",
+              "expected_failures": [
+                "test_fizz"
+              ],
+              "identical_to_oracle": false
+            }
+          ],
+          "problems": [],
+          "solution": "tasks/fizzbuzz/solution.py",
+          "memory_mb": 256,
+          "timeout_s": 30
+        }
+      },
+      "repeats": 2,
+      "runtime_image": "evalforge/runtime-py312:1"
+    },
+    "started_at": "2026-12-16 04:00:59.482613+00:00",
+    "finished_at": "2026-12-16 04:01:09.569813+00:00"
+  },
+  "findings": [],
+  "jobs": [
+    {
+      "id": "34f0e907-c9e6-41ce-b77f-2dbcb3353049",
+      "run_id": "b39b68f7-d4c8-4579-bd23-d40a709bc125",
+      "task_slug": "fizzbuzz",
+      "phase": "oracle",
+      "control_id": "",
+      "repeat_index": 0,
+      "status": "completed",
+      "outcome": "passed",
+      "attempts": 1,
+      "exit_code": 0,
+      "duration_ms": 2307,
+      "peak_memory_mb": 29.0,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:00:59.474924Z",
+      "finished_at": "2026-12-16T04:01:04.727906Z",
+      "created_at": "2026-12-16T04:00:59.451402Z",
+      "result_digest": "ee107f6cc420499f7f3fec0780b1781447976cd2d87b860b08c34afa4eacfc53",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 4,
+        "failed": 0,
+        "passed": 4,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 4,
+        "cpu_sys_s": 0.105,
+        "cpu_user_s": 2.131,
+        "harness_ms": 2335,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 0
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_plain_numbers",
+          "outcome": "passed",
+          "duration_s": 0.0004
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizz",
+          "outcome": "passed",
+          "duration_s": 0.0006
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_buzz",
+          "outcome": "passed",
+          "duration_s": 0.0009
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizzbuzz",
+          "outcome": "passed",
+          "duration_s": 0.0004
+        }
+      ],
+      "stdout_tail": "....                                                                     [100%]\n4 passed in 0.04s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 256,
+          "timeout_s": 30
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 268435456,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 268435456
+        },
+        "peak_rss_mb": 29.0,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "7066e4e3f49dd709e5376f2f96eed38afeaf1e5382fe9d29dc0ed2173eec4900",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "a4d2a422-9940-4e78-b4e7-f59a578eccdd",
+      "run_id": "b39b68f7-d4c8-4579-bd23-d40a709bc125",
+      "task_slug": "fizzbuzz",
+      "phase": "oracle",
+      "control_id": "",
+      "repeat_index": 1,
+      "status": "completed",
+      "outcome": "passed",
+      "attempts": 1,
+      "exit_code": 0,
+      "duration_ms": 2126,
+      "peak_memory_mb": 28.8,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:00:59.764230Z",
+      "finished_at": "2026-12-16T04:01:06.055955Z",
+      "created_at": "2026-12-16T04:00:59.451420Z",
+      "result_digest": "ee107f6cc420499f7f3fec0780b1781447976cd2d87b860b08c34afa4eacfc53",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 4,
+        "failed": 0,
+        "passed": 4,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 4,
+        "cpu_sys_s": 0.126,
+        "cpu_user_s": 1.939,
+        "harness_ms": 2172,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 0
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_plain_numbers",
+          "outcome": "passed",
+          "duration_s": 0.0004
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizz",
+          "outcome": "passed",
+          "duration_s": 0.0003
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_buzz",
+          "outcome": "passed",
+          "duration_s": 0.0004
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizzbuzz",
+          "outcome": "passed",
+          "duration_s": 0.0005
+        }
+      ],
+      "stdout_tail": "....                                                                     [100%]\n4 passed in 0.04s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 256,
+          "timeout_s": 30
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 268435456,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 268435456
+        },
+        "peak_rss_mb": 28.8,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "4cd94dbb3d03991aaa20592b4740a46c37d51cc098840ea0039bdec019877f91",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "6ece444f-00d2-4a64-bd56-2bc4d3f08f18",
+      "run_id": "b39b68f7-d4c8-4579-bd23-d40a709bc125",
+      "task_slug": "fizzbuzz",
+      "phase": "negative_control",
+      "control_id": "no-buzz",
+      "repeat_index": 0,
+      "status": "completed",
+      "outcome": "tests_failed",
+      "attempts": 1,
+      "exit_code": 1,
+      "duration_ms": 2051,
+      "peak_memory_mb": 29.0,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:00:59.479572Z",
+      "finished_at": "2026-12-16T04:01:04.686852Z",
+      "created_at": "2026-12-16T04:00:59.451433Z",
+      "result_digest": "3dca5215e5872fae068fa746229757a6d042f16c32abf402dd234a75e7390106",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 4,
+        "failed": 2,
+        "passed": 2,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 4,
+        "cpu_sys_s": 0.1,
+        "cpu_user_s": 1.914,
+        "harness_ms": 2076,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 1
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_plain_numbers",
+          "outcome": "passed",
+          "duration_s": 0.0003
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizz",
+          "outcome": "passed",
+          "duration_s": 0.0003
+        },
+        {
+          "phase": "call",
+          "detail": "def test_buzz():\n        # covers: R2\n>       assert fizzbuzz(5)[-1] == \"Buzz\"\nE       AssertionError: assert '5' == 'Buzz'\nE         \nE         - Buzz\nE         + 5\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:17: AssertionError",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_buzz",
+          "message": "AssertionError: assert '5' == 'Buzz'\n  \n  - Buzz\n  + 5",
+          "outcome": "failed",
+          "duration_s": 0.0015
+        },
+        {
+          "phase": "call",
+          "detail": "def test_fizzbuzz():\n        # covers: R3\n>       assert fizzbuzz(15)[-1] == \"FizzBuzz\"\nE       AssertionError: assert 'Fizz' == 'FizzBuzz'\nE         \nE         - FizzBuzz\nE         + Fizz\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:23: AssertionError",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizzbuzz",
+          "message": "AssertionError: assert 'Fizz' == 'FizzBuzz'\n  \n  - FizzBuzz\n  + Fizz",
+          "outcome": "failed",
+          "duration_s": 0.0008
+        }
+      ],
+      "stdout_tail": "..FF                                                                     [100%]\n=================================== FAILURES ===================================\n__________________________________ test_buzz ___________________________________\n\n    def test_buzz():\n        # covers: R2\n>       assert fizzbuzz(5)[-1] == \"Buzz\"\nE       AssertionError: assert '5' == 'Buzz'\nE         \nE         - Buzz\nE         + 5\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:17: AssertionError\n________________________________ test_fizzbuzz _________________________________\n\n    def test_fizzbuzz():\n        # covers: R3\n>       assert fizzbuzz(15)[-1] == \"FizzBuzz\"\nE       AssertionError: assert 'Fizz' == 'FizzBuzz'\nE         \nE         - FizzBuzz\nE         + Fizz\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:23: AssertionError\n=========================== short test summary info ============================\nFAILED tasks/fizzbuzz/tests/test_fizzbuzz.py::test_buzz - AssertionError: ass...\nFAILED tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizzbuzz - AssertionError:...\n2 failed, 2 passed in 0.09s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 256,
+          "timeout_s": 30
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 268435456,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 268435456
+        },
+        "peak_rss_mb": 29.0,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "8313f0b06696461c7d67a7be02b78e256f89e7d1cb7c01623e3e44a45f90bd9c",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "fb8ef545-118e-408c-9c54-4c47edb36973",
+      "run_id": "b39b68f7-d4c8-4579-bd23-d40a709bc125",
+      "task_slug": "fizzbuzz",
+      "phase": "negative_control",
+      "control_id": "no-buzz",
+      "repeat_index": 1,
+      "status": "completed",
+      "outcome": "tests_failed",
+      "attempts": 1,
+      "exit_code": 1,
+      "duration_ms": 1530,
+      "peak_memory_mb": 28.8,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:01:04.779948Z",
+      "finished_at": "2026-12-16T04:01:09.452317Z",
+      "created_at": "2026-12-16T04:00:59.451444Z",
+      "result_digest": "3dca5215e5872fae068fa746229757a6d042f16c32abf402dd234a75e7390106",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 4,
+        "failed": 2,
+        "passed": 2,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 4,
+        "cpu_sys_s": 0.076,
+        "cpu_user_s": 1.446,
+        "harness_ms": 1549,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 1
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_plain_numbers",
+          "outcome": "passed",
+          "duration_s": 0.0002
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizz",
+          "outcome": "passed",
+          "duration_s": 0.0002
+        },
+        {
+          "phase": "call",
+          "detail": "def test_buzz():\n        # covers: R2\n>       assert fizzbuzz(5)[-1] == \"Buzz\"\nE       AssertionError: assert '5' == 'Buzz'\nE         \nE         - Buzz\nE         + 5\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:17: AssertionError",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_buzz",
+          "message": "AssertionError: assert '5' == 'Buzz'\n  \n  - Buzz\n  + 5",
+          "outcome": "failed",
+          "duration_s": 0.0006
+        },
+        {
+          "phase": "call",
+          "detail": "def test_fizzbuzz():\n        # covers: R3\n>       assert fizzbuzz(15)[-1] == \"FizzBuzz\"\nE       AssertionError: assert 'Fizz' == 'FizzBuzz'\nE         \nE         - FizzBuzz\nE         + Fizz\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:23: AssertionError",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizzbuzz",
+          "message": "AssertionError: assert 'Fizz' == 'FizzBuzz'\n  \n  - FizzBuzz\n  + Fizz",
+          "outcome": "failed",
+          "duration_s": 0.0004
+        }
+      ],
+      "stdout_tail": "..FF                                                                     [100%]\n=================================== FAILURES ===================================\n__________________________________ test_buzz ___________________________________\n\n    def test_buzz():\n        # covers: R2\n>       assert fizzbuzz(5)[-1] == \"Buzz\"\nE       AssertionError: assert '5' == 'Buzz'\nE         \nE         - Buzz\nE         + 5\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:17: AssertionError\n________________________________ test_fizzbuzz _________________________________\n\n    def test_fizzbuzz():\n        # covers: R3\n>       assert fizzbuzz(15)[-1] == \"FizzBuzz\"\nE       AssertionError: assert 'Fizz' == 'FizzBuzz'\nE         \nE         - FizzBuzz\nE         + Fizz\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:23: AssertionError\n=========================== short test summary info ============================\nFAILED tasks/fizzbuzz/tests/test_fizzbuzz.py::test_buzz - AssertionError: ass...\nFAILED tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizzbuzz - AssertionError:...\n2 failed, 2 passed in 0.05s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 256,
+          "timeout_s": 30
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 268435456,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 268435456
+        },
+        "peak_rss_mb": 28.8,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "3163d87e0e27ef7ab380634d56bc9c10d154277f8639328ce422f284687148b5",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "e979e6d2-327f-4b97-8958-9c8ae6beeb7b",
+      "run_id": "b39b68f7-d4c8-4579-bd23-d40a709bc125",
+      "task_slug": "fizzbuzz",
+      "phase": "negative_control",
+      "control_id": "off-by-one",
+      "repeat_index": 0,
+      "status": "completed",
+      "outcome": "tests_failed",
+      "attempts": 1,
+      "exit_code": 1,
+      "duration_ms": 2044,
+      "peak_memory_mb": 28.9,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:00:59.487357Z",
+      "finished_at": "2026-12-16T04:01:04.828740Z",
+      "created_at": "2026-12-16T04:00:59.451455Z",
+      "result_digest": "ed30874efb0805886966c8ffe0c8d371cba3bb2e1be648d89685e84689ebc72f",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 4,
+        "failed": 4,
+        "passed": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 4,
+        "cpu_sys_s": 0.122,
+        "cpu_user_s": 1.878,
+        "harness_ms": 2083,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 1
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "detail": "def test_plain_numbers():\n        # covers: R1\n>       assert fizzbuzz(2) == [\"1\", \"2\"]\nE       AssertionError: assert ['1'] == ['1', '2']\nE         \nE         Right contains one more item: '2'\nE         Use -v to get more diff\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:6: AssertionError",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_plain_numbers",
+          "message": "AssertionError: assert ['1'] == ['1', '2']\n  \n  Right contains one more item: '2'\n  Use -v to get more diff",
+          "outcome": "failed",
+          "duration_s": 0.001
+        },
+        {
+          "phase": "call",
+          "detail": "def test_fizz():\n        # covers: R1\n>       assert fizzbuzz(3)[-1] == \"Fizz\"\nE       AssertionError: assert '2' == 'Fizz'\nE         \nE         - Fizz\nE         + 2\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:11: AssertionError",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizz",
+          "message": "AssertionError: assert '2' == 'Fizz'\n  \n  - Fizz\n  + 2",
+          "outcome": "failed",
+          "duration_s": 0.0007
+        },
+        {
+          "phase": "call",
+          "detail": "def test_buzz():\n        # covers: R2\n>       assert fizzbuzz(5)[-1] == \"Buzz\"\nE       AssertionError: assert '4' == 'Buzz'\nE         \nE         - Buzz\nE         + 4\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:17: AssertionError",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_buzz",
+          "message": "AssertionError: assert '4' == 'Buzz'\n  \n  - Buzz\n  + 4",
+          "outcome": "failed",
+          "duration_s": 0.0005
+        },
+        {
+          "phase": "call",
+          "detail": "def test_fizzbuzz():\n        # covers: R3\n>       assert fizzbuzz(15)[-1] == \"FizzBuzz\"\nE       AssertionError: assert '14' == 'FizzBuzz'\nE         \nE         - FizzBuzz\nE         + 14\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:23: AssertionError",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizzbuzz",
+          "message": "AssertionError: assert '14' == 'FizzBuzz'\n  \n  - FizzBuzz\n  + 14",
+          "outcome": "failed",
+          "duration_s": 0.0009
+        }
+      ],
+      "stdout_tail": "FFFF                                                                     [100%]\n=================================== FAILURES ===================================\n______________________________ test_plain_numbers ______________________________\n\n    def test_plain_numbers():\n        # covers: R1\n>       assert fizzbuzz(2) == [\"1\", \"2\"]\nE       AssertionError: assert ['1'] == ['1', '2']\nE         \nE         Right contains one more item: '2'\nE         Use -v to get more diff\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:6: AssertionError\n__________________________________ test_fizz ___________________________________\n\n    def test_fizz():\n        # covers: R1\n>       assert fizzbuzz(3)[-1] == \"Fizz\"\nE       AssertionError: assert '2' == 'Fizz'\nE         \nE         - Fizz\nE         + 2\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:11: AssertionError\n__________________________________ test_buzz ___________________________________\n\n    def test_buzz():\n        # covers: R2\n>       assert fizzbuzz(5)[-1] == \"Buzz\"\nE       AssertionError: assert '4' == 'Buzz'\nE         \nE         - Buzz\nE         + 4\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:17: AssertionError\n________________________________ test_fizzbuzz _________________________________\n\n    def test_fizzbuzz():\n        # covers: R3\n>       assert fizzbuzz(15)[-1] == \"FizzBuzz\"\nE       AssertionError: assert '14' == 'FizzBuzz'\nE         \nE         - FizzBuzz\nE         + 14\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:23: AssertionError\n=========================== short test summary info ============================\nFAILED tasks/fizzbuzz/tests/test_fizzbuzz.py::test_plain_numbers - AssertionE...\nFAILED tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizz - AssertionError: ass...\nFAILED tasks/fizzbuzz/tests/test_fizzbuzz.py::test_buzz - AssertionError: ass...\nFAILED tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizzbuzz - AssertionError:...\n4 failed in 0.11s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 256,
+          "timeout_s": 30
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 268435456,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 268435456
+        },
+        "peak_rss_mb": 28.9,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "7ed7899b1d5cbc6f055e2678cbd6a0724c152d6128b4db34bb100056578c7b62",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "772fb57d-68f9-4df8-9e4f-68f28ccdc2f1",
+      "run_id": "b39b68f7-d4c8-4579-bd23-d40a709bc125",
+      "task_slug": "fizzbuzz",
+      "phase": "negative_control",
+      "control_id": "off-by-one",
+      "repeat_index": 1,
+      "status": "completed",
+      "outcome": "tests_failed",
+      "attempts": 1,
+      "exit_code": 1,
+      "duration_ms": 1377,
+      "peak_memory_mb": 28.9,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:01:04.878965Z",
+      "finished_at": "2026-12-16T04:01:09.502653Z",
+      "created_at": "2026-12-16T04:00:59.451466Z",
+      "result_digest": "ed30874efb0805886966c8ffe0c8d371cba3bb2e1be648d89685e84689ebc72f",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 4,
+        "failed": 4,
+        "passed": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 4,
+        "cpu_sys_s": 0.036,
+        "cpu_user_s": 1.315,
+        "harness_ms": 1413,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 1
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "detail": "def test_plain_numbers():\n        # covers: R1\n>       assert fizzbuzz(2) == [\"1\", \"2\"]\nE       AssertionError: assert ['1'] == ['1', '2']\nE         \nE         Right contains one more item: '2'\nE         Use -v to get more diff\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:6: AssertionError",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_plain_numbers",
+          "message": "AssertionError: assert ['1'] == ['1', '2']\n  \n  Right contains one more item: '2'\n  Use -v to get more diff",
+          "outcome": "failed",
+          "duration_s": 0.0005
+        },
+        {
+          "phase": "call",
+          "detail": "def test_fizz():\n        # covers: R1\n>       assert fizzbuzz(3)[-1] == \"Fizz\"\nE       AssertionError: assert '2' == 'Fizz'\nE         \nE         - Fizz\nE         + 2\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:11: AssertionError",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizz",
+          "message": "AssertionError: assert '2' == 'Fizz'\n  \n  - Fizz\n  + 2",
+          "outcome": "failed",
+          "duration_s": 0.0005
+        },
+        {
+          "phase": "call",
+          "detail": "def test_buzz():\n        # covers: R2\n>       assert fizzbuzz(5)[-1] == \"Buzz\"\nE       AssertionError: assert '4' == 'Buzz'\nE         \nE         - Buzz\nE         + 4\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:17: AssertionError",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_buzz",
+          "message": "AssertionError: assert '4' == 'Buzz'\n  \n  - Buzz\n  + 4",
+          "outcome": "failed",
+          "duration_s": 0.0004
+        },
+        {
+          "phase": "call",
+          "detail": "def test_fizzbuzz():\n        # covers: R3\n>       assert fizzbuzz(15)[-1] == \"FizzBuzz\"\nE       AssertionError: assert '14' == 'FizzBuzz'\nE         \nE         - FizzBuzz\nE         + 14\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:23: AssertionError",
+          "nodeid": "tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizzbuzz",
+          "message": "AssertionError: assert '14' == 'FizzBuzz'\n  \n  - FizzBuzz\n  + 14",
+          "outcome": "failed",
+          "duration_s": 0.0004
+        }
+      ],
+      "stdout_tail": "FFFF                                                                     [100%]\n=================================== FAILURES ===================================\n______________________________ test_plain_numbers ______________________________\n\n    def test_plain_numbers():\n        # covers: R1\n>       assert fizzbuzz(2) == [\"1\", \"2\"]\nE       AssertionError: assert ['1'] == ['1', '2']\nE         \nE         Right contains one more item: '2'\nE         Use -v to get more diff\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:6: AssertionError\n__________________________________ test_fizz ___________________________________\n\n    def test_fizz():\n        # covers: R1\n>       assert fizzbuzz(3)[-1] == \"Fizz\"\nE       AssertionError: assert '2' == 'Fizz'\nE         \nE         - Fizz\nE         + 2\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:11: AssertionError\n__________________________________ test_buzz ___________________________________\n\n    def test_buzz():\n        # covers: R2\n>       assert fizzbuzz(5)[-1] == \"Buzz\"\nE       AssertionError: assert '4' == 'Buzz'\nE         \nE         - Buzz\nE         + 4\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:17: AssertionError\n________________________________ test_fizzbuzz _________________________________\n\n    def test_fizzbuzz():\n        # covers: R3\n>       assert fizzbuzz(15)[-1] == \"FizzBuzz\"\nE       AssertionError: assert '14' == 'FizzBuzz'\nE         \nE         - FizzBuzz\nE         + 14\n\ntasks/fizzbuzz/tests/test_fizzbuzz.py:23: AssertionError\n=========================== short test summary info ============================\nFAILED tasks/fizzbuzz/tests/test_fizzbuzz.py::test_plain_numbers - AssertionE...\nFAILED tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizz - AssertionError: ass...\nFAILED tasks/fizzbuzz/tests/test_fizzbuzz.py::test_buzz - AssertionError: ass...\nFAILED tasks/fizzbuzz/tests/test_fizzbuzz.py::test_fizzbuzz - AssertionError:...\n4 failed in 0.07s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 256,
+          "timeout_s": 30
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 268435456,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 268435456
+        },
+        "peak_rss_mb": 28.9,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "1940af845c21e2d998d181b91be9e13d5f5c8eb68d256a9a8fb02e109c683a97",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "036ec269-86e2-42b2-a487-9ce87d8bf426",
+      "run_id": "b39b68f7-d4c8-4579-bd23-d40a709bc125",
+      "task_slug": "ports",
+      "phase": "oracle",
+      "control_id": "",
+      "repeat_index": 0,
+      "status": "completed",
+      "outcome": "passed",
+      "attempts": 1,
+      "exit_code": 0,
+      "duration_ms": 2331,
+      "peak_memory_mb": 29.1,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:00:59.477371Z",
+      "finished_at": "2026-12-16T04:01:04.861515Z",
+      "created_at": "2026-12-16T04:00:59.451477Z",
+      "result_digest": "d4aa80dc51b77bd4b533ebb84192a40a0c1f3a072f721501df2ed3a7a9fc60d9",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 2,
+        "failed": 0,
+        "passed": 2,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 2,
+        "cpu_sys_s": 0.178,
+        "cpu_user_s": 2.107,
+        "harness_ms": 2366,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 0
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "nodeid": "tasks/ports/tests/test_ports.py::test_sorted_ports",
+          "outcome": "passed",
+          "duration_s": 0.0044
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/ports/tests/test_ports.py::test_missing_key",
+          "outcome": "passed",
+          "duration_s": 0.0011
+        }
+      ],
+      "stdout_tail": "..                                                                       [100%]\n2 passed in 0.13s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 256,
+          "timeout_s": 30
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 268435456,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 268435456
+        },
+        "peak_rss_mb": 29.1,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "42e17163ab1577a299bb303d3beec74dbc9b1bfeb8e746e2fd4ffdc8329a90e5",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "3a3b25c7-b73f-4a7c-9593-3a6e01e25b71",
+      "run_id": "b39b68f7-d4c8-4579-bd23-d40a709bc125",
+      "task_slug": "ports",
+      "phase": "oracle",
+      "control_id": "",
+      "repeat_index": 1,
+      "status": "completed",
+      "outcome": "passed",
+      "attempts": 1,
+      "exit_code": 0,
+      "duration_ms": 1527,
+      "peak_memory_mb": 28.9,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:01:04.762145Z",
+      "finished_at": "2026-12-16T04:01:09.330748Z",
+      "created_at": "2026-12-16T04:00:59.451488Z",
+      "result_digest": "d4aa80dc51b77bd4b533ebb84192a40a0c1f3a072f721501df2ed3a7a9fc60d9",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 2,
+        "failed": 0,
+        "passed": 2,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 2,
+        "cpu_sys_s": 0.064,
+        "cpu_user_s": 1.418,
+        "harness_ms": 1543,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 0
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "nodeid": "tasks/ports/tests/test_ports.py::test_sorted_ports",
+          "outcome": "passed",
+          "duration_s": 0.0019
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/ports/tests/test_ports.py::test_missing_key",
+          "outcome": "passed",
+          "duration_s": 0.0006
+        }
+      ],
+      "stdout_tail": "..                                                                       [100%]\n2 passed in 0.06s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 256,
+          "timeout_s": 30
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 268435456,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 268435456
+        },
+        "peak_rss_mb": 28.9,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "8d7f150ed021e51020d9da1a49dfca74fb0ed54f09e46a7075050538054c4fa3",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "f1695bad-7c88-40a1-98b8-6e0f22c26dd7",
+      "run_id": "b39b68f7-d4c8-4579-bd23-d40a709bc125",
+      "task_slug": "ports",
+      "phase": "negative_control",
+      "control_id": "unsorted",
+      "repeat_index": 0,
+      "status": "completed",
+      "outcome": "tests_failed",
+      "attempts": 1,
+      "exit_code": 1,
+      "duration_ms": 2629,
+      "peak_memory_mb": 29.0,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:00:59.753969Z",
+      "finished_at": "2026-12-16T04:01:06.520396Z",
+      "created_at": "2026-12-16T04:00:59.451499Z",
+      "result_digest": "6bd5453215ab4f33ab1e431cf93f8a7ef1fa23b1f1ad62dc30ae0905d49fb306",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 2,
+        "failed": 1,
+        "passed": 1,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 2,
+        "cpu_sys_s": 0.26,
+        "cpu_user_s": 2.312,
+        "harness_ms": 2672,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 1
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "detail": "def test_sorted_ports():\n        # covers: P1\n>       assert load_ports(\"ports: [8080, 80, 443]\") == [80, 443, 8080]\nE       assert [8080, 80, 443] == [80, 443, 8080]\nE         \nE         At index 0 diff: 8080 != 80\nE         Use -v to get more diff\n\ntasks/ports/tests/test_ports.py:6: AssertionError",
+          "nodeid": "tasks/ports/tests/test_ports.py::test_sorted_ports",
+          "message": "assert [8080, 80, 443] == [80, 443, 8080]\n  \n  At index 0 diff: 8080 != 80\n  Use -v to get more diff",
+          "outcome": "failed",
+          "duration_s": 0.0086
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/ports/tests/test_ports.py::test_missing_key",
+          "outcome": "passed",
+          "duration_s": 0.0014
+        }
+      ],
+      "stdout_tail": "F.                                                                       [100%]\n=================================== FAILURES ===================================\n______________________________ test_sorted_ports _______________________________\n\n    def test_sorted_ports():\n        # covers: P1\n>       assert load_ports(\"ports: [8080, 80, 443]\") == [80, 443, 8080]\nE       assert [8080, 80, 443] == [80, 443, 8080]\nE         \nE         At index 0 diff: 8080 != 80\nE         Use -v to get more diff\n\ntasks/ports/tests/test_ports.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tasks/ports/tests/test_ports.py::test_sorted_ports - assert [8080, 80,...\n1 failed, 1 passed in 0.30s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 256,
+          "timeout_s": 30
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 268435456,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 268435456
+        },
+        "peak_rss_mb": 29.0,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "34f5c3a1d4f556d13675cc56c5b95064b822618f2f310f93dfb7a1d7471d2734",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "4f566846-0a7c-4929-af9a-42210c0d97a3",
+      "run_id": "b39b68f7-d4c8-4579-bd23-d40a709bc125",
+      "task_slug": "ports",
+      "phase": "negative_control",
+      "control_id": "unsorted",
+      "repeat_index": 1,
+      "status": "completed",
+      "outcome": "tests_failed",
+      "attempts": 1,
+      "exit_code": 1,
+      "duration_ms": 1425,
+      "peak_memory_mb": 29.1,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:01:04.903334Z",
+      "finished_at": "2026-12-16T04:01:09.538092Z",
+      "created_at": "2026-12-16T04:00:59.451510Z",
+      "result_digest": "6bd5453215ab4f33ab1e431cf93f8a7ef1fa23b1f1ad62dc30ae0905d49fb306",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 2,
+        "failed": 1,
+        "passed": 1,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 2,
+        "cpu_sys_s": 0.08,
+        "cpu_user_s": 1.316,
+        "harness_ms": 1457,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 1
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "detail": "def test_sorted_ports():\n        # covers: P1\n>       assert load_ports(\"ports: [8080, 80, 443]\") == [80, 443, 8080]\nE       assert [8080, 80, 443] == [80, 443, 8080]\nE         \nE         At index 0 diff: 8080 != 80\nE         Use -v to get more diff\n\ntasks/ports/tests/test_ports.py:6: AssertionError",
+          "nodeid": "tasks/ports/tests/test_ports.py::test_sorted_ports",
+          "message": "assert [8080, 80, 443] == [80, 443, 8080]\n  \n  At index 0 diff: 8080 != 80\n  Use -v to get more diff",
+          "outcome": "failed",
+          "duration_s": 0.0013
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/ports/tests/test_ports.py::test_missing_key",
+          "outcome": "passed",
+          "duration_s": 0.001
+        }
+      ],
+      "stdout_tail": "F.                                                                       [100%]\n=================================== FAILURES ===================================\n______________________________ test_sorted_ports _______________________________\n\n    def test_sorted_ports():\n        # covers: P1\n>       assert load_ports(\"ports: [8080, 80, 443]\") == [80, 443, 8080]\nE       assert [8080, 80, 443] == [80, 443, 8080]\nE         \nE         At index 0 diff: 8080 != 80\nE         Use -v to get more diff\n\ntasks/ports/tests/test_ports.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tasks/ports/tests/test_ports.py::test_sorted_ports - assert [8080, 80,...\n1 failed, 1 passed in 0.09s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 256,
+          "timeout_s": 30
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 268435456,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 268435456
+        },
+        "peak_rss_mb": 29.1,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "1369d7759e4a5dcd1c0355d5cc12f9f3cf66dc5f6d6e27327ed54181762ed9cc",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    }
+  ],
+  "caveats": [
+    "Runtime PASS means the reference solution is consistent with its tests and known-incorrect controls are rejected; it does not prove complete correctness.",
+    "Docker isolation is not a sufficient boundary for hostile code; only allow-listed original fixtures are executed."
+  ]
+}

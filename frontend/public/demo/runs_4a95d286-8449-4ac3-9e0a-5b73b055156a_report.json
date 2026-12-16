@@ -1,0 +1,383 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:00:35.856994+00:00",
+  "benchmark": {
+    "id": "1dc6e988-088d-451e-913d-9072e123ff42",
+    "slug": "synthetic-suspicious-verifier",
+    "name": "Synthetic Suspicious Verifier"
+  },
+  "package": {
+    "version": "0.5.0",
+    "sha256": "00fe35fbd93f929b4d6c68f54d5893baae2dea4c5c06c029a04c752ecd119cc9",
+    "size_bytes": 3514,
+    "file_count": 10,
+    "task_count": 2
+  },
+  "run": {
+    "id": "4a95d286-8449-4ac3-9e0a-5b73b055156a",
+    "status": "completed",
+    "ruleset_version": "qc-1.33f3512d",
+    "attempts": 1,
+    "started_at": "2026-12-16T04:00:35.774214+00:00",
+    "finished_at": "2026-12-16T04:00:35.856994+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "NO-GO",
+    "reasons": [
+      "2 \u00d7 EF-VER-002"
+    ],
+    "policy_version": "verdict-1"
+  },
+  "summary": {
+    "counts": {
+      "total": 18,
+      "by_category": {
+        "coverage": 4,
+        "verifier": 8,
+        "dependency": 1,
+        "consistency": 2,
+        "configuration": 3
+      },
+      "by_severity": {
+        "high": 5,
+        "medium": 13
+      },
+      "by_confidence": {
+        "confirmed": 6,
+        "heuristic": 12
+      }
+    },
+    "rules_executed": 53,
+    "rule_errors": [],
+    "coverage": {
+      "note": "Annotation-based traceability indicator; does not prove tests validate the requirement.",
+      "ratio": 0.3333,
+      "per_task": {
+        "ports": {
+          "annotated": 2,
+          "requirements": 2
+        },
+        "fizzbuzz": {
+          "annotated": 0,
+          "requirements": 4
+        }
+      },
+      "requirements_total": 6,
+      "requirements_annotated": 2
+    },
+    "tasks_analyzed": 2,
+    "tasks_total": 2
+  },
+  "findings": [
+    {
+      "id": "837fa99a-1c17-4e13-b471-9d77aa24491c",
+      "rule_id": "EF-VER-002",
+      "title": "Tautological assertion",
+      "category": "verifier",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "tasks/fizzbuzz/tests/test_fizzbuzz.py:12: `assert x == x` is always true",
+      "file": "tasks/fizzbuzz/tests/test_fizzbuzz.py",
+      "task": "fizzbuzz",
+      "evidence": {
+        "code": "assert x == x",
+        "line": 12
+      },
+      "remediation": "Replace it with an assertion on the solution's actual output.",
+      "fingerprint": "acd4e14f89efa54da8a08461dac925851de7f0067b0038534f30d1e59697f4e8"
+    },
+    {
+      "id": "1eb449ca-f5d6-4255-b278-779d583313a2",
+      "rule_id": "EF-VER-002",
+      "title": "Tautological assertion",
+      "category": "verifier",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "tasks/fizzbuzz/tests/test_fizzbuzz.py:7: `assert True` is always true",
+      "file": "tasks/fizzbuzz/tests/test_fizzbuzz.py",
+      "task": "fizzbuzz",
+      "evidence": {
+        "code": "assert True",
+        "line": 7
+      },
+      "remediation": "Replace it with an assertion on the solution's actual output.",
+      "fingerprint": "0cce70317686588f990ae03969f4f2820126b20b0d09a12d114ca8663b46eb7f"
+    },
+    {
+      "id": "3b9030bb-58e2-423a-84cd-aa5268b3364c",
+      "rule_id": "EF-VER-005",
+      "title": "Reference solution may hardcode expected outputs",
+      "category": "verifier",
+      "severity": "high",
+      "confidence": "heuristic",
+      "message": "tasks/fizzbuzz/tests/test_fizzbuzz.py:32: expected value also appears as a literal in tasks/fizzbuzz/solution.py",
+      "file": "tasks/fizzbuzz/solution.py",
+      "task": "fizzbuzz",
+      "evidence": {
+        "solution": "tasks/fizzbuzz/solution.py",
+        "test_file": "tasks/fizzbuzz/tests/test_fizzbuzz.py",
+        "test_line": 32
+      },
+      "remediation": "Make the tests exercise varied/held-out inputs so that a lookup table cannot pass.",
+      "fingerprint": "9511433a63161b41cc2c64cb741fc0bec175578644e50c1fb08ed3b8420a5d78"
+    },
+    {
+      "id": "3606a89c-eceb-44c9-8b0e-d7f803ea9bd9",
+      "rule_id": "EF-VER-006",
+      "title": "Verifier can succeed unconditionally",
+      "category": "verifier",
+      "severity": "high",
+      "confidence": "heuristic",
+      "message": "manifest.json: `|| true` forces success",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "match": "|| true"
+      },
+      "remediation": "Propagate the real test exit status.",
+      "fingerprint": "1223a7cb22d22c51c671ff8b22a82f446694e772204520f3a96a5983509c8460"
+    },
+    {
+      "id": "b6665271-bc62-410b-822e-8960a7efa2c4",
+      "rule_id": "EF-VER-008",
+      "title": "Reference solution leaks into instructions",
+      "category": "verifier",
+      "severity": "high",
+      "confidence": "heuristic",
+      "message": "3 solution lines appear verbatim in tasks/fizzbuzz/instructions.md",
+      "file": "tasks/fizzbuzz/instructions.md",
+      "task": "fizzbuzz",
+      "evidence": {
+        "count": 3,
+        "shared_lines": [
+          "lookup_table_of_answers = dict(zip(range(1, 6), results))",
+          "results = ['1', '2', 'Fizz', '4', 'Buzz']",
+          "return [lookup_table_of_answers[i] for i in range(1, n + 1)]"
+        ]
+      },
+      "remediation": "Describe behaviour, not implementation; remove solution code from the instructions.",
+      "fingerprint": "c98e8da8aaafa1744d78fecc540db2efed286adbf54d38d4aebe7db5ef3ae340"
+    },
+    {
+      "id": "114e1208-db72-4d02-9eb4-5e7c85befcc1",
+      "rule_id": "EF-CFG-003",
+      "title": "Network configuration is inconsistent",
+      "category": "configuration",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "network is 'allowlist' but network_allowlist is empty",
+      "file": "manifest.json",
+      "task": "ports",
+      "evidence": {},
+      "remediation": "Align network mode and network_allowlist.",
+      "fingerprint": "51517a5ab14b999ee746320172963d32a3b6614c0c909be253cb51718740ce7f"
+    },
+    {
+      "id": "29789682-6ad7-41d0-960c-2b42f95e9ac7",
+      "rule_id": "EF-CFG-004",
+      "title": "Verifier timeout exceeds task timeout",
+      "category": "configuration",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "verifier timeout 120s > task timeout 60s",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "task_timeout_s": 60,
+        "verifier_timeout_s": 120
+      },
+      "remediation": "Lower verifier.timeout_s or raise environment.timeout_s.",
+      "fingerprint": "5cf72eb4ec758600f819da5d63ad35ac36dffbb28972034be0657e6ad410e4ed"
+    },
+    {
+      "id": "93514cc5-7d8c-4029-96f9-7ddf81eab8a6",
+      "rule_id": "EF-CFG-004",
+      "title": "Verifier timeout exceeds task timeout",
+      "category": "configuration",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "verifier timeout 30s > task timeout 5s",
+      "file": "manifest.json",
+      "task": "ports",
+      "evidence": {
+        "task_timeout_s": 5,
+        "verifier_timeout_s": 30
+      },
+      "remediation": "Lower verifier.timeout_s or raise environment.timeout_s.",
+      "fingerprint": "bfc5821ab60bd015f71b6d4552c6ca4b1db60d9222832984db46abeadc144b49"
+    },
+    {
+      "id": "b294e337-3850-4276-bdf0-08834ebbf893",
+      "rule_id": "EF-CON-001",
+      "title": "Instructions and image disagree on the Python version",
+      "category": "consistency",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "instructions say Python 3.9, image is python:3.12.7-slim",
+      "file": "tasks/ports/instructions.md",
+      "task": "ports",
+      "evidence": {
+        "image": "python:3.12.7-slim",
+        "instructions": "3.9"
+      },
+      "remediation": "Align the instructions with the image (or the image with the instructions).",
+      "fingerprint": "ac6222333879ec7b22dc6c66322fa938b5938ea0025d3962415d47b026389952"
+    },
+    {
+      "id": "f861d322-b47d-4512-835f-55ed1fa6a41c",
+      "rule_id": "EF-CON-002",
+      "title": "Instructions promise more time than the harness allows",
+      "category": "consistency",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "instructions state 300s but task timeout is 5s",
+      "file": "tasks/ports/instructions.md",
+      "task": "ports",
+      "evidence": {
+        "excerpt": "up to 5 minutes",
+        "stated_s": 300,
+        "configured_s": 5
+      },
+      "remediation": "Make the stated limit consistent with environment.timeout_s.",
+      "fingerprint": "00ec48106cc82573a5a2a0fa51dc7a2e2af7c8f2695dd30aacbe240ef226cc5f"
+    },
+    {
+      "id": "c874509b-b761-4968-bd6b-e6b20db812c2",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R1 ('Plain numbers and multiples of 3 are handled') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "requirement": "R1"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "debfefb3f15b21ea57fcb0189cbea3d54ea9b26738d36d8705f26f352315ea05"
+    },
+    {
+      "id": "a92df6b1-2531-4d54-b577-26cc0301f299",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R2 ('Multiples of 5 map to Buzz') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "requirement": "R2"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "7e937e40c44d9000c2fb42227270f2c354783aaecb2cc51e10a8498fcf84e734"
+    },
+    {
+      "id": "2796da9b-9bfd-4dcd-a05e-5e6006d80384",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R3 ('Multiples of 15 map to FizzBuzz') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "requirement": "R3"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "98516349e0092e35e58c8b430299742839bf42cab512122b3dd297ba1858b2b1"
+    },
+    {
+      "id": "f2ab1dce-9a1a-467a-a7d1-7c6bfb2b5bfd",
+      "rule_id": "EF-COV-001",
+      "title": "Requirement not traced to any test",
+      "category": "coverage",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "requirement R9 ('Untested requirement') is not covered by any annotated test",
+      "file": "manifest.json",
+      "task": "fizzbuzz",
+      "evidence": {
+        "requirement": "R9"
+      },
+      "remediation": "Add a test for the requirement and annotate it, or remove the requirement if it is not verifiable.",
+      "fingerprint": "a9ae1d29eb7829e2d3e75657bb852d42a425a5e850b0a88f412573f04873efac"
+    },
+    {
+      "id": "98bee48d-d0c7-4137-a4b0-50540fecad07",
+      "rule_id": "EF-DEP-003",
+      "title": "Imported package is not a declared dependency",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "tasks/fizzbuzz/tests/test_fizzbuzz.py:2 imports 'requests' which is not declared",
+      "file": "tasks/fizzbuzz/tests/test_fizzbuzz.py",
+      "task": "fizzbuzz",
+      "evidence": {
+        "line": 2,
+        "module": "requests"
+      },
+      "remediation": "Declare the package (pinned) in dependencies.python or a dependency file.",
+      "fingerprint": "062c9a9b5f7826b6ec638e78551571d89f3b3cba0725ed469856c6dcb103f642"
+    },
+    {
+      "id": "b97ac1b8-4738-42ea-9215-c800bd23b026",
+      "rule_id": "EF-VER-003",
+      "title": "Tests are skipped or expected to fail",
+      "category": "verifier",
+      "severity": "medium",
+      "confidence": "confirmed",
+      "message": "tasks/fizzbuzz/tests/test_fizzbuzz.py:19: pytest.mark.skip",
+      "file": "tasks/fizzbuzz/tests/test_fizzbuzz.py",
+      "task": "fizzbuzz",
+      "evidence": {
+        "line": 19,
+        "construct": "pytest.mark.skip"
+      },
+      "remediation": "Remove the marker or delete the test.",
+      "fingerprint": "2713e4f4f954888241d33cfdee9de83c80aef316b9de79b50bc8843507350de9"
+    },
+    {
+      "id": "e32c0fc6-1338-4be8-b1fb-8e13718eb52b",
+      "rule_id": "EF-VER-004",
+      "title": "Exceptions swallowed inside tests",
+      "category": "verifier",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "tasks/fizzbuzz/tests/test_fizzbuzz.py:27: broad except with empty body in test_swallow",
+      "file": "tasks/fizzbuzz/tests/test_fizzbuzz.py",
+      "task": "fizzbuzz",
+      "evidence": {
+        "line": 27,
+        "function": "test_swallow"
+      },
+      "remediation": "Let the exception propagate or assert on it with pytest.raises.",
+      "fingerprint": "9cd1cba28e67dab7c591d14effc94ffd81f329d0e364af72273b7a6b48ce9764"
+    },
+    {
+      "id": "ec81ebf7-a2b6-41d8-b450-8eabb95b7771",
+      "rule_id": "EF-VER-007",
+      "title": "Verifier accesses network or environment",
+      "category": "verifier",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "tasks/fizzbuzz/tests/test_fizzbuzz.py:2: uses requests",
+      "file": "tasks/fizzbuzz/tests/test_fizzbuzz.py",
+      "task": "fizzbuzz",
+      "evidence": {
+        "line": 2,
+        "construct": "requests"
+      },
+      "remediation": "Make tests hermetic: no network, no host environment dependence.",
+      "fingerprint": "20620373210bcb37086f70cda03e9c097b0e741976ce4c8fddfe06ee07426681"
+    }
+  ],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

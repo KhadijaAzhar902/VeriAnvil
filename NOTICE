@@ -1,0 +1,12 @@
+VeriAnvil
+Copyright 2026 KhadijaAzhar902
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository includes short excerpts derived from Terminal-Bench
+(https://github.com/harbor-framework/terminal-bench), licensed under the Apache
+License, Version 2.0: code differences and candidate identifiers in
+experiments/diff3/results/, and small edit targets in experiments/diff3/guest/.
+The excerpts were reformatted and modified to build test candidates.
+
+This project is not affiliated with or endorsed by Terminal-Bench or Harbor.

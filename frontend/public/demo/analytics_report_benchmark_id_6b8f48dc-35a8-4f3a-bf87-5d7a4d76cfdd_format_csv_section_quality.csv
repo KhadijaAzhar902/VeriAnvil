@@ -1,0 +1,2 @@
+benchmark_id,benchmark,version_id,version,at,tasks,static_verdict,findings_total,runtime_verdict,findings_medium,findings_low
+6b8f48dc-35a8-4f3a-bf87-5d7a4d76cfdd,Synthetic Exec Invalid Control,3cf18e43-6757-42f0-889c-6d9947125281,1.0.0,2026-12-16T04:01:10.284997+00:00,1,REVIEW,4,INCONCLUSIVE,3,1

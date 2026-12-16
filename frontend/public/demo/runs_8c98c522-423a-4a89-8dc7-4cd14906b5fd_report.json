@@ -1,0 +1,67 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:01:43.164936+00:00",
+  "benchmark": {
+    "id": "1093c6ce-2bef-4b21-8ff6-c3ab4daec2d8",
+    "slug": "synthetic-exec-weak-verifier",
+    "name": "Synthetic Exec Weak Verifier"
+  },
+  "package": {
+    "version": "1.0.0",
+    "sha256": "b5f4d4974dae10bd0e61808f67fe0ae259ea3c2d51eeec01148e7428f1f2b9ad",
+    "size_bytes": 2211,
+    "file_count": 6,
+    "task_count": 1
+  },
+  "run": {
+    "id": "8c98c522-423a-4a89-8dc7-4cd14906b5fd",
+    "status": "completed",
+    "ruleset_version": null,
+    "attempts": 1,
+    "started_at": "2026-12-16T04:01:40.147118+00:00",
+    "finished_at": "2026-12-16T04:01:43.164936+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "FAIL",
+    "policy": "runtime-verdict-1",
+    "disclaimer": "Passing tests show consistency between the reference solution and its verifier, not complete correctness.",
+    "explanation": "0/1 tasks passed, 1 failed, 0 inconclusive. At least one task has a definite defect in its tests, reference solution or controls."
+  },
+  "summary": {
+    "counts": {
+      "critical": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "0b139065-36a9-48df-b8c9-de1bc44b1059",
+      "rule_id": "EF-RUN-006",
+      "title": "Negative control accepted (weak verifier) (wrong)",
+      "category": "runtime",
+      "severity": "critical",
+      "confidence": "confirmed",
+      "message": "Weak verifier: a known-incorrect solution passes every test.",
+      "file": null,
+      "task": "add",
+      "evidence": {
+        "control": "wrong",
+        "digests": [
+          "d25fa8f86c2bfe7da1c18d2cad52e92c46e2396dfe4793de352715f62499e275",
+          "d25fa8f86c2bfe7da1c18d2cad52e92c46e2396dfe4793de352715f62499e275"
+        ],
+        "outcomes": [
+          "passed",
+          "passed"
+        ]
+      },
+      "remediation": "Add tests that detect the defect in the control.",
+      "fingerprint": "b27fb53efa2ab9028c11726053f99cf811f02c3e28a6d908753e038068309330"
+    }
+  ],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

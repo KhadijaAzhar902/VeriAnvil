@@ -1,6 +1,6 @@
 # Publication audit (before making the repository public)
 
-Date: 2026-12-15. Status: **audit complete, awaiting maintainer approval.** Nothing has been made public, rewritten or deployed. The repository is still private.
+Date: 2026-12-15. Status: **approved by the maintainer on 2026-12-16** for publication; see section 8 for how each item was closed. Sections 1 to 7 describe the state at audit time.
 Method: scripted scans of every commit on every ref (`git log --all -p`, 36 commits), plus review of the files tracked at HEAD, dependency metadata and the experiment evidence. The scan is pattern-based, so it is strong on tokens and keys and weaker on free-text confidential content; that was checked by reading the strategy documents' headers and grepping for sensitive terms.
 
 ## 1. Git history
@@ -80,3 +80,11 @@ Based on my knowledge of these services' terms; **I did not re-check them live**
 - [ ] Run the full test suite and CI once on the final commit.
 - [ ] After going public: enable private vulnerability reporting, secret scanning and Dependabot; set repo description and topics.
 - [ ] Only then build and deploy the static demo.
+
+## 8. Release record (2026-12-16)
+- Maintainer decisions: keep the four research notes with banners; accept the address and path in old commits; no history rewrite; Apache-2.0.
+- Added `LICENSE` (official text), `NOTICE`, the Terminal-Bench canary note beside the excerpts, and a rewritten `docs/ARCHITECTURE.md` (it had corrupted characters).
+- Demo built and checked: 72 page renders and 17 interaction checks with no problems; no requests to other hosts; the bundle and snapshots contain no tokens, passwords, keys, IP addresses or user paths.
+- Local end-to-end suite against a fresh stack: 12 passed.
+- GitHub Pages terms checked on 2026-12-16 (1 GB site, 100 GB per month soft bandwidth; not for commercial SaaS).
+- `backup/pre-attribution-cleanup` stays local and was not pushed.

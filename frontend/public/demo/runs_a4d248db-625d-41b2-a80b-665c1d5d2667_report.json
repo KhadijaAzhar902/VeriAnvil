@@ -1,0 +1,64 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:00:37.448480+00:00",
+  "benchmark": {
+    "id": "824b9244-ae9b-4fa5-8d5f-d48770b70669",
+    "slug": "synthetic-text-utils",
+    "name": "Synthetic Text Utils"
+  },
+  "package": {
+    "version": "1.0.0",
+    "sha256": "3232cfb69f30cf4693d8f54fad20cc741d9d35a5561aef7a10513e16428569bc",
+    "size_bytes": 3366,
+    "file_count": 10,
+    "task_count": 2
+  },
+  "run": {
+    "id": "a4d248db-625d-41b2-a80b-665c1d5d2667",
+    "status": "completed",
+    "ruleset_version": "qc-1.33f3512d",
+    "attempts": 1,
+    "started_at": "2026-12-16T04:00:37.367960+00:00",
+    "finished_at": "2026-12-16T04:00:37.448480+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "GO",
+    "reasons": [],
+    "policy_version": "verdict-1"
+  },
+  "summary": {
+    "counts": {
+      "total": 0,
+      "by_category": {},
+      "by_severity": {},
+      "by_confidence": {}
+    },
+    "rules_executed": 53,
+    "rule_errors": [],
+    "coverage": {
+      "note": "Annotation-based traceability indicator; does not prove tests validate the requirement.",
+      "ratio": 1.0,
+      "per_task": {
+        "ports": {
+          "annotated": 2,
+          "requirements": 2
+        },
+        "fizzbuzz": {
+          "annotated": 3,
+          "requirements": 3
+        }
+      },
+      "requirements_total": 5,
+      "requirements_annotated": 5
+    },
+    "tasks_analyzed": 2,
+    "tasks_total": 2
+  },
+  "findings": [],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

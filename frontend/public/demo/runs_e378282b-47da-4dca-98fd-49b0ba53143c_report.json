@@ -1,0 +1,206 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:00:34.292507+00:00",
+  "benchmark": {
+    "id": "949f6d0d-e5a8-4be5-b5ee-8d3ffccb7695",
+    "slug": "synthetic-secrets-hazards",
+    "name": "Synthetic Secrets Hazards"
+  },
+  "package": {
+    "version": "0.6.0",
+    "sha256": "269de4d5ae88256cb742eb5eaf2bcf6f1e4366b0d18d8f6124e76f9bc3da3cce",
+    "size_bytes": 3991,
+    "file_count": 14,
+    "task_count": 2
+  },
+  "run": {
+    "id": "e378282b-47da-4dca-98fd-49b0ba53143c",
+    "status": "completed",
+    "ruleset_version": "qc-1.33f3512d",
+    "attempts": 1,
+    "started_at": "2026-12-16T04:00:34.198228+00:00",
+    "finished_at": "2026-12-16T04:00:34.292507+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "NO-GO",
+    "reasons": [
+      "1 \u00d7 EF-PKG-006"
+    ],
+    "policy_version": "verdict-1"
+  },
+  "summary": {
+    "counts": {
+      "total": 7,
+      "by_category": {
+        "security": 4,
+        "reference": 1,
+        "structure": 2
+      },
+      "by_severity": {
+        "low": 1,
+        "high": 3,
+        "info": 1,
+        "medium": 2
+      },
+      "by_confidence": {
+        "confirmed": 2,
+        "heuristic": 5
+      }
+    },
+    "rules_executed": 53,
+    "rule_errors": [],
+    "coverage": {
+      "note": "Annotation-based traceability indicator; does not prove tests validate the requirement.",
+      "ratio": 1.0,
+      "per_task": {
+        "ports": {
+          "annotated": 2,
+          "requirements": 2
+        },
+        "fizzbuzz": {
+          "annotated": 3,
+          "requirements": 3
+        }
+      },
+      "requirements_total": 5,
+      "requirements_annotated": 5
+    },
+    "tasks_analyzed": 2,
+    "tasks_total": 2
+  },
+  "findings": [
+    {
+      "id": "cf734b28-f103-4c86-927f-4ef02cd824fe",
+      "rule_id": "EF-PKG-006",
+      "title": "Packaging hygiene: files that should not ship",
+      "category": "structure",
+      "severity": "high",
+      "confidence": "confirmed",
+      "message": "'.env': environment file",
+      "file": ".env",
+      "task": null,
+      "evidence": {
+        "kind": "environment file"
+      },
+      "remediation": "Remove the file from the archive (and rotate any credential it may have contained).",
+      "fingerprint": "aeca29a879d9740fbe4a35a882b722d1a382966ffbbc128834c04d6f085f5c32"
+    },
+    {
+      "id": "bcba455d-8b22-4cd5-9be3-25bdb930093d",
+      "rule_id": "EF-SEC-001",
+      "title": "Possible hardcoded secret",
+      "category": "security",
+      "severity": "high",
+      "confidence": "heuristic",
+      "message": "tasks/ports/helpers.py:1: AWS access key id",
+      "file": "tasks/ports/helpers.py",
+      "task": null,
+      "evidence": {
+        "kind": "AWS access key id",
+        "line": 1,
+        "masked": "AKIA\u2026[20 chars]"
+      },
+      "remediation": "Remove the secret from the package and rotate it if it was real.",
+      "fingerprint": "8e6bd7b3748cd7712d00be02fba32da681e2568fed302ece31ddd4afebeb8135"
+    },
+    {
+      "id": "c55cc45c-ade5-45b3-91f1-b6e49bc26a48",
+      "rule_id": "EF-SEC-002",
+      "title": "Dangerous construct in package code",
+      "category": "security",
+      "severity": "high",
+      "confidence": "heuristic",
+      "message": "tasks/ports/helpers.py: Docker socket reference (line 4)",
+      "file": "tasks/ports/helpers.py",
+      "task": null,
+      "evidence": {
+        "lines": [
+          4
+        ],
+        "pattern": "Docker socket reference",
+        "first_match": "SOCK = \"/var/run/docker.sock\""
+      },
+      "remediation": "Remove the construct or justify it in review; the sandbox must still treat the file as hostile.",
+      "fingerprint": "de4fe73df34cb7d4ae7c25707899ffc5ca647eb439c3d9af16da34a757cce357"
+    },
+    {
+      "id": "75702e4d-de31-445f-8905-b5215a6107f7",
+      "rule_id": "EF-PKG-007",
+      "title": "Opaque binary or nested archive",
+      "category": "security",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "'tasks/ports/vendor.bin' looks like a binary/archive (extension); content was not analysed",
+      "file": "tasks/ports/vendor.bin",
+      "task": null,
+      "evidence": {
+        "detected_by": "extension"
+      },
+      "remediation": "Ship source files instead, or justify and review the binary manually before execution.",
+      "fingerprint": "4c483dd2455bbefdd1c82921a963de586a16a5147f4c708df7ad83cb92d2e75e"
+    },
+    {
+      "id": "70b87ab4-75aa-41ca-ba93-1e787582197f",
+      "rule_id": "EF-SEC-002",
+      "title": "Dangerous construct in package code",
+      "category": "security",
+      "severity": "medium",
+      "confidence": "heuristic",
+      "message": "tasks/ports/helpers.py: os.system / os.popen (line 3)",
+      "file": "tasks/ports/helpers.py",
+      "task": null,
+      "evidence": {
+        "lines": [
+          3
+        ],
+        "pattern": "os.system / os.popen",
+        "first_match": "os.system(\"echo hi\")"
+      },
+      "remediation": "Remove the construct or justify it in review; the sandbox must still treat the file as hostile.",
+      "fingerprint": "807f08415fb1eac3d89dcea2e05786db7cc08e4bf0a2bd54388d7755dd5ba30b"
+    },
+    {
+      "id": "8bbc0840-4d2d-45c3-978d-86c4bc3cfa58",
+      "rule_id": "EF-PKG-006",
+      "title": "Packaging hygiene: files that should not ship",
+      "category": "structure",
+      "severity": "low",
+      "confidence": "confirmed",
+      "message": "'tasks/__pycache__/x.cpython-312.pyc': Python bytecode cache",
+      "file": "tasks/__pycache__/x.cpython-312.pyc",
+      "task": null,
+      "evidence": {
+        "kind": "Python bytecode cache"
+      },
+      "remediation": "Remove the file from the archive (and rotate any credential it may have contained).",
+      "fingerprint": "5be79ad8e4ecf726ae835c4a4afcd424822951d0ea6abc1f2e81b4f4c310b7ff"
+    },
+    {
+      "id": "6547b7b0-ab61-4ebc-943f-ddd4db95235a",
+      "rule_id": "EF-REF-003",
+      "title": "Files not referenced by any task",
+      "category": "reference",
+      "severity": "info",
+      "confidence": "heuristic",
+      "message": "3 file(s) are not referenced by any task",
+      "file": null,
+      "task": null,
+      "evidence": {
+        "files": [
+          ".env",
+          "tasks/__pycache__/x.cpython-312.pyc",
+          "tasks/ports/vendor.bin"
+        ],
+        "total": 3
+      },
+      "remediation": "Reference the files from the manifest or remove them.",
+      "fingerprint": "1096967d307a92aa6f92968aca07a3227da7fbfe8eeee96879370f71b1f839ce"
+    }
+  ],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

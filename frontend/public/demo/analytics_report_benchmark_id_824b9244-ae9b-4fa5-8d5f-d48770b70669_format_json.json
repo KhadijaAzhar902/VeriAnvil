@@ -1,0 +1,97 @@
+{
+  "schema": "evalforge.analytics/1",
+  "generated_at": "2026-12-16T04:02:30.309529+00:00",
+  "filters": {
+    "benchmark_id": "824b9244-ae9b-4fa5-8d5f-d48770b70669",
+    "version_id": null,
+    "provider": null,
+    "model": null,
+    "date_from": null,
+    "date_to": null
+  },
+  "quality": {
+    "points": [
+      {
+        "benchmark_id": "824b9244-ae9b-4fa5-8d5f-d48770b70669",
+        "benchmark": "Synthetic Text Utils",
+        "version_id": "1e0753de-5322-4a01-9ecc-ada0ba81244b",
+        "version": "1.0.0",
+        "at": "2026-12-16T04:00:37.335699+00:00",
+        "tasks": 2,
+        "static_verdict": "GO",
+        "findings": {},
+        "findings_total": 0,
+        "runtime_verdict": null
+      },
+      {
+        "benchmark_id": "824b9244-ae9b-4fa5-8d5f-d48770b70669",
+        "benchmark": "Synthetic Text Utils",
+        "version_id": "2bcc3e42-24f9-4c14-9b25-4b10088ce9f1",
+        "version": "1.1.0",
+        "at": "2026-12-16T04:00:38.940954+00:00",
+        "tasks": 2,
+        "static_verdict": "REVIEW",
+        "findings": {
+          "high": 1,
+          "medium": 4,
+          "low": 1,
+          "info": 1
+        },
+        "findings_total": 7,
+        "runtime_verdict": null
+      }
+    ]
+  },
+  "models": {
+    "series": []
+  },
+  "failures": {
+    "total": {},
+    "by_model": {},
+    "by_day": {},
+    "trials_considered": 0
+  },
+  "regressions": {
+    "comparisons": [],
+    "total": 0,
+    "with_regression": 0,
+    "incomparable": 0,
+    "gate_decisions": {},
+    "gates": []
+  },
+  "findings": {
+    "benchmarks": [
+      {
+        "benchmark_id": "824b9244-ae9b-4fa5-8d5f-d48770b70669",
+        "benchmark": "Synthetic Text Utils",
+        "steps": [
+          {
+            "from": "1.0.0",
+            "to": "1.1.0",
+            "at": "2026-12-16T04:00:38.940954+00:00",
+            "new": 7,
+            "resolved": 0,
+            "unchanged": 0,
+            "severity_changed": 0,
+            "open_after": 7,
+            "resolved_rules": [],
+            "new_rules": [
+              "EF-COV-001",
+              "EF-REF-003",
+              "EF-TASK-004",
+              "EF-VER-001",
+              "EF-VER-009"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "resources": {
+    "evaluations": [],
+    "validations": []
+  },
+  "configs": {
+    "configs": []
+  }
+}

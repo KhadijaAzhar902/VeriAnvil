@@ -1,0 +1,64 @@
+{
+  "schema": "evalforge.qc-report/1",
+  "generated_at": "2026-12-16T04:00:49.898390+00:00",
+  "benchmark": {
+    "id": "4df1317f-348c-4296-91e6-426a31fbe937",
+    "slug": "synthetic-exec-bad-oracle",
+    "name": "Synthetic Exec Bad Oracle"
+  },
+  "package": {
+    "version": "1.0.0",
+    "sha256": "b737399c312fa5f89183fa6e2a8f6b0f4f88bc70448367f6fc4c4afd9789f932",
+    "size_bytes": 2239,
+    "file_count": 6,
+    "task_count": 1
+  },
+  "run": {
+    "id": "e074cfe5-0183-43ff-b681-c4a6c03b8231",
+    "status": "completed",
+    "ruleset_version": null,
+    "attempts": 1,
+    "started_at": "2026-12-16T04:00:43.892695+00:00",
+    "finished_at": "2026-12-16T04:00:49.898390+00:00",
+    "error": null
+  },
+  "verdict": {
+    "value": "FAIL",
+    "policy": "runtime-verdict-1",
+    "disclaimer": "Passing tests show consistency between the reference solution and its verifier, not complete correctness.",
+    "explanation": "0/1 tasks passed, 1 failed, 0 inconclusive. At least one task has a definite defect in its tests, reference solution or controls."
+  },
+  "summary": {
+    "counts": {
+      "critical": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "4a266b2d-3a81-4b19-b047-c09921dbf99a",
+      "rule_id": "EF-RUN-001",
+      "title": "Reference solution fails its tests",
+      "category": "runtime",
+      "severity": "critical",
+      "confidence": "confirmed",
+      "message": "The reference solution fails its own tests.",
+      "file": null,
+      "task": "add",
+      "evidence": {
+        "control": null,
+        "outcome": "tests_failed",
+        "failed_tests": [
+          "tasks/add/tests/test_add.py::test_add",
+          "tasks/add/tests/test_add.py::test_negative"
+        ]
+      },
+      "remediation": "Fix the reference solution or the incorrect test.",
+      "fingerprint": "9f62a14563e1ccb51973abaaf452e2f56b4cc46eb98721f41872c588f1f6aa0f"
+    }
+  ],
+  "limitations": [
+    "Static analysis only: no uploaded code was executed. A GO verdict means no defect was detected by the rules in this ruleset, not that tasks are solvable, tests are meaningful or the reference solution is correct (oracle validation: Phase 3).",
+    "Findings with confidence 'heuristic' are pattern-based warnings and may be false positives; 'confirmed' findings are objectively present conditions.",
+    "Requirement coverage is annotation-based traceability, not proof of validation."
+  ]
+}

@@ -1,0 +1,4 @@
+kind,run_id,at,wall_clock_s,trials,trials_per_minute,sandbox_jobs,sandbox_time_s,sandbox_peak_memory_mb,model_latency_total_s,tokens_in,tokens_out,contains_mock
+evaluation,e5f51d78-bd04-4449-9a69-8a92e6b06af0,2026-12-16T04:01:44.800923+00:00,9.941,4,24.14,3,10.696,35.1,0.42,604,143,True
+evaluation,be970b05-eeb0-48e4-9bff-d8e2a22e249c,2026-12-16T04:01:55.536936+00:00,9.787,12,73.57,12,19.619,29.1,1.347,1812,540,True
+evaluation,6fd8e283-611f-41fc-aa69-a40587e12253,2026-12-16T04:02:06.434962+00:00,11.213,12,64.21,12,25.694,29.2,1.412,1812,486,True

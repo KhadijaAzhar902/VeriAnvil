@@ -1,0 +1,67 @@
+{
+  "schema": "evalforge.analytics/1",
+  "generated_at": "2026-12-16T04:02:29.496537+00:00",
+  "filters": {
+    "benchmark_id": "4df1317f-348c-4296-91e6-426a31fbe937",
+    "version_id": null,
+    "provider": null,
+    "model": null,
+    "date_from": null,
+    "date_to": null
+  },
+  "quality": {
+    "points": [
+      {
+        "benchmark_id": "4df1317f-348c-4296-91e6-426a31fbe937",
+        "benchmark": "Synthetic Exec Bad Oracle",
+        "version_id": "be5b0f9a-5ed6-45e7-8a13-adb146aedfe6",
+        "version": "1.0.0",
+        "at": "2026-12-16T04:00:42.172534+00:00",
+        "tasks": 1,
+        "static_verdict": "REVIEW",
+        "findings": {
+          "medium": 3,
+          "low": 1
+        },
+        "findings_total": 4,
+        "runtime_verdict": "FAIL"
+      }
+    ]
+  },
+  "models": {
+    "series": []
+  },
+  "failures": {
+    "total": {},
+    "by_model": {},
+    "by_day": {},
+    "trials_considered": 0
+  },
+  "regressions": {
+    "comparisons": [],
+    "total": 0,
+    "with_regression": 0,
+    "incomparable": 0,
+    "gate_decisions": {},
+    "gates": []
+  },
+  "findings": {
+    "benchmarks": []
+  },
+  "resources": {
+    "evaluations": [],
+    "validations": [
+      {
+        "run_id": "e074cfe5-0183-43ff-b681-c4a6c03b8231",
+        "at": "2026-12-16T04:00:43.762927+00:00",
+        "wall_clock_s": 6.006,
+        "jobs": 4,
+        "sandbox_time_s": 6.995,
+        "peak_memory_mb": 29.1
+      }
+    ]
+  },
+  "configs": {
+    "configs": []
+  }
+}

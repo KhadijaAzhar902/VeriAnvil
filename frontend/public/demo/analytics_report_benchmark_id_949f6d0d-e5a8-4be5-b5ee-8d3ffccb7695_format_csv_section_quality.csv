@@ -1,0 +1,2 @@
+benchmark_id,benchmark,version_id,version,at,tasks,static_verdict,findings_total,runtime_verdict,findings_high,findings_medium,findings_low,findings_info
+949f6d0d-e5a8-4be5-b5ee-8d3ffccb7695,Synthetic Secrets Hazards,6d970d05-ca34-469e-ad6e-b780e8572319,0.6.0,2026-12-16T04:00:34.177889+00:00,2,NO-GO,7,,3,2,1,1

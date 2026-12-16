@@ -1,25 +1,32 @@
-# Public demo: design and controls
+# Public demo
 
-Status: **designed, not built or deployed.** It needs approval of the publication audit first ([PUBLICATION_AUDIT.md](PUBLICATION_AUDIT.md)).
+Live: <https://khadijaazhar902.github.io/VeriAnvil/>
 
-## Approach: a read-only static snapshot
-The demo is the real web UI built in "demo mode" and served as static files, reading JSON snapshots recorded from a locally seeded stack (the synthetic samples only). There is no API server, database, worker, Docker socket or secret on the public host.
+A static export of the real web UI (`NEXT_PUBLIC_DEMO=1`) reading JSON snapshots in `frontend/public/demo/`, recorded from a local stack driven with the original synthetic samples and the mock model provider. No API server, database, worker, Docker socket or secret is on the public host.
 
 | Control | How it is met |
 |---|---|
-| Unrestricted execution disabled | No backend exists in the demo, so nothing can run; execution and evaluation buttons are replaced by a "disabled in the public demo" notice |
-| Uploads disabled | The upload control is not rendered; the demo build has no endpoint to post to |
-| Paid API calls disabled | No keys, no server, no outbound calls; provider settings show "mock only" |
-| Light / Dark / System | Already implemented (`data-theme`, stored in `verianvil.theme`); works unchanged on static hosting |
-| Honest labelling | A banner states: snapshot of synthetic data, read-only, research prototype |
-| Privacy | No cookies, no analytics, no third-party requests; fonts are self-hosted by Next.js at build time |
+| Execution and administration | No backend exists; the client's POST helpers refuse, and token fields are replaced by a read-only notice |
+| Uploads | The upload control is not rendered |
+| Paid API calls | No keys, no server, no outbound requests (checked by Playwright: no third-party requests) |
+| Themes | Light, Dark and System |
+| Labelling | Banner on every page; mock results badged; real research on its own page |
+| Privacy | No cookies or analytics of our own; theme and sidebar choice stay in the browser. GitHub Pages keeps its own server logs |
 
-## Work remaining (about one working day)
-1. Demo flag (`NEXT_PUBLIC_DEMO=1`) in `frontend/lib/api.ts`: `get()` reads `/demo/<path>.json`, all `post` helpers refuse.
-2. A snapshot script that records the GET responses of the seeded stack into `frontend/public/demo/`.
-3. Static export (`output: "export"`) with `generateStaticParams` for the `[id]` routes, taken from the snapshot.
-4. Playwright check of every page in both themes (the existing `scripts/ui_check.py` is reusable).
-5. Banner and disabled-control notices.
+## Rebuild
+```bash
+# 1. record fresh data from a clean local stack (needs OPERATOR_TOKEN in .env)
+docker compose -p vademo up -d --build
+python scripts/demo_data.py
+docker compose -p vademo down -v      # removes only this scratch project's volumes
+# 2. build
+cd frontend
+NEXT_PUBLIC_DEMO=1 NEXT_PUBLIC_BASE_PATH=/VeriAnvil npm run build   # output in out/
+# 3. check (serve out/ under /VeriAnvil first)
+python scripts/demo_check.py http://127.0.0.1:8765/VeriAnvil docs/screenshots
+```
+`.github/workflows/pages.yml` builds and publishes it on pushes to `main` that touch the frontend.
 
-## Hosting
-See the hosting comparison in [PUBLICATION_AUDIT.md](PUBLICATION_AUDIT.md). Recommended: GitHub Pages (or Cloudflare Pages), static only.
+## Differences from the local platform
+- Some filter combinations (for example analytics by provider or date) are not in the snapshot and say so.
+- Timestamps and measurements are those of the recording.

@@ -1,0 +1,565 @@
+{
+  "schema": "evalforge.execution-report/1",
+  "generated_at": "2026-12-16T04:02:26.100428+00:00",
+  "benchmark": {
+    "id": "4df1317f-348c-4296-91e6-426a31fbe937",
+    "name": "Synthetic Exec Bad Oracle",
+    "version": "1.0.0",
+    "sha256": "b737399c312fa5f89183fa6e2a8f6b0f4f88bc70448367f6fc4c4afd9789f932"
+  },
+  "static_qc": {
+    "verdict": "REVIEW",
+    "run_id": "ee73e2a3-7b7f-4698-9060-53a48a1ba421",
+    "ruleset_version": "qc-1.33f3512d"
+  },
+  "runtime": {
+    "run_id": "e074cfe5-0183-43ff-b681-c4a6c03b8231",
+    "status": "completed",
+    "verdict": "FAIL",
+    "summary": {
+      "jobs": 4,
+      "tasks": {
+        "add": {
+          "oracle": {
+            "outcomes": [
+              "tests_failed",
+              "tests_failed"
+            ],
+            "consistent": true
+          },
+          "verdict": "FAIL",
+          "controls": {
+            "wrong": {
+              "state": "rejected",
+              "digests": [
+                "cd136cfa184d0e1073415fb745fab00b964c7ee9c9d1bef1a17c8933a239c158",
+                "cd136cfa184d0e1073415fb745fab00b964c7ee9c9d1bef1a17c8933a239c158"
+              ],
+              "expected": [
+                "test_add"
+              ],
+              "outcomes": [
+                "tests_failed",
+                "tests_failed"
+              ],
+              "failed_tests": [
+                "tasks/add/tests/test_add.py::test_add"
+              ]
+            }
+          },
+          "valid_rejected_controls": 1
+        }
+      },
+      "counts": {
+        "critical": 1
+      },
+      "verdict": {
+        "value": "FAIL",
+        "policy": "runtime-verdict-1",
+        "disclaimer": "Passing tests show consistency between the reference solution and its verifier, not complete correctness.",
+        "explanation": "0/1 tasks passed, 1 failed, 0 inconclusive. At least one task has a definite defect in its tests, reference solution or controls."
+      },
+      "job_outcomes": {
+        "tests_failed": 4
+      }
+    },
+    "config": {
+      "plans": {
+        "add": {
+          "cpus": 1.0,
+          "slug": "add",
+          "image": "evalforge/runtime-py312:1",
+          "tests": [
+            "tasks/add/tests/test_add.py"
+          ],
+          "network": "none",
+          "controls": [
+            {
+              "id": "wrong",
+              "path": "tasks/add/controls/wrong.py",
+              "expected_failures": [
+                "test_add"
+              ],
+              "identical_to_oracle": false
+            }
+          ],
+          "problems": [],
+          "solution": "tasks/add/solution.py",
+          "memory_mb": 128,
+          "timeout_s": 20
+        }
+      },
+      "repeats": 2,
+      "runtime_image": "evalforge/runtime-py312:1"
+    },
+    "started_at": "2026-12-16 04:00:43.892695+00:00",
+    "finished_at": "2026-12-16 04:00:49.898390+00:00"
+  },
+  "findings": [
+    {
+      "rule_id": "EF-RUN-001",
+      "task": "add",
+      "severity": "critical",
+      "title": "Reference solution fails its tests",
+      "message": "The reference solution fails its own tests.",
+      "evidence": {
+        "control": null,
+        "outcome": "tests_failed",
+        "failed_tests": [
+          "tasks/add/tests/test_add.py::test_add",
+          "tasks/add/tests/test_add.py::test_negative"
+        ]
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": "5e8b1a86-7fd5-45e3-9ffb-26155d880970",
+      "run_id": "e074cfe5-0183-43ff-b681-c4a6c03b8231",
+      "task_slug": "add",
+      "phase": "oracle",
+      "control_id": "",
+      "repeat_index": 0,
+      "status": "completed",
+      "outcome": "tests_failed",
+      "attempts": 1,
+      "exit_code": 1,
+      "duration_ms": 1837,
+      "peak_memory_mb": 29.0,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:00:43.863312Z",
+      "finished_at": "2026-12-16T04:00:48.793448Z",
+      "created_at": "2026-12-16T04:00:43.770846Z",
+      "result_digest": "f785fd61fadf8e85ae5dbb2fe54b7aabf0563c900cdaba6300f214a304d67228",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 2,
+        "failed": 2,
+        "passed": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 2,
+        "cpu_sys_s": 0.124,
+        "cpu_user_s": 1.665,
+        "harness_ms": 1858,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 1
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "detail": "def test_add():\n>       assert add(2, 3) == 5\nE       assert -1 == 5\nE        +  where -1 = add(2, 3)\n\ntasks/add/tests/test_add.py:5: AssertionError",
+          "nodeid": "tasks/add/tests/test_add.py::test_add",
+          "message": "assert -1 == 5\n +  where -1 = add(2, 3)",
+          "outcome": "failed",
+          "duration_s": 0.0008
+        },
+        {
+          "phase": "call",
+          "detail": "def test_negative():\n>       assert add(-1, 1) == 0\nE       assert -2 == 0\nE        +  where -2 = add(-1, 1)\n\ntasks/add/tests/test_add.py:9: AssertionError",
+          "nodeid": "tasks/add/tests/test_add.py::test_negative",
+          "message": "assert -2 == 0\n +  where -2 = add(-1, 1)",
+          "outcome": "failed",
+          "duration_s": 0.0007
+        }
+      ],
+      "stdout_tail": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n___________________________________ test_add ___________________________________\n\n    def test_add():\n>       assert add(2, 3) == 5\nE       assert -1 == 5\nE        +  where -1 = add(2, 3)\n\ntasks/add/tests/test_add.py:5: AssertionError\n________________________________ test_negative _________________________________\n\n    def test_negative():\n>       assert add(-1, 1) == 0\nE       assert -2 == 0\nE        +  where -2 = add(-1, 1)\n\ntasks/add/tests/test_add.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tasks/add/tests/test_add.py::test_add - assert -1 == 5\nFAILED tasks/add/tests/test_add.py::test_negative - assert -2 == 0\n2 failed in 0.07s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 128,
+          "timeout_s": 20
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 134217728,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 134217728
+        },
+        "peak_rss_mb": 29.0,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "6517c85c31316124b14991517de879112e3d01c8122a8a2c74c432451149a3d6",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "d943177a-c01d-4769-a11c-896c1f0c77a9",
+      "run_id": "e074cfe5-0183-43ff-b681-c4a6c03b8231",
+      "task_slug": "add",
+      "phase": "oracle",
+      "control_id": "",
+      "repeat_index": 1,
+      "status": "completed",
+      "outcome": "tests_failed",
+      "attempts": 1,
+      "exit_code": 1,
+      "duration_ms": 1737,
+      "peak_memory_mb": 28.9,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:00:44.079291Z",
+      "finished_at": "2026-12-16T04:00:49.770275Z",
+      "created_at": "2026-12-16T04:00:43.770862Z",
+      "result_digest": "f785fd61fadf8e85ae5dbb2fe54b7aabf0563c900cdaba6300f214a304d67228",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 2,
+        "failed": 2,
+        "passed": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 2,
+        "cpu_sys_s": 0.161,
+        "cpu_user_s": 1.517,
+        "harness_ms": 1768,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 1
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "detail": "def test_add():\n>       assert add(2, 3) == 5\nE       assert -1 == 5\nE        +  where -1 = add(2, 3)\n\ntasks/add/tests/test_add.py:5: AssertionError",
+          "nodeid": "tasks/add/tests/test_add.py::test_add",
+          "message": "assert -1 == 5\n +  where -1 = add(2, 3)",
+          "outcome": "failed",
+          "duration_s": 0.0008
+        },
+        {
+          "phase": "call",
+          "detail": "def test_negative():\n>       assert add(-1, 1) == 0\nE       assert -2 == 0\nE        +  where -2 = add(-1, 1)\n\ntasks/add/tests/test_add.py:9: AssertionError",
+          "nodeid": "tasks/add/tests/test_add.py::test_negative",
+          "message": "assert -2 == 0\n +  where -2 = add(-1, 1)",
+          "outcome": "failed",
+          "duration_s": 0.0005
+        }
+      ],
+      "stdout_tail": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n___________________________________ test_add ___________________________________\n\n    def test_add():\n>       assert add(2, 3) == 5\nE       assert -1 == 5\nE        +  where -1 = add(2, 3)\n\ntasks/add/tests/test_add.py:5: AssertionError\n________________________________ test_negative _________________________________\n\n    def test_negative():\n>       assert add(-1, 1) == 0\nE       assert -2 == 0\nE        +  where -2 = add(-1, 1)\n\ntasks/add/tests/test_add.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tasks/add/tests/test_add.py::test_add - assert -1 == 5\nFAILED tasks/add/tests/test_add.py::test_negative - assert -2 == 0\n2 failed in 0.10s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 128,
+          "timeout_s": 20
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 134217728,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 134217728
+        },
+        "peak_rss_mb": 28.9,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "9cd34a16495b4bf9fdf47165bcdab73e2a3f6f42fced1f562285514d709105c4",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "cb24353c-cf2e-435f-a55b-a3e9913d83e5",
+      "run_id": "e074cfe5-0183-43ff-b681-c4a6c03b8231",
+      "task_slug": "add",
+      "phase": "negative_control",
+      "control_id": "wrong",
+      "repeat_index": 0,
+      "status": "completed",
+      "outcome": "tests_failed",
+      "attempts": 1,
+      "exit_code": 1,
+      "duration_ms": 1680,
+      "peak_memory_mb": 29.1,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:00:44.090231Z",
+      "finished_at": "2026-12-16T04:00:49.801898Z",
+      "created_at": "2026-12-16T04:00:43.770872Z",
+      "result_digest": "cd136cfa184d0e1073415fb745fab00b964c7ee9c9d1bef1a17c8933a239c158",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 2,
+        "failed": 1,
+        "passed": 1,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 2,
+        "cpu_sys_s": 0.126,
+        "cpu_user_s": 1.535,
+        "harness_ms": 1712,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 1
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "detail": "def test_add():\n>       assert add(2, 3) == 5\nE       assert 0 == 5\nE        +  where 0 = add(2, 3)\n\ntasks/add/tests/test_add.py:5: AssertionError",
+          "nodeid": "tasks/add/tests/test_add.py::test_add",
+          "message": "assert 0 == 5\n +  where 0 = add(2, 3)",
+          "outcome": "failed",
+          "duration_s": 0.0007
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/add/tests/test_add.py::test_negative",
+          "outcome": "passed",
+          "duration_s": 0.0003
+        }
+      ],
+      "stdout_tail": "F.                                                                       [100%]\n=================================== FAILURES ===================================\n___________________________________ test_add ___________________________________\n\n    def test_add():\n>       assert add(2, 3) == 5\nE       assert 0 == 5\nE        +  where 0 = add(2, 3)\n\ntasks/add/tests/test_add.py:5: AssertionError\n=========================== short test summary info ============================\nFAILED tasks/add/tests/test_add.py::test_add - assert 0 == 5\n1 failed, 1 passed in 0.09s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 128,
+          "timeout_s": 20
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 134217728,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 134217728
+        },
+        "peak_rss_mb": 29.1,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "b47026016538dfabcd38fe8f0a8c960a1acdcbf49f793e2ef3e274a4f634a480",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    },
+    {
+      "id": "9477d301-05c5-4288-80ba-8ab14ab20dff",
+      "run_id": "e074cfe5-0183-43ff-b681-c4a6c03b8231",
+      "task_slug": "add",
+      "phase": "negative_control",
+      "control_id": "wrong",
+      "repeat_index": 1,
+      "status": "completed",
+      "outcome": "tests_failed",
+      "attempts": 1,
+      "exit_code": 1,
+      "duration_ms": 1741,
+      "peak_memory_mb": 29.1,
+      "oom_killed": false,
+      "timed_out": false,
+      "started_at": "2026-12-16T04:00:44.117010Z",
+      "finished_at": "2026-12-16T04:00:49.820030Z",
+      "created_at": "2026-12-16T04:00:43.770882Z",
+      "result_digest": "cd136cfa184d0e1073415fb745fab00b964c7ee9c9d1bef1a17c8933a239c158",
+      "summary": {
+        "error": 0,
+        "stage": "done",
+        "total": 2,
+        "failed": 1,
+        "passed": 1,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "packages": {
+          "pluggy": "1.7.0",
+          "pytest": "8.3.4",
+          "pyyaml": "6.0.2",
+          "iniconfig": "2.3.1",
+          "packaging": "26.4"
+        },
+        "collected": 2,
+        "cpu_sys_s": 0.117,
+        "cpu_user_s": 1.582,
+        "harness_ms": 1790,
+        "setup_error": null,
+        "missing_module": null,
+        "wall_timed_out": false,
+        "stderr_truncated": false,
+        "stdout_truncated": false,
+        "collection_errors": [],
+        "pytest_exitstatus": 1
+      },
+      "error": null,
+      "worker": "b50a3f617667:1",
+      "image": "evalforge/runtime-py312:1",
+      "tests": [
+        {
+          "phase": "call",
+          "detail": "def test_add():\n>       assert add(2, 3) == 5\nE       assert 0 == 5\nE        +  where 0 = add(2, 3)\n\ntasks/add/tests/test_add.py:5: AssertionError",
+          "nodeid": "tasks/add/tests/test_add.py::test_add",
+          "message": "assert 0 == 5\n +  where 0 = add(2, 3)",
+          "outcome": "failed",
+          "duration_s": 0.0009
+        },
+        {
+          "phase": "call",
+          "nodeid": "tasks/add/tests/test_add.py::test_negative",
+          "outcome": "passed",
+          "duration_s": 0.0002
+        }
+      ],
+      "stdout_tail": "F.                                                                       [100%]\n=================================== FAILURES ===================================\n___________________________________ test_add ___________________________________\n\n    def test_add():\n>       assert add(2, 3) == 5\nE       assert 0 == 5\nE        +  where 0 = add(2, 3)\n\ntasks/add/tests/test_add.py:5: AssertionError\n=========================== short test summary info ============================\nFAILED tasks/add/tests/test_add.py::test_add - assert 0 == 5\n1 failed, 1 passed in 0.07s\n",
+      "stderr_tail": "",
+      "sandbox": {
+        "limits": {
+          "cpus": 1.0,
+          "memory_mb": 128,
+          "timeout_s": 20
+        },
+        "hardening": {
+          "init": true,
+          "user": "10001:10001",
+          "binds": null,
+          "tmpfs": [
+            "/tmp",
+            "/work"
+          ],
+          "mounts": null,
+          "cap_add": null,
+          "ulimits": [
+            "nofile=256",
+            "core=0",
+            "fsize=67108864"
+          ],
+          "cap_drop": [
+            "ALL"
+          ],
+          "ipc_mode": "private",
+          "nano_cpus": 1000000000,
+          "pids_limit": 256,
+          "privileged": false,
+          "memory_bytes": 134217728,
+          "network_mode": "none",
+          "security_opt": [
+            "no-new-privileges:true"
+          ],
+          "readonly_rootfs": true,
+          "memory_swap_bytes": 134217728
+        },
+        "peak_rss_mb": 29.1,
+        "peak_rss_source": "getrusage(RUSAGE_CHILDREN) inside the container"
+      },
+      "container_id": "934e582ffa37adfe64c7d3b8610d9dcd7c680da775387421750543f9c0b82a31",
+      "image_id": "sha256:39f99dd08f96af8d6c9ec47d5742bf795a1a1c487be1faf40e634df12c8f3dda"
+    }
+  ],
+  "caveats": [
+    "Runtime PASS means the reference solution is consistent with its tests and known-incorrect controls are rejected; it does not prove complete correctness.",
+    "Docker isolation is not a sufficient boundary for hostile code; only allow-listed original fixtures are executed."
+  ]
+}

@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import { DEMO } from "@/lib/demo";
 import { ApiError, uploadPackage, type UploadResult, type Violation } from "@/lib/api";
 
 const MAX_BYTES = 25 * 1024 * 1024; // mirrors backend default; the server remains the authority
@@ -10,7 +11,7 @@ type State =
   | { kind: "ok"; result: UploadResult }
   | { kind: "error"; name: string; message: string; violations: Violation[] };
 
-export default function UploadZone({ onDone }: { onDone: (r: UploadResult) => void }) {
+function LiveUploadZone({ onDone }: { onDone: (r: UploadResult) => void }) {
   const [state, setState] = useState<State>({ kind: "idle" });
   const [over, setOver] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -86,4 +87,9 @@ export default function UploadZone({ onDone }: { onDone: (r: UploadResult) => vo
       )}
     </div>
   );
+}
+
+export default function UploadZone(props: { onDone: (r: UploadResult) => void }) {
+  if (DEMO) return <p className="rounded-md border border-dashed border-line p-4 text-sm text-muted">Uploading is disabled in the public demo. Run the platform locally to check your own packages.</p>;
+  return <LiveUploadZone {...props} />;
 }

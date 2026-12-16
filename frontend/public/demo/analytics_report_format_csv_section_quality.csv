@@ -1,0 +1,19 @@
+benchmark_id,benchmark,version_id,version,at,tasks,static_verdict,findings_total,runtime_verdict,findings_high,findings_medium,findings_info,findings_low
+7a28aba2-e1a9-49fa-a96f-e8e8ec13f3d4,Synthetic Bad Rubric,031f000c-c981-4cfd-a48a-84566f725fc6,0.3.0,2026-12-16T04:00:27.682512+00:00,3,NO-GO,7,,5,2,,
+dfc10196-3d51-4d6a-baed-bfe66f9f70e3,Synthetic Broken Deps,87e3c946-f53d-47dd-8d85-467c6821ae33,0.4.0,2026-12-16T04:00:29.442720+00:00,2,NO-GO,8,,3,5,,
+e5e66d57-c4a0-4893-bd1e-3aacb454aa6b,Synthetic Malformed Manifest,89d6c5ec-c2ad-43e0-b7a1-9751275e0668,0.1.0,2026-12-16T04:00:31.021020+00:00,3,NO-GO,6,,6,,,
+9c48289d-a87b-49c4-93f9-180c957de086,Synthetic Missing Parts,85c87d2a-1e69-4714-9bd9-055692a3235e,0.2.0,2026-12-16T04:00:32.602924+00:00,2,NO-GO,14,,6,7,1,
+949f6d0d-e5a8-4be5-b5ee-8d3ffccb7695,Synthetic Secrets Hazards,6d970d05-ca34-469e-ad6e-b780e8572319,0.6.0,2026-12-16T04:00:34.177889+00:00,2,NO-GO,7,,3,2,1,1
+1dc6e988-088d-451e-913d-9072e123ff42,Synthetic Suspicious Verifier,661fc850-0d86-43b6-97c7-02549bb27ae4,0.5.0,2026-12-16T04:00:35.755308+00:00,2,NO-GO,18,,5,13,,
+824b9244-ae9b-4fa5-8d5f-d48770b70669,Synthetic Text Utils,1e0753de-5322-4a01-9ecc-ada0ba81244b,1.0.0,2026-12-16T04:00:37.335699+00:00,2,GO,0,,,,,
+824b9244-ae9b-4fa5-8d5f-d48770b70669,Synthetic Text Utils,2bcc3e42-24f9-4c14-9b25-4b10088ce9f1,1.1.0,2026-12-16T04:00:38.940954+00:00,2,REVIEW,7,,1,4,1,1
+17e15cb5-d348-4c4b-a106-0d22468bda55,Synthetic Eval Suite,c2b16345-9561-4881-90ea-f0e49f0c337d,1.0.0,2026-12-16T04:00:40.582841+00:00,4,REVIEW,4,,,4,,
+4df1317f-348c-4296-91e6-426a31fbe937,Synthetic Exec Bad Oracle,be5b0f9a-5ed6-45e7-8a13-adb146aedfe6,1.0.0,2026-12-16T04:00:42.172534+00:00,1,REVIEW,4,FAIL,,3,,1
+0937f45c-c697-4ffe-86c1-5a6efb48c0bd,Synthetic Exec Flaky,4024a89b-9a41-4351-82a7-31a726fb92aa,1.0.0,2026-12-16T04:00:51.516528+00:00,1,REVIEW,5,FAIL,,4,,1
+234711fd-c4c0-470f-af40-012d6b577c55,Synthetic Exec Good,aad4f52f-740d-45b3-a5c8-7753960dfb6b,1.0.0,2026-12-16T04:00:57.844330+00:00,2,GO,0,PASS,,,,
+6b8f48dc-35a8-4f3a-bf87-5d7a4d76cfdd,Synthetic Exec Invalid Control,3cf18e43-6757-42f0-889c-6d9947125281,1.0.0,2026-12-16T04:01:10.284997+00:00,1,REVIEW,4,INCONCLUSIVE,,3,,1
+9c57b27e-ec77-4884-9ff1-ca71e13017a1,Synthetic Exec Isolation,fe9ab058-4762-4234-b1d1-59be1e077a3d,1.0.0,2026-12-16T04:01:16.569215+00:00,1,REVIEW,5,PASS,1,4,,
+ff0886bc-4ebd-49f9-90f7-0ac27d55bfd8,Synthetic Exec Malformed Config,2fac5641-b7c5-4f9a-8be1-cd4ffaa3caeb,1.0.0,2026-12-16T04:01:24.302447+00:00,1,REVIEW,6,INCONCLUSIVE,,4,,2
+cdad34a6-51f6-4d72-be5e-cd1c756b6652,Synthetic Exec Memory,248267cd-f993-40ad-ba93-5f430670601d,1.0.0,2026-12-16T04:01:25.965552+00:00,1,REVIEW,4,FAIL,,3,,1
+e0b54a03-e083-48db-94fa-4bbd196196d5,Synthetic Exec Timeout,0dd3fd41-82a9-477e-8bf0-d20e4bd28fff,1.0.0,2026-12-16T04:01:30.688771+00:00,1,REVIEW,4,FAIL,,3,,1
+1093c6ce-2bef-4b21-8ff6-c3ab4daec2d8,Synthetic Exec Weak Verifier,27d9b9d5-bb02-494a-8f5b-ccd89e147ae0,1.0.0,2026-12-16T04:01:38.459095+00:00,1,REVIEW,4,FAIL,,3,,1
