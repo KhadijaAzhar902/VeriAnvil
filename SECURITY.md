@@ -23,5 +23,7 @@ Please use GitHub's **private vulnerability reporting** (Security tab, "Report a
 - The default configuration uses development credentials from `.env.example`. Change them before any shared deployment, and set `OPERATOR_TOKEN`.
 - Billable LLM providers are refused unless explicitly enabled with a key and per-run approval.
 
+- The sandbox image pins pytest 8.3.4, which has a published temporary-directory advisory (fixed in 9.0.3). It runs only inside single-use containers with no network, and the major upgrade is not yet done.
+
 ## Supported versions
 Only the latest commit on `main` is supported.
